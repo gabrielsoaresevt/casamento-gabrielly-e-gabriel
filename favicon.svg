@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="gold-grad" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8C6723" />
+      <stop offset="45%" stop-color="#C9A34E" />
+      <stop offset="100%" stop-color="#8C6723" />
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo circular marfim suave com aro dourado metálico -->
+  <circle cx="32" cy="32" r="30" fill="#FDFBF7" stroke="url(#gold-grad)" stroke-width="2.5" />
+
+  <!-- Envelope de convite minimalista em traço dourado -->
+  <rect x="14" y="21" width="36" height="24" rx="3.5" fill="#FFFFFF" stroke="#8C6723" stroke-width="2.5" stroke-linejoin="round" />
+
+  <!-- Dobra superior do envelope -->
+  <path d="M15.5 22.5L32 34L48.5 22.5" stroke="#8C6723" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Lacre de coração dourado centralizado -->
+  <path d="M32 39.2C32 39.2 26.2 35.5 26.2 31.8C26.2 29.9 27.6 28.6 29.3 28.6C30.4 28.6 31.4 29.2 32 30.1C32.6 29.2 33.6 28.6 34.7 28.6C36.4 28.6 37.8 29.9 37.8 31.8C37.8 35.5 32 39.2 32 39.2Z" fill="url(#gold-grad)" />
+</svg>
