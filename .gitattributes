@@ -1,0 +1,2 @@
+# Garante que os Git Hooks preservem quebras de linha LF em Windows, Linux e macOS
+.githooks/* text eol=lf

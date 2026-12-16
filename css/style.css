@@ -1,0 +1,425 @@
+/* ==========================================================================
+   Casamento Gabrielly & Gabriel — 17 de Abril de 2027
+   Identidade visual editorial: Ivory, Champanhe, Dourado Metálico e Rosewater
+   ========================================================================== */
+
+:root {
+  --bg-ivory: #FDFBF7;
+  --bg-champagne: #F6F0E6;
+  --gold-primary: #B89146;
+  --gold-light: #D4B36A;
+  --gold-dark: #8C6723;
+  --rosewater-soft: #F7E3E7;
+  --rosewater-blush: #E6A4AE;
+  --rose-tint: rgba(230, 164, 174, 0.24);
+  --champagne-tint: rgba(212, 179, 106, 0.16);
+  --text-ink: #22201E;
+}
+
+html {
+  font-size: 17px; /* Fonte ampliada para leitura confortável de todos os convidados */
+  background-color: var(--bg-ivory);
+  color: var(--text-ink);
+}
+
+/* Compensa a altura do cabeçalho fixo ao navegar por âncoras */
+section[id] {
+  scroll-margin-top: 4.75rem;
+}
+
+@media (min-width: 640px) {
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* Cabeçalho em vidro fosco translúcido (Glassmorphism) */
+.header-glass {
+  background-color: rgba(253, 251, 247, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(184, 145, 70, 0.22);
+}
+
+/* Barra de rolagem oculta na navegação horizontal em telas estreitas */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Menu centralizado e barra dourada com deslizamento contínuo no scroll */
+.nav-link.is-active {
+  color: var(--gold-dark);
+}
+
+.nav-indicator {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #8C6723 0%, #D4B36A 50%, #8C6723 100%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, width, opacity;
+}
+
+/* ==========================================================================
+   SISTEMA TIPOGRÁFICO PADRONIZADO
+   Fonte 1: Título Principal (Gabrielly & Gabriel — .hero-couple-names)
+   Fonte 2: Títulos de Seção e Subtítulos de Bloco (Cormorant Garamond)
+   Fonte 3: Leitura, Rótulos, Dados, Horários e Interface (Plus Jakarta Sans)
+   ========================================================================== */
+
+.section-title,
+.block-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: normal;
+}
+
+/* Cormorant Garamond com algarismos alinhados (lining-nums) para datas e horários editoriais */
+.serif-lining {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-variant-numeric: lining-nums;
+  font-feature-settings: "lnum" 1;
+}
+
+.section-kicker {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.body-copy {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+@media (min-width: 640px) {
+  .body-copy {
+    font-size: 1.0625rem;
+  }
+}
+
+/* Destaques importantes e números alinhados em Plus Jakarta Sans */
+.text-highlight,
+.time-display {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-weight: 700;
+  letter-spacing: normal;
+}
+
+/* Contagem regressiva: título superior e tipografia clássica nos cards */
+.countdown-kicker {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+@media (min-width: 640px) {
+  .countdown-kicker {
+    font-size: 0.8125rem;
+  }
+}
+
+.countdown-number {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  color: var(--gold-dark);
+  line-height: 1.1;
+}
+
+.countdown-label {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6E6A65;
+}
+
+/* Moldura circular metálica dourada para a logo principal do hero */
+.hero-logo-frame {
+  padding: 3.5px;
+  background: linear-gradient(
+    135deg,
+    #8C6723 0%,
+    #C9A34E 35%,
+    #E6C97A 50%,
+    #A67E32 75%,
+    #7D5A1B 100%
+  );
+  box-shadow:
+    0 14px 34px -10px rgba(140, 103, 35, 0.32),
+    0 4px 12px -4px rgba(34, 32, 30, 0.08);
+}
+
+@media (min-width: 640px) {
+  .hero-logo-frame {
+    padding: 4px;
+  }
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  background-color: var(--bg-ivory);
+  color: var(--text-ink);
+  overflow-x: hidden;
+}
+
+/* Título principal editorial com gradiente dourado metálico e linha única garantida */
+.hero-couple-names {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.75rem, 6.2vw, 4.75rem);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  display: inline-block;
+  padding: 0.25rem 0.5rem;
+  background: linear-gradient(
+    135deg,
+    #7D5A1B 0%,
+    #B89146 28%,
+    #DFC06E 50%,
+    #A67E32 74%,
+    #6E4E14 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(184, 145, 70, 0.15));
+}
+
+/* Manchas orgânicas aquareladas sutis (rosé + champanhe) nos cantos */
+.organic-wash-top-right {
+  position: absolute;
+  top: -90px;
+  right: -90px;
+  width: 440px;
+  height: 440px;
+  background: radial-gradient(
+    circle at 60% 40%,
+    var(--rose-tint) 0%,
+    var(--champagne-tint) 48%,
+    transparent 72%
+  );
+  border-radius: 58% 42% 65% 35% / 44% 56% 44% 56%;
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+  animation: floatGentle 14s ease-in-out infinite;
+}
+
+.organic-wash-bottom-left {
+  position: absolute;
+  bottom: -80px;
+  left: -90px;
+  width: 420px;
+  height: 420px;
+  background: radial-gradient(
+    circle at 40% 60%,
+    var(--rose-tint) 0%,
+    var(--champagne-tint) 50%,
+    transparent 74%
+  );
+  border-radius: 42% 58% 38% 62% / 55% 42% 58% 45%;
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
+  animation: floatGentle 16s ease-in-out infinite reverse;
+}
+
+/* Cartão editorial refinado */
+.card-editorial {
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(184, 145, 70, 0.28);
+  box-shadow: 0 12px 36px -10px rgba(34, 32, 30, 0.06);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.card-editorial:hover {
+  transform: translateY(-3px);
+  border-color: rgba(184, 145, 70, 0.52);
+  box-shadow: 0 18px 42px -12px rgba(184, 145, 70, 0.16);
+}
+
+/* Cartão editorial estático (sem elevação no hover, ideal para formulários) */
+.card-editorial-static:hover {
+  transform: none;
+}
+
+/* Moldura editorial sutil para o mapa interativo do Google Maps */
+.cerimonia-map-frame {
+  box-shadow:
+    0 18px 40px -16px rgba(34, 32, 30, 0.14),
+    0 4px 14px -4px rgba(184, 145, 70, 0.14);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cerimonia-map-frame:hover {
+  border-color: rgba(184, 145, 70, 0.52);
+  box-shadow:
+    0 22px 46px -16px rgba(34, 32, 30, 0.16),
+    0 6px 18px -4px rgba(184, 145, 70, 0.22);
+}
+
+/* Divisor dourado com losango rosé-dourado */
+.gold-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 1.75rem auto;
+  max-width: 280px;
+}
+
+.gold-divider::before,
+.gold-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 145, 70, 0.55), transparent);
+}
+
+.gold-divider span {
+  width: 9px;
+  height: 9px;
+  transform: rotate(45deg);
+  border: 1.5px solid var(--gold-primary);
+  background-color: var(--rosewater-soft);
+  display: inline-block;
+}
+
+/* Animações suaves */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(-10px, 12px) scale(1.03);
+  }
+}
+
+@keyframes pulseGlow {
+  0%,
+  100% {
+    box-shadow: 0 8px 24px -4px rgba(184, 145, 70, 0.38);
+  }
+  50% {
+    box-shadow: 0 12px 32px -2px rgba(184, 145, 70, 0.58);
+  }
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hero-1 {
+  animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-2 {
+  animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.animate-hero-3 {
+  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.animate-hero-4 {
+  animation: heroFadeUp 0.95s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both;
+}
+
+.animate-fade-in {
+  animation: fadeInModal 0.25s ease-out forwards;
+}
+
+.btn-gold-glow {
+  animation: pulseGlow 3.2s infinite ease-in-out;
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respeita preferência de movimento reduzido do usuário */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-hero-4,
+  .animate-fade-in,
+  .btn-gold-glow,
+  .organic-wash-top-right,
+  .organic-wash-bottom-left {
+    animation: none;
+  }
+
+  .nav-indicator {
+    transition: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .card-editorial:hover {
+    transform: none;
+  }
+}

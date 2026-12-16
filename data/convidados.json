@@ -1,0 +1,108 @@
+[
+  {
+    "id": "CONV-01",
+    "titular": "Elaine Cristina Antunes Rodriguez",
+    "membros": [
+      {
+        "nome": "Elaine Cristina Antunes Rodriguez",
+        "titular": true,
+        "crianca": false
+      },
+      {
+        "nome": "Israel Andrade de Sá Miranda",
+        "titular": false,
+        "crianca": false
+      }
+    ]
+  },
+  {
+    "id": "CONV-02",
+    "titular": "Zuleide Soares Silva",
+    "membros": [
+      {
+        "nome": "Zuleide Soares Silva",
+        "titular": true,
+        "crianca": false
+      },
+      {
+        "nome": "Clodomildo Evangelista Silva",
+        "titular": false,
+        "crianca": false
+      }
+    ]
+  },
+  {
+    "id": "CONV-03",
+    "titular": "Rafael Silva",
+    "membros": [
+      {
+        "nome": "Rafael Silva",
+        "titular": true,
+        "crianca": false
+      },
+      {
+        "nome": "Camila Ferreira Silva",
+        "titular": false,
+        "crianca": false
+      },
+      {
+        "nome": "Lucas Silva",
+        "titular": false,
+        "crianca": true
+      }
+    ]
+  },
+  {
+    "id": "CONV-04",
+    "titular": "Mariana Oliveira",
+    "membros": [
+      {
+        "nome": "Mariana Oliveira",
+        "titular": true,
+        "crianca": false
+      },
+      {
+        "nome": "Pedro Henrique Oliveira",
+        "titular": false,
+        "crianca": false
+      },
+      {
+        "nome": "Sofia Oliveira",
+        "titular": false,
+        "crianca": true
+      },
+      {
+        "nome": "Bento Oliveira",
+        "titular": false,
+        "crianca": true
+      }
+    ]
+  },
+  {
+    "id": "CONV-05",
+    "titular": "Carlos Eduardo Mendes",
+    "membros": [
+      {
+        "nome": "Carlos Eduardo Mendes",
+        "titular": true,
+        "crianca": false
+      },
+      {
+        "nome": "Juliana Rocha Mendes",
+        "titular": false,
+        "crianca": false
+      }
+    ]
+  },
+  {
+    "id": "CONV-06",
+    "titular": "Fernanda Santos",
+    "membros": [
+      {
+        "nome": "Fernanda Santos",
+        "titular": true,
+        "crianca": false
+      }
+    ]
+  }
+]

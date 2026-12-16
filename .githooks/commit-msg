@@ -1,0 +1,74 @@
+#!/bin/sh
+
+COMMIT_MSG_FILE="$1"
+
+if [ -z "$COMMIT_MSG_FILE" ] || [ ! -f "$COMMIT_MSG_FILE" ]; then
+  echo "ERRO: Arquivo de mensagem de commit não encontrado." >&2
+  exit 1
+fi
+
+# Lê a primeira linha útil (ignorando linhas vazias, comentários '#' e CR do Windows)
+FIRST_LINE=$(awk '
+  { sub(/\r$/, "") }
+  /^[[:space:]]*$/ { next }
+  /^[[:space:]]*#/ { next }
+  { print; exit }
+' "$COMMIT_MSG_FILE")
+
+# Permite commits automáticos de merge
+case "$FIRST_LINE" in
+  "Merge "*)
+    exit 0
+    ;;
+esac
+
+# Regex compatível com POSIX ERE (Windows Git Bash, Linux e macOS)
+REGEX='^(:[a-z0-9_+-]+:[[:space:]]+)?(feat|fix|docs|test|build|perf|style|refactor|chore|ci|raw|cleanup|remove|init|revert|security)(\([a-zA-Z0-9_-]+\))?!?: .+'
+
+if printf '%s\n' "$FIRST_LINE" | grep -Eq "$REGEX"; then
+  exit 0
+fi
+
+# Cor vermelha no terminal quando suportado
+if [ -t 2 ] && [ "${TERM:-dumb}" != "dumb" ]; then
+  RED=$(printf '\033[0;31m')
+  RESET=$(printf '\033[0m')
+else
+  RED=""
+  RESET=""
+fi
+
+printf '%s' "$RED" >&2
+cat >&2 <<'EOF'
+ERRO: A mensagem de commit não segue o formato do Conventional Commits.
+
+O formato correto da mensagem de commit é obrigatório:
+  [emoji] <tipo>(<escopo opcional>): <descrição>
+
+Os tipos válidos são:
+  feat:     Uma nova funcionalidade.
+  fix:      Correção de um bug.
+  docs:     Alterações na documentação.
+  test:     Adicionar ou atualizar testes.
+  build:    Alterações que afetam o sistema de build ou dependências externas.
+  perf:     Melhorias de desempenho.
+  style:    Alterações de estilo de código (formatação, ponto-e-vírgula ausente, etc.).
+  refactor: Refatoração de código (nem corrige bug nem adiciona funcionalidade).
+  chore:    Tarefas rotineiras como atualização de dependências ou ferramentas de build.
+  ci:       Alterações nos arquivos de configuração de CI ou scripts.
+  raw:      Alterações em arquivos de configurações, dados, parâmetros.
+  cleanup:  Limpeza de código (remover código comentado, trechos desnecessários).
+  remove:   Exclusão de arquivos, diretórios ou funcionalidades obsoletas.
+  init:     Commit inicial.
+  revert:   Reverter um commit anterior.
+  security: Alterações relacionadas à segurança da aplicação.
+
+Exemplos:
+  :sparkles: feat(auth): adicionar funcionalidade de login
+  :bug: fix(api)!: resolver problema de timeout
+  :books: docs(readme): atualizar instruções de instalação
+  docs: atualizar instruções de instalação (o emoji é opcional)
+EOF
+printf '%s' "$RESET" >&2
+
+exit 1
