@@ -909,12 +909,14 @@ function initNavigationAndScrollSpy() {
   }
 
   function getLinkMetrics(link) {
+    const headerRect = header ? header.getBoundingClientRect() : { left: 0 };
+    const linkRect = link.getBoundingClientRect();
     const styles = window.getComputedStyle(link);
     const padLeft = parseFloat(styles.paddingLeft) || 0;
     const padRight = parseFloat(styles.paddingRight) || 0;
     return {
-      left: link.offsetLeft + padLeft,
-      width: Math.max(24, link.offsetWidth - padLeft - padRight)
+      left: linkRect.left - headerRect.left + padLeft,
+      width: Math.max(24, linkRect.width - padLeft - padRight)
     };
   }
 
@@ -946,6 +948,7 @@ function initNavigationAndScrollSpy() {
         if (linkStart < viewStart || linkEnd > viewEnd) {
           const centeredLeft = linkStart - (scrollWrapper.clientWidth - activeLink.offsetWidth) / 2;
           scrollWrapper.scrollLeft = Math.max(0, centeredLeft);
+          scheduleIndicatorUpdate();
         }
       }
     }
@@ -1093,6 +1096,9 @@ function initNavigationAndScrollSpy() {
   window.addEventListener("scroll", scheduleIndicatorUpdate, { passive: true });
   window.addEventListener("resize", scheduleIndicatorUpdate);
   window.addEventListener("load", updateContinuousIndicator);
+  if (nav && nav.parentElement) {
+    nav.parentElement.addEventListener("scroll", scheduleIndicatorUpdate, { passive: true });
+  }
 
   // Recalcula métricas após carregamento das fontes web (Cormorant Garamond, Lora, Plus Jakarta Sans)
   if (document.fonts && document.fonts.ready) {
