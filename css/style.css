@@ -301,7 +301,7 @@ body {
   transform: translateX(34%) scaleX(-1) rotate(-14deg);
 }
 
-/* Ajustes exclusivos para mobile (< 640px): flores mais recolhidas nas bordas e discretas */
+/* Ajustes exclusivos para mobile (< 640px): flores visíveis nas margens com pouco corte lateral */
 @media (max-width: 639px) {
   .hero-couple-names {
     letter-spacing: 0.02em;
@@ -309,48 +309,48 @@ body {
   }
 
   .hero-floral-top-right {
-    opacity: 0.22;
-    transform: translateX(48%) rotate(-8deg);
+    opacity: 0.34;
+    transform: translateX(20%) rotate(-8deg);
   }
 
   .hero-floral-top-left {
-    opacity: 0.22;
-    transform: translateX(-48%) scaleX(-1) rotate(-8deg);
+    opacity: 0.34;
+    transform: translateX(-20%) scaleX(-1) rotate(-8deg);
   }
 
   .hero-floral-bottom-left {
-    opacity: 0.14;
-    transform: translateX(-48%) rotate(-24deg);
+    opacity: 0.24;
+    transform: translateX(-20%) rotate(-24deg);
   }
 
   .hero-floral-bottom-right {
-    opacity: 0.14;
-    transform: translateX(48%) scaleX(-1) rotate(-24deg);
+    opacity: 0.24;
+    transform: translateX(20%) scaleX(-1) rotate(-24deg);
   }
 
   .floral-cerimonia {
-    opacity: 0.14;
-    transform: translateX(48%) rotate(-18deg);
+    opacity: 0.24;
+    transform: translateX(20%) rotate(-18deg);
   }
 
   .floral-presentes {
-    opacity: 0.14;
-    transform: translateX(-48%) scaleY(-1) rotate(22deg);
+    opacity: 0.24;
+    transform: translateX(-20%) scaleY(-1) rotate(22deg);
   }
 
   .floral-dicas {
-    opacity: 0.13;
-    transform: translateX(48%) scaleX(-1) rotate(28deg);
+    opacity: 0.23;
+    transform: translateX(20%) scaleX(-1) rotate(28deg);
   }
 
   .floral-footer-left {
-    opacity: 0.14;
-    transform: translateX(-48%) rotate(-14deg);
+    opacity: 0.24;
+    transform: translateX(-18%) rotate(-14deg);
   }
 
   .floral-footer-right {
-    opacity: 0.14;
-    transform: translateX(48%) scaleX(-1) rotate(-14deg);
+    opacity: 0.24;
+    transform: translateX(18%) scaleX(-1) rotate(-14deg);
   }
 }
 
