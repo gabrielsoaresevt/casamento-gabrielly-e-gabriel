@@ -77,38 +77,41 @@ section[id] {
 
 /* ==========================================================================
    SISTEMA TIPOGRÁFICO PADRONIZADO
-   Fonte 1: Título Principal (Gabrielly & Gabriel — .hero-couple-names)
-   Fonte 2: Títulos de Seção e Subtítulos de Bloco (Cormorant Garamond)
-   Fonte 3: Leitura, Rótulos, Dados, Horários e Interface (Plus Jakarta Sans)
+   Fonte 1: Assinatura dos Noivos — Gabrielly & Gabriel (Cormorant Garamond)
+   Fonte 2: Títulos, Subtítulos, Versículo, Pais, Datas e Mês (Bodoni Moda)
+   Fonte 3: Leitura, Rótulos, Dados, Horários e Interface (Inter)
    ========================================================================== */
 
 .section-title,
 .block-title {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-optical-sizing: auto;
   font-weight: 600;
-  letter-spacing: normal;
+  letter-spacing: -0.01em;
 }
 
-/* Cormorant Garamond com algarismos alinhados (lining-nums) para datas e horários editoriais */
+/* Bodoni Moda com algarismos alinhados (lining-nums) para datas e mês do calendário */
 .serif-lining {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-optical-sizing: auto;
   font-variant-numeric: lining-nums;
   font-feature-settings: "lnum" 1;
 }
 
 /* Versículo bíblico poético na abertura */
 .hero-verse {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-optical-sizing: auto;
   font-style: italic;
   font-weight: 500;
   text-transform: none;
-  letter-spacing: 0.01em;
-  line-height: 1.6;
+  letter-spacing: 0.005em;
+  line-height: 1.65;
   color: #6E6A65;
 }
 
 .section-kicker {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.2em;
@@ -116,7 +119,7 @@ section[id] {
 }
 
 .body-copy {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 1rem;
   font-weight: 400;
   line-height: 1.75;
@@ -128,10 +131,10 @@ section[id] {
   }
 }
 
-/* Destaques importantes e números alinhados em Plus Jakarta Sans */
+/* Destaques importantes e números alinhados em Inter */
 .text-highlight,
 .time-display {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-variant-numeric: lining-nums tabular-nums;
   font-weight: 700;
   letter-spacing: normal;
@@ -139,7 +142,7 @@ section[id] {
 
 /* Contagem regressiva: título superior e tipografia clássica nos cards */
 .countdown-kicker {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.22em;
@@ -154,14 +157,15 @@ section[id] {
 }
 
 .countdown-number {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-optical-sizing: auto;
   font-weight: 600;
   color: var(--gold-dark);
   line-height: 1.1;
 }
 
 .countdown-label {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -192,7 +196,7 @@ section[id] {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   background-color: var(--bg-page);
   color: var(--text-ink);
   overflow-x: hidden;
@@ -202,8 +206,8 @@ body {
 .hero-couple-names {
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 500;
-  font-size: clamp(1.75rem, 6.2vw, 4.75rem);
-  line-height: 1.2;
+  font-size: clamp(2.15rem, 10.5vw, 4.75rem);
+  line-height: 1.08;
   letter-spacing: 0.04em;
   white-space: nowrap;
   display: inline-block;
@@ -295,6 +299,59 @@ body {
 .floral-footer-right {
   opacity: 0.2;
   transform: translateX(34%) scaleX(-1) rotate(-14deg);
+}
+
+/* Ajustes exclusivos para mobile (< 640px): flores mais recolhidas nas bordas e discretas */
+@media (max-width: 639px) {
+  .hero-couple-names {
+    letter-spacing: 0.02em;
+    padding: 0.25rem 0.15rem;
+  }
+
+  .hero-floral-top-right {
+    opacity: 0.22;
+    transform: translateX(48%) rotate(-8deg);
+  }
+
+  .hero-floral-top-left {
+    opacity: 0.22;
+    transform: translateX(-48%) scaleX(-1) rotate(-8deg);
+  }
+
+  .hero-floral-bottom-left {
+    opacity: 0.14;
+    transform: translateX(-48%) rotate(-24deg);
+  }
+
+  .hero-floral-bottom-right {
+    opacity: 0.14;
+    transform: translateX(48%) scaleX(-1) rotate(-24deg);
+  }
+
+  .floral-cerimonia {
+    opacity: 0.14;
+    transform: translateX(48%) rotate(-18deg);
+  }
+
+  .floral-presentes {
+    opacity: 0.14;
+    transform: translateX(-48%) scaleY(-1) rotate(22deg);
+  }
+
+  .floral-dicas {
+    opacity: 0.13;
+    transform: translateX(48%) scaleX(-1) rotate(28deg);
+  }
+
+  .floral-footer-left {
+    opacity: 0.14;
+    transform: translateX(-48%) rotate(-14deg);
+  }
+
+  .floral-footer-right {
+    opacity: 0.14;
+    transform: translateX(48%) scaleX(-1) rotate(-14deg);
+  }
 }
 
 /* Divisor horizontal editorial entre QUANDO e ONDE em #cerimonia */

@@ -32,10 +32,10 @@
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Cormorant Garamond (Editorial) + Plus Jakarta Sans (Leitura Acessível) -->
+  <!-- Google Fonts: Bodoni Moda (Editorial) + Inter (Interface/Leitura) + Cormorant Garamond (Assinatura dos Noivos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Configuração de Tema do Tailwind -->
   <script>
@@ -43,8 +43,9 @@
       theme: {
         extend: {
           fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['"Bodoni Moda"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            couple: ['"Cormorant Garamond"', 'Georgia', 'serif'],
           },
           colors: {
             ivory: 'var(--bg-page)',
@@ -128,31 +129,31 @@
         src="./assets/images/flor-background.png"
         alt=""
         aria-hidden="true"
-        class="floral-ornament hero-floral-top-right -top-6 sm:-top-8 md:-top-10 right-0 w-56 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
+        class="floral-ornament hero-floral-top-right -top-6 sm:-top-8 md:-top-10 right-0 w-36 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
       />
       <img
         src="./assets/images/flor-background.png"
         alt=""
         aria-hidden="true"
-        class="floral-ornament hero-floral-top-left top-20 sm:top-28 md:top-36 left-0 w-56 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
+        class="floral-ornament hero-floral-top-left top-20 sm:top-28 md:top-36 left-0 w-36 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
       />
       <img
         src="./assets/images/flor-background.png"
         alt=""
         aria-hidden="true"
-        class="floral-ornament hero-floral-bottom-left -bottom-12 left-0 w-44 sm:w-52 md:w-64 h-auto object-contain"
+        class="floral-ornament hero-floral-bottom-left -bottom-12 left-0 w-28 sm:w-52 md:w-64 h-auto object-contain"
       />
       <img
         src="./assets/images/flor-background.png"
         alt=""
         aria-hidden="true"
-        class="floral-ornament hero-floral-bottom-right -bottom-12 right-0 w-44 sm:w-52 md:w-64 h-auto object-contain"
+        class="floral-ornament hero-floral-bottom-right -bottom-12 right-0 w-28 sm:w-52 md:w-64 h-auto object-contain"
       />
 
       <!-- Conteúdo Central do Convite -->
       <div class="relative z-10 max-w-4xl mx-auto text-center">
         <!-- Logo Oficial Centralizada com Moldura Dourada Gradiente -->
-        <div class="animate-hero-1 mb-9">
+        <div class="animate-hero-1 mb-12 sm:mb-16">
           <div class="hero-logo-frame inline-flex items-center justify-center rounded-full">
             <div class="rounded-full bg-white p-1 overflow-hidden">
               <img
@@ -165,23 +166,29 @@
         </div>
 
         <!-- Versículo -->
-        <blockquote class="animate-hero-1 hero-verse max-w-2xl mx-auto text-lg sm:text-xl">
-          “Assim, eles já não são dois, mas uma só carne.<br class="hidden sm:inline" /> Portanto, o que Deus uniu, ninguém separa.”
-          <span class="serif-lining block mt-1.5 not-italic text-sm sm:text-base font-medium text-gold-dark/90">(Mateus 19:6)</span>
+        <blockquote class="animate-hero-1 hero-verse max-w-3xl mx-auto text-xl sm:text-2xl font-medium">
+          “Assim, eles já não são dois, mas uma só carne. Portanto,<br class="hidden sm:inline" /> o que Deus uniu, ninguém separa.”
+          <span class="serif-lining block mt-4 sm:mt-5 not-italic text-sm sm:text-base font-medium text-gold-dark/90">(Mateus 19:6)</span>
         </blockquote>
 
         <!-- Bênção e Pais -->
-        <div class="animate-hero-2 mt-9">
+        <div class="animate-hero-2 mt-14 sm:mt-20">
           <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-ink/70 font-semibold">
             Com a bênção de Deus e de nossos pais
           </p>
 
-          <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-2xl mx-auto text-base sm:text-lg font-serif text-ink leading-relaxed">
-            <div class="space-y-1">
+          <div class="mt-8 sm:mt-10 grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-12 max-w-2xl mx-auto text-base sm:text-lg font-serif text-ink leading-relaxed">
+            <div class="space-y-1 text-center">
+              <p class="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-semibold text-gold-dark/85 mb-2.5 sm:mb-3">
+                Noiva
+              </p>
               <p class="font-medium">Elaine Cristina Antunes Rodriguez</p>
               <p class="font-medium">Israel Andrade de Sá Miranda</p>
             </div>
-            <div class="space-y-1">
+            <div class="space-y-1 text-center">
+              <p class="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.25em] font-semibold text-gold-dark/85 mb-2.5 sm:mb-3">
+                Noivo
+              </p>
               <p class="font-medium">Zuleide Soares Silva</p>
               <p class="font-medium">Clodomildo Evangelista Silva</p>
             </div>
@@ -189,7 +196,7 @@
         </div>
 
         <!-- Nomes dos Noivos em Linha Única com Gradiente Dourado -->
-        <div class="animate-hero-2 my-12 sm:my-16 text-center overflow-x-clip">
+        <div class="animate-hero-2 my-16 sm:my-24 text-center overflow-x-clip">
           <h1 class="hero-couple-names">
             Gabrielly <span class="italic font-normal px-1">&amp;</span> Gabriel
           </h1>
@@ -212,7 +219,7 @@
         </div>
 
         <!-- Contagem Regressiva + Mini-Calendário Editorial + CTA -->
-        <div class="animate-hero-4 mt-12 max-w-2xl mx-auto">
+        <div class="animate-hero-4 mt-14 sm:mt-16 max-w-2xl mx-auto">
           <p class="countdown-kicker mb-5">
             CONTAGEM REGRESSIVA PARA O GRANDE DIA
           </p>
@@ -345,7 +352,7 @@
         src="./assets/images/flor-background.png"
         alt=""
         aria-hidden="true"
-        class="floral-ornament floral-cerimonia right-0 -bottom-10 w-56 sm:w-72 md:w-80 h-auto object-contain"
+        class="floral-ornament floral-cerimonia right-0 -bottom-10 w-28 sm:w-72 md:w-80 h-auto object-contain"
       />
 
       <div class="relative z-10 max-w-5xl mx-auto">
@@ -681,7 +688,7 @@
         src="./assets/images/flor-background.png"
         alt=""
         aria-hidden="true"
-        class="floral-ornament floral-presentes top-16 sm:top-24 left-0 w-52 sm:w-64 md:w-80 h-auto object-contain"
+        class="floral-ornament floral-presentes top-16 sm:top-24 left-0 w-28 sm:w-64 md:w-80 h-auto object-contain"
       />
 
       <div class="relative z-10 max-w-5xl mx-auto">
@@ -757,7 +764,7 @@
         src="./assets/images/flor-background.png"
         alt=""
         aria-hidden="true"
-        class="floral-ornament floral-dicas top-4 right-0 w-48 sm:w-60 md:w-72 h-auto object-contain"
+        class="floral-ornament floral-dicas top-4 right-0 w-28 sm:w-60 md:w-72 h-auto object-contain"
       />
 
       <div class="relative z-10 max-w-5xl mx-auto">
@@ -822,13 +829,13 @@
       src="./assets/images/flor-background.png"
       alt=""
       aria-hidden="true"
-      class="floral-ornament floral-footer-left -bottom-8 left-0 w-40 sm:w-52 md:w-60 h-auto object-contain"
+      class="floral-ornament floral-footer-left -bottom-8 left-0 w-24 sm:w-52 md:w-60 h-auto object-contain"
     />
     <img
       src="./assets/images/flor-background.png"
       alt=""
       aria-hidden="true"
-      class="floral-ornament floral-footer-right -bottom-8 right-0 w-40 sm:w-52 md:w-60 h-auto object-contain"
+      class="floral-ornament floral-footer-right -bottom-8 right-0 w-24 sm:w-52 md:w-60 h-auto object-contain"
     />
 
     <div class="relative z-10">
@@ -838,7 +845,7 @@
         class="w-16 h-16 rounded-full object-cover mx-auto mb-5 border border-gold/35"
         onerror="this.style.display='none'"
       />
-      <p class="font-serif text-2xl font-semibold text-ink">Gabrielly &amp; Gabriel</p>
+      <p class="font-couple text-2xl sm:text-3xl font-semibold text-ink">Gabrielly &amp; Gabriel</p>
       <p class="mt-2 font-sans text-sm sm:text-base text-ink/70">17 de Abril de 2027 • Carapicuíba, SP</p>
     </div>
   </footer>
