@@ -67,12 +67,12 @@
   </script>
 
   <!-- Estilos Customizados (caminho relativo para GitHub Pages e uso local) -->
-  <link rel="stylesheet" href="./css/style.css?v=3" />
+  <link rel="stylesheet" href="./css/style.css?v=9" />
 
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <!-- Script Principal (caminho relativo para GitHub Pages e uso local) -->
-  <script src="./js/app.js?v=3" defer></script>
+  <script src="./js/app.js?v=6" defer></script>
 </head>
 <body class="antialiased selection:bg-gold/20 selection:text-ink">
 
@@ -195,10 +195,12 @@
           </div>
         </div>
 
-        <!-- Nomes dos Noivos em Linha Única com Gradiente Dourado -->
+        <!-- Nomes dos Noivos (3 linhas no mobile, linha única no desktop) com Gradiente Dourado -->
         <div class="animate-hero-2 my-16 sm:my-24 text-center">
-          <h1 class="hero-couple-names">
-            Gabrielly <span class="font-normal px-1">&amp;</span> Gabriel
+          <h1 class="hero-couple-names text-center">
+            <span class="block sm:inline">Gabrielly</span>
+            <span class="block sm:inline text-[0.72em] leading-[0.8] my-1 sm:my-0 sm:mx-2">&amp;</span>
+            <span class="block sm:inline">Gabriel</span>
           </h1>
         </div>
 
@@ -255,8 +257,8 @@
             </p>
             <div class="calendar-divider" aria-hidden="true"><span></span></div>
 
-            <!-- Dias da semana (Domingo a Sábado) -->
-            <div class="grid grid-cols-7 text-center font-sans text-[11px] font-semibold tracking-[0.14em] text-gold-dark mb-3" aria-hidden="true">
+            <!-- Dias da semana (Domingo a Sábado) em faixa rosa -->
+            <div class="grid grid-cols-7 bg-[#FF6699] text-white rounded-lg py-1.5 px-1 mb-3 text-xs font-sans font-semibold tracking-wider text-center" aria-hidden="true">
               <span>D</span>
               <span>S</span>
               <span>T</span>
@@ -266,8 +268,8 @@
               <span>S</span>
             </div>
 
-            <!-- Grade exata de Abril de 2027 -->
-            <div class="grid grid-cols-7 gap-y-3 sm:gap-y-3.5 items-center text-center font-sans text-sm tabular-nums text-[#4A4642]">
+            <!-- Grade exata de Abril de 2027 (alinhada com px-1 da faixa superior) -->
+            <div class="grid grid-cols-7 px-1 gap-y-3 sm:gap-y-3.5 items-center text-center font-sans text-sm tabular-nums text-[#4A4642]">
               <!-- Semana 1 -->
               <span></span>
               <span></span>
@@ -293,23 +295,12 @@
               <span class="py-1">14</span>
               <span class="py-1">15</span>
               <span class="py-1">16</span>
-              <span class="relative inline-flex items-center justify-center h-8" aria-label="Dia 17 de Abril de 2027, dia do casamento">
-                <svg
-                  class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 pointer-events-none"
-                  viewBox="0 0 48 48"
-                  fill="none"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M24 41.5C24 41.5 6.8 30.2 6.8 18.2C6.8 11.7 11.9 7.2 17.8 7.2C21.1 7.2 23 8.8 24 10.9C25 8.8 26.9 7.2 30.2 7.2C36.1 7.2 41.2 11.7 41.2 18.2C41.2 30.2 24 41.5 24 41.5Z"
-                    fill="#F6E2E4"
-                    stroke="#8C6723"
-                    stroke-width="1.3"
-                    stroke-linejoin="round"
-                  />
+              <div class="relative flex items-center justify-center h-8" aria-label="Dia 17 de Abril de 2027, dia do casamento">
+                <svg class="w-10 h-10 text-[#FF6699] absolute" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                 </svg>
-                <strong class="relative z-10 text-sm sm:text-base font-bold text-[#725116] leading-none -mt-0.5">17</strong>
-              </span>
+                <span class="relative z-10 text-white text-[13px] font-bold leading-none -mt-0.5">17</span>
+              </div>
 
               <!-- Semana 4 -->
               <span class="py-1">18</span>

@@ -206,33 +206,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Título principal editorial caligráfico com gradiente dourado metálico e linha única garantida */
-.hero-couple-names {
-  font-family: 'Ballet', cursive;
-  font-weight: 400;
-  font-style: normal;
-  font-optical-sizing: auto;
-  white-space: nowrap;
-  font-size: clamp(2.1rem, 9.5vw, 5.2rem);
-  line-height: 1.35;
-  letter-spacing: 0;
-  display: inline-block;
-  padding: 0.28em 0.25em;
-  margin: -0.28em auto;
-  background: linear-gradient(
-    135deg,
-    #7D5A1B 0%,
-    #B89146 28%,
-    #DFC06E 50%,
-    #A67E32 74%,
-    #6E4E14 100%
-  );
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 2px 10px rgba(184, 145, 70, 0.15));
-}
-
 /* Aura/halo difuso integrado ao fundo da página (var(--bg-page)) atrás de cada flor */
 .floral-aura {
   position: absolute;
@@ -589,14 +562,83 @@ body {
   animation: pulseGlow 3.2s infinite ease-in-out;
 }
 
-/* Scroll reveal editorial direcional (vertical sutil + lateral esquerda/direita) */
+/* Respeita preferência de movimento reduzido nas animações contínuas de fundo */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-1,
+  .animate-hero-2,
+  .animate-hero-3,
+  .animate-hero-4,
+  .animate-fade-in,
+  .btn-gold-glow,
+  .organic-wash-top-right,
+  .organic-wash-bottom-left {
+    animation: none;
+  }
+
+  .nav-indicator {
+    transition: none;
+  }
+
+  .card-editorial:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   ASSINATURA CALIGRÁFICA BALLET (3 linhas no mobile, 1 linha no desktop)
+   ========================================================================== */
+.hero-couple-names {
+  font-family: 'Ballet', cursive !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-optical-sizing: auto;
+  white-space: normal;
+  font-size: clamp(3.6rem, 16vw, 4.6rem);
+  line-height: 1.05;
+  letter-spacing: 0;
+  display: inline-block;
+  padding: 0.22em 0.18em;
+  margin: -0.18em auto;
+  background: linear-gradient(
+    135deg,
+    #7D5A1B 0%,
+    #B89146 28%,
+    #DFC06E 50%,
+    #A67E32 74%,
+    #6E4E14 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  filter: drop-shadow(0 2px 10px rgba(184, 145, 70, 0.15));
+}
+
+@media (min-width: 640px) {
+  .hero-couple-names {
+    white-space: nowrap;
+    font-size: clamp(3.2rem, 7.5vw, 5.4rem);
+    line-height: 1.35;
+    padding: 0.28em 0.25em;
+    margin: -0.28em auto;
+  }
+}
+
+/* ==========================================================================
+   SCROLL REVEAL DIRECIONAL LATERAL SUAVE (1.5s)
+   ========================================================================== */
 .reveal,
 .reveal-left,
 .reveal-right {
   opacity: 0;
   transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 1.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.5s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
@@ -627,62 +669,18 @@ body {
   transition-delay: 0s;
 }
 
-/* Atrasos sutis para entrada escalonada */
 .reveal-delay-1 {
-  transition-delay: 0.14s;
+  transition-delay: 0.18s;
 }
 
 .reveal-delay-2 {
-  transition-delay: 0.28s;
+  transition-delay: 0.36s;
 }
 
 .reveal-delay-3 {
-  transition-delay: 0.42s;
+  transition-delay: 0.54s;
 }
 
-/* Respeita preferência de movimento reduzido do usuário */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .animate-hero-1,
-  .animate-hero-2,
-  .animate-hero-3,
-  .animate-hero-4,
-  .animate-fade-in,
-  .btn-gold-glow,
-  .organic-wash-top-right,
-  .organic-wash-bottom-left {
-    animation: none;
-  }
-
-  .nav-indicator {
-    transition: none;
-  }
-
-  .reveal,
-  .reveal-left,
-  .reveal-right {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .card-editorial:hover {
-    transform: none;
-  }
-}
-
-/* Garantia de prioridade total para a fonte caligráfica Ballet nos nomes dos noivos */
-.hero-couple-names {
-  font-family: 'Ballet', cursive !important;
-  font-weight: 400 !important;
-  font-style: normal !important;
-  font-optical-sizing: auto;
-  white-space: nowrap;
-  font-size: clamp(2.1rem, 9.5vw, 5.2rem);
-  line-height: 1.35;
-  padding: 0.28em 0.25em;
-  margin: -0.28em auto;
+section {
+  overflow-x: hidden;
 }
