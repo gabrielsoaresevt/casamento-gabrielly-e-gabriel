@@ -311,13 +311,13 @@ body {
 /* Ajustes exclusivos para mobile (< 640px): flores visíveis nas margens com pouco corte lateral */
 @media (max-width: 639px) {
   .hero-floral-top-right {
-    opacity: 0.34;
-    transform: translateX(27%) rotate(-8deg);
+    opacity: 0.3;
+    transform: translateX(38%) rotate(-8deg);
   }
 
   .hero-floral-top-left {
-    opacity: 0.34;
-    transform: translateX(-27%) scaleX(-1) rotate(-8deg);
+    opacity: 0.3;
+    transform: translateX(-38%) scaleX(-1) rotate(-8deg);
   }
 
   .hero-floral-bottom-left {
@@ -672,4 +672,17 @@ body {
   .card-editorial:hover {
     transform: none;
   }
+}
+
+/* Garantia de prioridade total para a fonte caligráfica Ballet nos nomes dos noivos */
+.hero-couple-names {
+  font-family: 'Ballet', cursive !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  font-optical-sizing: auto;
+  white-space: nowrap;
+  font-size: clamp(2.1rem, 9.5vw, 5.2rem);
+  line-height: 1.35;
+  padding: 0.28em 0.25em;
+  margin: -0.28em auto;
 }
