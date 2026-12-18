@@ -26,7 +26,11 @@ html {
   color: var(--text-ink);
 }
 
-/* Compensa a altura do cabeçalho fixo ao navegar por âncoras */
+/* Compensa a altura do cabeçalho fixo ao navegar por âncoras e evita overflow lateral no reveal */
+section {
+  overflow-x: hidden;
+}
+
 section[id] {
   scroll-margin-top: 4.75rem;
 }
@@ -77,7 +81,7 @@ section[id] {
 
 /* ==========================================================================
    SISTEMA TIPOGRÁFICO PADRONIZADO
-   Fonte 1: Assinatura dos Noivos — Gabrielly & Gabriel (Cormorant Garamond)
+   Fonte 1: Assinatura dos Noivos — Gabrielly & Gabriel (Ballet)
    Fonte 2: Títulos, Subtítulos, Versículo, Pais, Datas e Mês (Bodoni Moda)
    Fonte 3: Leitura, Rótulos, Dados, Horários e Interface (Inter)
    ========================================================================== */
@@ -103,7 +107,7 @@ section[id] {
   font-family: 'Bodoni Moda', Georgia, serif;
   font-optical-sizing: auto;
   font-style: italic;
-  font-weight: 500;
+  font-weight: 700;
   text-transform: none;
   letter-spacing: 0.005em;
   line-height: 1.65;
@@ -202,16 +206,19 @@ body {
   overflow-x: hidden;
 }
 
-/* Título principal editorial com gradiente dourado metálico e linha única garantida */
+/* Título principal editorial caligráfico com gradiente dourado metálico e linha única garantida */
 .hero-couple-names {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-weight: 500;
-  font-size: clamp(2.15rem, 10.5vw, 4.75rem);
-  line-height: 1.08;
-  letter-spacing: 0.04em;
+  font-family: 'Ballet', cursive;
+  font-weight: 400;
+  font-style: normal;
+  font-optical-sizing: auto;
   white-space: nowrap;
+  font-size: clamp(2.1rem, 9.5vw, 5.2rem);
+  line-height: 1.35;
+  letter-spacing: 0;
   display: inline-block;
-  padding: 0.25rem 0.5rem;
+  padding: 0.28em 0.25em;
+  margin: -0.28em auto;
   background: linear-gradient(
     135deg,
     #7D5A1B 0%,
@@ -303,54 +310,49 @@ body {
 
 /* Ajustes exclusivos para mobile (< 640px): flores visíveis nas margens com pouco corte lateral */
 @media (max-width: 639px) {
-  .hero-couple-names {
-    letter-spacing: 0.02em;
-    padding: 0.25rem 0.15rem;
-  }
-
   .hero-floral-top-right {
     opacity: 0.34;
-    transform: translateX(20%) rotate(-8deg);
+    transform: translateX(27%) rotate(-8deg);
   }
 
   .hero-floral-top-left {
     opacity: 0.34;
-    transform: translateX(-20%) scaleX(-1) rotate(-8deg);
+    transform: translateX(-27%) scaleX(-1) rotate(-8deg);
   }
 
   .hero-floral-bottom-left {
     opacity: 0.24;
-    transform: translateX(-20%) rotate(-24deg);
+    transform: translateX(-27%) rotate(-24deg);
   }
 
   .hero-floral-bottom-right {
     opacity: 0.24;
-    transform: translateX(20%) scaleX(-1) rotate(-24deg);
+    transform: translateX(27%) scaleX(-1) rotate(-24deg);
   }
 
   .floral-cerimonia {
     opacity: 0.24;
-    transform: translateX(20%) rotate(-18deg);
+    transform: translateX(27%) rotate(-18deg);
   }
 
   .floral-presentes {
     opacity: 0.24;
-    transform: translateX(-20%) scaleY(-1) rotate(22deg);
+    transform: translateX(-27%) scaleY(-1) rotate(22deg);
   }
 
   .floral-dicas {
     opacity: 0.23;
-    transform: translateX(20%) scaleX(-1) rotate(28deg);
+    transform: translateX(27%) scaleX(-1) rotate(28deg);
   }
 
   .floral-footer-left {
     opacity: 0.24;
-    transform: translateX(-18%) rotate(-14deg);
+    transform: translateX(-27%) rotate(-14deg);
   }
 
   .floral-footer-right {
     opacity: 0.24;
-    transform: translateX(18%) scaleX(-1) rotate(-14deg);
+    transform: translateX(27%) scaleX(-1) rotate(-14deg);
   }
 }
 
@@ -587,18 +589,55 @@ body {
   animation: pulseGlow 3.2s infinite ease-in-out;
 }
 
-/* Scroll reveal */
-.reveal {
+/* Scroll reveal editorial direcional (vertical sutil + lateral esquerda/direita) */
+.reveal,
+.reveal-left,
+.reveal-right {
   opacity: 0;
-  transform: translateY(24px);
   transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
 }
 
-.reveal.visible {
+.reveal {
+  transform: translate3d(0, 28px, 0);
+}
+
+.reveal-left {
+  transform: translate3d(-56px, 0, 0);
+}
+
+.reveal-right {
+  transform: translate3d(56px, 0, 0);
+}
+
+.reveal.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0);
+}
+
+/* Mantém elevação imediata no hover dos cards após o reveal */
+.card-editorial.reveal.is-visible:hover,
+.card-editorial.reveal-left.is-visible:hover,
+.card-editorial.reveal-right.is-visible:hover {
+  transform: translateY(-3px);
+  transition-delay: 0s;
+}
+
+/* Atrasos sutis para entrada escalonada */
+.reveal-delay-1 {
+  transition-delay: 0.14s;
+}
+
+.reveal-delay-2 {
+  transition-delay: 0.28s;
+}
+
+.reveal-delay-3 {
+  transition-delay: 0.42s;
 }
 
 /* Respeita preferência de movimento reduzido do usuário */
@@ -622,7 +661,9 @@ body {
     transition: none;
   }
 
-  .reveal {
+  .reveal,
+  .reveal-left,
+  .reveal-right {
     opacity: 1;
     transform: none;
     transition: none;

@@ -32,10 +32,10 @@
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Bodoni Moda (Editorial) + Inter (Interface/Leitura) + Cormorant Garamond (Assinatura dos Noivos) -->
+  <!-- Google Fonts: Ballet (Assinatura dos Noivos) + Bodoni Moda (Editorial) + Inter (Interface/Leitura) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Configuração de Tema do Tailwind -->
   <script>
@@ -45,7 +45,7 @@
           fontFamily: {
             serif: ['"Bodoni Moda"', 'Georgia', 'serif'],
             sans: ['"Inter"', 'system-ui', 'sans-serif'],
-            couple: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            couple: ['"Ballet"', 'cursive'],
           },
           colors: {
             ivory: 'var(--bg-page)',
@@ -129,13 +129,13 @@
         src="./assets/images/flor-background.png"
         alt=""
         aria-hidden="true"
-        class="floral-ornament hero-floral-top-right -top-6 sm:-top-8 md:-top-10 right-0 w-48 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
+        class="floral-ornament hero-floral-top-right -top-6 sm:-top-8 md:-top-10 right-0 w-44 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
       />
       <img
         src="./assets/images/flor-background.png"
         alt=""
         aria-hidden="true"
-        class="floral-ornament hero-floral-top-left top-20 sm:top-28 md:top-36 left-0 w-48 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
+        class="floral-ornament hero-floral-top-left top-20 sm:top-28 md:top-36 left-0 w-44 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
       />
       <img
         src="./assets/images/flor-background.png"
@@ -166,9 +166,9 @@
         </div>
 
         <!-- Versículo -->
-        <blockquote class="animate-hero-1 hero-verse max-w-3xl mx-auto text-xl sm:text-2xl font-medium">
+        <blockquote class="animate-hero-1 hero-verse max-w-3xl mx-auto text-xl sm:text-2xl font-bold">
           “Assim, eles já não são dois, mas uma só carne. Portanto,<br class="hidden sm:inline" /> o que Deus uniu, ninguém separa.”
-          <span class="serif-lining block mt-4 sm:mt-5 not-italic text-sm sm:text-base font-medium text-gold-dark/90">(Mateus 19:6)</span>
+          <span class="serif-lining block mt-4 sm:mt-5 not-italic text-sm sm:text-base font-semibold text-gold-dark/90">(Mateus 19:6)</span>
         </blockquote>
 
         <!-- Bênção e Pais -->
@@ -196,9 +196,9 @@
         </div>
 
         <!-- Nomes dos Noivos em Linha Única com Gradiente Dourado -->
-        <div class="animate-hero-2 my-16 sm:my-24 text-center overflow-x-clip">
+        <div class="animate-hero-2 my-16 sm:my-24 text-center">
           <h1 class="hero-couple-names">
-            Gabrielly <span class="italic font-normal px-1">&amp;</span> Gabriel
+            Gabrielly <span class="font-normal px-1">&amp;</span> Gabriel
           </h1>
         </div>
 
@@ -345,7 +345,7 @@
     </section>
 
     <!-- SEÇÃO: CERIMÔNIA E LOCALIZAÇÃO COM GOOGLE MAPS IFRAME -->
-    <section id="cerimonia" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 reveal">
+    <section id="cerimonia" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6">
       <!-- Halo integrado ao fundo e ornamento floral na borda inferior direita -->
       <div class="floral-aura -bottom-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
       <img
@@ -356,7 +356,7 @@
       />
 
       <div class="relative z-10 max-w-5xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+      <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
         <span class="section-kicker text-gold-dark">Onde e Quando</span>
         <h2 class="section-title text-3xl sm:text-5xl text-ink mt-3">Cerimônia e Recepção</h2>
         <div class="gold-divider" aria-hidden="true"><span></span></div>
@@ -368,7 +368,7 @@
       <!-- Blocos QUANDO e ONDE empilhados verticalmente com medalhões dourados -->
       <div class="pt-10 border-t border-gold/25 flex flex-col items-center gap-12 sm:gap-16 max-w-xl mx-auto text-center">
         <!-- Bloco 1: Quando -->
-        <div class="flex flex-col items-center">
+        <div class="reveal-left flex flex-col items-center">
           <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border border-gold/30 bg-white/80 flex items-center justify-center shadow-sm">
             <i data-lucide="clock" class="w-7 h-7 sm:w-8 sm:h-8 stroke-[1.5] text-gold-dark"></i>
           </div>
@@ -388,7 +388,7 @@
         <div class="cerimonia-divider" aria-hidden="true"><span></span></div>
 
         <!-- Bloco 2: Onde -->
-        <div class="flex flex-col items-center">
+        <div class="reveal-right flex flex-col items-center">
           <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border border-gold/30 bg-white/80 flex items-center justify-center shadow-sm">
             <i data-lucide="map-pin" class="w-7 h-7 sm:w-8 sm:h-8 stroke-[1.5] text-gold-dark"></i>
           </div>
@@ -436,7 +436,7 @@
       </div>
 
       <!-- Mapa Incorporado Google Maps (Iframe) -->
-      <div class="cerimonia-map-frame mt-14 rounded-2xl overflow-hidden border border-gold/30 shadow-md bg-white">
+      <div class="reveal reveal-delay-1 cerimonia-map-frame mt-14 rounded-2xl overflow-hidden border border-gold/30 shadow-md bg-white">
         <iframe
           title="Mapa de localização do casamento - Estr. do Gopiúva, 741, Carapicuíba - SP"
           src="https://maps.google.com/maps?q=Estr.%20do%20Gopi%C3%BAva,%20741%20-%20Parque%20Jandaia,%20Carapicu%C3%ADba%20-%20SP,%2006330-000&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -449,9 +449,9 @@
     </section>
 
     <!-- SEÇÃO: CONFIRMAÇÃO DE PRESENÇA (RSVP EM 3 ETAPAS) -->
-    <section id="rsvp" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 bg-champagne/55 border-y border-gold/20 reveal">
+    <section id="rsvp" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 bg-champagne/55 border-y border-gold/20">
       <div class="relative z-10 max-w-3xl mx-auto">
-        <div class="text-center mb-12 sm:mb-14">
+        <div class="reveal text-center mb-12 sm:mb-14">
           <span class="section-kicker text-gold-dark">RSVP Oficial</span>
           <h2 class="section-title text-3xl sm:text-5xl text-ink mt-3">Confirme sua Presença</h2>
           <div class="gold-divider" aria-hidden="true"><span></span></div>
@@ -461,7 +461,7 @@
         </div>
 
         <!-- Indicador de Progresso das 3 Etapas -->
-        <div id="rsvp-stepper" class="mb-9 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-sm sm:text-base font-semibold">
+        <div id="rsvp-stepper" class="reveal-left mb-9 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-sm sm:text-base font-semibold">
           <div id="step-badge-1" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-gold text-white shadow-sm transition-colors">
             <span>1. Buscar nome</span>
           </div>
@@ -476,7 +476,7 @@
         </div>
 
         <!-- Card Principal do RSVP -->
-        <div class="card-editorial card-editorial-static rounded-3xl p-7 sm:p-10">
+        <div class="reveal-right card-editorial card-editorial-static rounded-3xl p-7 sm:p-10">
 
           <!-- ETAPA 1: BUSCA DO CONVIDADO -->
           <div id="rsvp-step-1">
@@ -681,7 +681,7 @@
     </section>
 
     <!-- SEÇÃO: LISTA DE PRESENTES -->
-    <section id="presentes" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 reveal">
+    <section id="presentes" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6">
       <!-- Halo integrado ao fundo e ornamento floral emergindo da margem esquerda -->
       <div class="floral-aura top-4 sm:top-10 -left-24 sm:-left-28 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
       <img
@@ -692,7 +692,7 @@
       />
 
       <div class="relative z-10 max-w-5xl mx-auto">
-      <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+      <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
         <span class="section-kicker text-gold-dark">Mimo aos Noivos</span>
         <h2 class="section-title text-3xl sm:text-5xl text-ink mt-3">Lista de Presentes</h2>
         <div class="gold-divider" aria-hidden="true"><span></span></div>
@@ -703,7 +703,7 @@
 
       <div class="max-w-3xl mx-auto space-y-8">
         <!-- Presente em Valor Livre (Pix) -->
-        <div class="card-editorial rounded-3xl p-7 sm:p-10 text-center border-gold/45">
+        <div class="reveal-left card-editorial rounded-3xl p-7 sm:p-10 text-center border-gold/45">
           <div class="w-14 h-14 rounded-2xl bg-champagne border border-gold/35 flex items-center justify-center text-gold-dark mx-auto mb-6">
             <i data-lucide="heart" class="w-7 h-7"></i>
           </div>
@@ -727,7 +727,7 @@
         </div>
 
         <!-- Faixa Horizontal: Lista de Presentes na Loja Parceira -->
-        <div class="bg-white border border-gold/30 rounded-3xl p-7 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
+        <div class="reveal-right bg-white border border-gold/30 rounded-3xl p-7 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
           <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
             <div class="w-14 h-14 rounded-full bg-champagne border border-gold/30 flex items-center justify-center text-gold-dark shrink-0">
               <i data-lucide="gift" class="w-6 h-6"></i>
@@ -757,7 +757,7 @@
     </section>
 
     <!-- SEÇÃO: DICAS E ORIENTAÇÕES -->
-    <section id="dicas" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 bg-champagne/45 border-t border-gold/20 reveal">
+    <section id="dicas" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 bg-champagne/45 border-t border-gold/20">
       <!-- Halo integrado ao fundo e ornamento floral no canto superior direito -->
       <div class="floral-aura -top-14 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
       <img
@@ -768,14 +768,14 @@
       />
 
       <div class="relative z-10 max-w-5xl mx-auto">
-        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+        <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <span class="section-kicker text-gold-dark">Informações Úteis</span>
           <h2 class="section-title text-3xl sm:text-5xl text-ink mt-3">Dicas e Orientações</h2>
           <div class="gold-divider" aria-hidden="true"><span></span></div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-          <div class="card-editorial rounded-3xl p-7 sm:p-9">
+          <div class="reveal-left card-editorial rounded-3xl p-7 sm:p-9">
             <div class="w-12 h-12 rounded-2xl bg-champagne border border-gold/30 flex items-center justify-center text-gold-dark mb-5">
               <i data-lucide="shirt" class="w-6 h-6"></i>
             </div>
@@ -790,7 +790,7 @@
             </div>
           </div>
 
-          <div class="card-editorial rounded-3xl p-7 sm:p-9">
+          <div class="reveal reveal-delay-1 card-editorial rounded-3xl p-7 sm:p-9">
             <div class="w-12 h-12 rounded-2xl bg-champagne border border-gold/30 flex items-center justify-center text-gold-dark mb-5">
               <i data-lucide="alarm-clock" class="w-6 h-6"></i>
             </div>
@@ -800,7 +800,7 @@
             </p>
           </div>
 
-          <div class="card-editorial rounded-3xl p-7 sm:p-9">
+          <div class="reveal-right reveal-delay-2 card-editorial rounded-3xl p-7 sm:p-9">
             <div class="w-12 h-12 rounded-2xl bg-champagne border border-gold/30 flex items-center justify-center text-gold-dark mb-5">
               <i data-lucide="camera" class="w-6 h-6"></i>
             </div>
@@ -845,7 +845,7 @@
         class="w-16 h-16 rounded-full object-cover mx-auto mb-5 border border-gold/35"
         onerror="this.style.display='none'"
       />
-      <p class="font-couple text-2xl sm:text-3xl font-semibold text-ink">Gabrielly &amp; Gabriel</p>
+      <p class="font-couple text-3xl sm:text-4xl font-normal text-ink py-1">Gabrielly &amp; Gabriel</p>
       <p class="mt-2 font-sans text-sm sm:text-base text-ink/70">17 de Abril de 2027 • Carapicuíba, SP</p>
     </div>
   </footer>

@@ -1113,26 +1113,37 @@ function initNavigationAndScrollSpy() {
 // 6. ANIMAÇÕES DE SCROLL & INICIALIZAÇÃO
 // ==========================================================================
 
-function initRevealAnimations() {
-  const elements = document.querySelectorAll(".reveal");
+function initScrollReveal() {
+  const revealElements = document.querySelectorAll(".reveal, .reveal-left, .reveal-right");
+  if (!revealElements.length) return;
+
   if (!("IntersectionObserver" in window)) {
-    elements.forEach((el) => el.classList.add("visible"));
+    revealElements.forEach((el) => el.classList.add("is-visible"));
     return;
   }
 
   const observer = new IntersectionObserver(
-    (entries) => {
+    (entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.12 }
+    {
+      threshold: 0.08,
+      rootMargin: "0px 0px -80px 0px"
+    }
   );
 
-  elements.forEach((el) => observer.observe(el));
+  revealElements.forEach((el) => observer.observe(el));
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initScrollReveal);
+} else {
+  initScrollReveal();
 }
 
 function initModalEvents() {
@@ -1167,7 +1178,6 @@ document.addEventListener("DOMContentLoaded", () => {
   setInterval(updateCountdown, 1000);
   restoreLockedRsvpStateIfConfirmed();
   initNavigationAndScrollSpy();
-  initRevealAnimations();
   initModalEvents();
   initSearchEvents();
   loadGuestsData();
