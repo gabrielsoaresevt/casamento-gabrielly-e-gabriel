@@ -589,20 +589,20 @@ body {
 }
 
 /* ==========================================================================
-   ASSINATURA CALIGRÁFICA BALLET (3 linhas no mobile, 1 linha no desktop)
+   ASSINATURA CALIGRÁFICA BALLET (3 linhas em diagonal no mobile, 1 linha no desktop)
    ========================================================================== */
 .hero-couple-names {
   font-family: 'Ballet', cursive !important;
   font-weight: 400 !important;
   font-style: normal !important;
   font-optical-sizing: auto;
+  display: block !important;
   white-space: normal;
-  font-size: clamp(3.6rem, 16vw, 4.6rem);
-  line-height: 1.05;
+  font-size: clamp(3.8rem, 16.5vw, 4.8rem);
+  line-height: 1.25;
   letter-spacing: 0;
-  display: inline-block;
-  padding: 0.22em 0.18em;
-  margin: -0.18em auto;
+  padding: 0.28em 0.25em;
+  margin: -0.22em auto;
   background: linear-gradient(
     135deg,
     #7D5A1B 0%,
@@ -621,6 +621,8 @@ body {
 
 @media (min-width: 640px) {
   .hero-couple-names {
+    display: inline-block !important;
+    width: auto;
     white-space: nowrap;
     font-size: clamp(3.2rem, 7.5vw, 5.4rem);
     line-height: 1.35;
