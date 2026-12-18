@@ -4,21 +4,25 @@
    ========================================================================== */
 
 :root {
-  --bg-ivory: #FDFBF7;
+  /* Versão original (descomente esta linha e comente a de baixo para reverter na hora): */
+  /* --bg-page: #FDFBF7; */
+  --bg-page: #FCF6F5; /* Blush/rosa champagne ultra-sutil e sóbrio */
+  --bg-ivory: var(--bg-page);
   --bg-champagne: #F6F0E6;
   --gold-primary: #B89146;
   --gold-light: #D4B36A;
   --gold-dark: #8C6723;
   --rosewater-soft: #F7E3E7;
   --rosewater-blush: #E6A4AE;
-  --rose-tint: rgba(230, 164, 174, 0.24);
-  --champagne-tint: rgba(212, 179, 106, 0.16);
+  --rose-tint: rgba(246, 210, 215, 0.45);
+  --rose-soft-tint: rgba(247, 221, 227, 0.36);
+  --champagne-tint: rgba(235, 215, 175, 0.20);
   --text-ink: #22201E;
 }
 
 html {
   font-size: 17px; /* Fonte ampliada para leitura confortável de todos os convidados */
-  background-color: var(--bg-ivory);
+  background-color: var(--bg-page);
   color: var(--text-ink);
 }
 
@@ -35,7 +39,8 @@ section[id] {
 
 /* Cabeçalho em vidro fosco translúcido (Glassmorphism) */
 .header-glass {
-  background-color: rgba(253, 251, 247, 0.72);
+  background-color: rgba(252, 246, 245, 0.74);
+  background-color: color-mix(in srgb, var(--bg-page) 74%, transparent);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(184, 145, 70, 0.22);
@@ -188,7 +193,7 @@ section[id] {
 
 body {
   font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-  background-color: var(--bg-ivory);
+  background-color: var(--bg-page);
   color: var(--text-ink);
   overflow-x: hidden;
 }
@@ -217,18 +222,152 @@ body {
   filter: drop-shadow(0 2px 10px rgba(184, 145, 70, 0.15));
 }
 
-/* Manchas orgânicas aquareladas sutis (rosé + champanhe) nos cantos */
+/* Aura/halo difuso integrado ao fundo da página (var(--bg-page)) atrás de cada flor */
+.floral-aura {
+  position: absolute;
+  z-index: 0;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    rgba(236, 198, 200, 0.50) 0%,
+    rgba(244, 224, 212, 0.28) 42%,
+    transparent 75%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Ornamentos florais orgânicos brotando das bordas */
+.floral-ornament {
+  position: absolute;
+  z-index: 0;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Hero (#inicio): assimetria elegante com ~35% cortado fora das margens */
+.hero-floral-top-right {
+  opacity: 0.34;
+  transform: translateX(35%) rotate(-8deg);
+}
+
+.hero-floral-top-left {
+  opacity: 0.34;
+  transform: translateX(-35%) scaleX(-1) rotate(-8deg);
+}
+
+.hero-floral-bottom-left {
+  opacity: 0.2;
+  transform: translateX(-32%) rotate(-24deg);
+}
+
+.hero-floral-bottom-right {
+  opacity: 0.2;
+  transform: translateX(32%) scaleX(-1) rotate(-24deg);
+}
+
+/* Flores estratégicas e variadas nas demais seções */
+.floral-cerimonia {
+  opacity: 0.19;
+  transform: translateX(34%) rotate(-18deg);
+}
+
+.floral-presentes {
+  opacity: 0.19;
+  transform: translateX(-36%) scaleY(-1) rotate(22deg);
+}
+
+.floral-dicas {
+  opacity: 0.18;
+  transform: translateX(36%) scaleX(-1) rotate(28deg);
+}
+
+/* Flores simétricas no rodapé */
+.floral-footer-left {
+  opacity: 0.2;
+  transform: translateX(-34%) rotate(-14deg);
+}
+
+.floral-footer-right {
+  opacity: 0.2;
+  transform: translateX(34%) scaleX(-1) rotate(-14deg);
+}
+
+/* Divisor horizontal editorial entre QUANDO e ONDE em #cerimonia */
+.cerimonia-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 240px;
+}
+
+.cerimonia-divider::before,
+.cerimonia-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 145, 70, 0.5), transparent);
+}
+
+.cerimonia-divider span {
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border: 1.25px solid var(--gold-primary);
+  background-color: #F6E2E4;
+  display: inline-block;
+}
+
+/* Mini-calendário editorial de Abril de 2027 */
+.editorial-calendar {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.calendar-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 170px;
+  margin: 0.75rem auto 1rem;
+}
+
+.calendar-divider::before,
+.calendar-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 145, 70, 0.5), transparent);
+}
+
+.calendar-divider span {
+  width: 6px;
+  height: 6px;
+  transform: rotate(45deg);
+  border: 1px solid var(--gold-primary);
+  background-color: #F6E2E4;
+  display: inline-block;
+}
+
+/* Manchas orgânicas aquareladas sutis integradas ao fundo da página */
 .organic-wash-top-right {
   position: absolute;
   top: -90px;
   right: -90px;
-  width: 440px;
-  height: 440px;
+  width: 480px;
+  height: 480px;
   background: radial-gradient(
-    circle at 60% 40%,
-    var(--rose-tint) 0%,
-    var(--champagne-tint) 48%,
-    transparent 72%
+    circle,
+    rgba(236, 198, 200, 0.50) 0%,
+    rgba(244, 224, 212, 0.28) 42%,
+    var(--bg-page) 75%
   );
   border-radius: 58% 42% 65% 35% / 44% 56% 44% 56%;
   filter: blur(28px);
@@ -241,13 +380,13 @@ body {
   position: absolute;
   bottom: -80px;
   left: -90px;
-  width: 420px;
-  height: 420px;
+  width: 460px;
+  height: 460px;
   background: radial-gradient(
-    circle at 40% 60%,
-    var(--rose-tint) 0%,
-    var(--champagne-tint) 50%,
-    transparent 74%
+    circle,
+    rgba(236, 198, 200, 0.50) 0%,
+    rgba(244, 224, 212, 0.28) 42%,
+    var(--bg-page) 75%
   );
   border-radius: 42% 58% 38% 62% / 55% 42% 58% 45%;
   filter: blur(28px);
@@ -271,8 +410,10 @@ body {
 
 .card-editorial:hover {
   transform: translateY(-3px);
-  border-color: rgba(184, 145, 70, 0.52);
-  box-shadow: 0 18px 42px -12px rgba(184, 145, 70, 0.16);
+  border-color: rgba(210, 146, 152, 0.52);
+  box-shadow:
+    0 18px 42px -12px rgba(184, 145, 70, 0.14),
+    0 8px 22px -10px rgba(230, 152, 166, 0.22);
 }
 
 /* Cartão editorial estático (sem elevação no hover, ideal para formulários) */
@@ -310,7 +451,7 @@ body {
   content: "";
   flex: 1;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(184, 145, 70, 0.55), transparent);
+  background: linear-gradient(90deg, transparent, rgba(230, 164, 174, 0.55), rgba(184, 145, 70, 0.6), transparent);
 }
 
 .gold-divider span {
@@ -318,7 +459,7 @@ body {
   height: 9px;
   transform: rotate(45deg);
   border: 1.5px solid var(--gold-primary);
-  background-color: var(--rosewater-soft);
+  background-color: #F3D1DA;
   display: inline-block;
 }
 

@@ -47,7 +47,7 @@
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
           },
           colors: {
-            ivory: '#FDFBF7',
+            ivory: 'var(--bg-page)',
             champagne: '#F6F0E6',
             gold: {
               DEFAULT: '#B89146',
@@ -117,40 +117,37 @@
   <main>
     <!-- HERO / CAPA DO CONVITE -->
     <section id="inicio" class="relative overflow-hidden pt-14 pb-24 sm:pt-20 sm:pb-28 px-4 sm:px-6 border-b border-gold/20">
-      <!-- Manchas orgânicas aquareladas sutis -->
+      <!-- Manchas orgânicas aquareladas e halos suaves integrados ao fundo da página -->
       <div class="organic-wash-top-right" aria-hidden="true"></div>
       <div class="organic-wash-bottom-left" aria-hidden="true"></div>
+      <div class="floral-aura top-12 sm:top-20 md:top-24 -left-24 sm:-left-28 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
+      <div class="floral-aura -bottom-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
 
-      <!-- Ramos botânicos ancorados exatamente nas 4 quinas -->
-      <svg class="pointer-events-none absolute top-0 left-0 w-36 sm:w-52 h-36 sm:h-52 text-gold/35" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-        <path d="M-8 -8 C45 35, 92 78, 138 142" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M28 24 C65 18, 92 32, 108 55 C82 58, 52 46, 28 24 Z" stroke="currentColor" stroke-width="1.1" fill="#F7E3E7" fill-opacity="0.35"/>
-        <path d="M58 55 C52 92, 66 122, 88 138 C92 112, 80 82, 58 55 Z" stroke="currentColor" stroke-width="1.1" fill="#F7E3E7" fill-opacity="0.3"/>
-        <path d="M88 86 C122 82, 148 94, 162 114 C138 118, 110 106, 88 86 Z" stroke="currentColor" stroke-width="1.1"/>
-        <circle cx="144" cy="148" r="3.5" fill="#E6A4AE" fill-opacity="0.55"/>
-      </svg>
-
-      <svg class="pointer-events-none absolute top-0 right-0 w-36 sm:w-52 h-36 sm:h-52 text-gold/35" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-        <path d="M228 -8 C175 35, 128 78, 82 142" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M192 24 C155 18, 128 32, 112 55 C138 58, 168 46, 192 24 Z" stroke="currentColor" stroke-width="1.1" fill="#F7E3E7" fill-opacity="0.35"/>
-        <path d="M162 55 C168 92, 154 122, 132 138 C128 112, 140 82, 162 55 Z" stroke="currentColor" stroke-width="1.1" fill="#F7E3E7" fill-opacity="0.3"/>
-        <path d="M132 86 C98 82, 72 94, 58 114 C82 118, 110 106, 132 86 Z" stroke="currentColor" stroke-width="1.1"/>
-        <circle cx="76" cy="148" r="3.5" fill="#E6A4AE" fill-opacity="0.55"/>
-      </svg>
-
-      <svg class="pointer-events-none absolute bottom-0 left-0 w-36 sm:w-52 h-36 sm:h-52 text-gold/35" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-        <path d="M-8 228 C45 185, 92 142, 138 78" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M28 196 C65 202, 92 188, 108 165 C82 162, 52 174, 28 196 Z" stroke="currentColor" stroke-width="1.1" fill="#F7E3E7" fill-opacity="0.35"/>
-        <path d="M58 165 C52 128, 66 98, 88 82 C92 108, 80 138, 58 165 Z" stroke="currentColor" stroke-width="1.1"/>
-        <circle cx="144" cy="72" r="3.5" fill="#E6A4AE" fill-opacity="0.55"/>
-      </svg>
-
-      <svg class="pointer-events-none absolute bottom-0 right-0 w-36 sm:w-52 h-36 sm:h-52 text-gold/35" viewBox="0 0 220 220" fill="none" aria-hidden="true">
-        <path d="M228 228 C175 185, 128 142, 82 78" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path d="M192 196 C155 202, 128 188, 112 165 C138 162, 168 174, 192 196 Z" stroke="currentColor" stroke-width="1.1" fill="#F7E3E7" fill-opacity="0.35"/>
-        <path d="M162 165 C168 128, 154 98, 132 82 C128 108, 140 138, 162 165 Z" stroke="currentColor" stroke-width="1.1"/>
-        <circle cx="76" cy="72" r="3.5" fill="#E6A4AE" fill-opacity="0.55"/>
-      </svg>
+      <!-- Ornamentos florais assimétricos brotando das bordas da abertura -->
+      <img
+        src="./assets/images/flor-background.png"
+        alt=""
+        aria-hidden="true"
+        class="floral-ornament hero-floral-top-right -top-6 sm:-top-8 md:-top-10 right-0 w-56 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
+      />
+      <img
+        src="./assets/images/flor-background.png"
+        alt=""
+        aria-hidden="true"
+        class="floral-ornament hero-floral-top-left top-20 sm:top-28 md:top-36 left-0 w-56 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
+      />
+      <img
+        src="./assets/images/flor-background.png"
+        alt=""
+        aria-hidden="true"
+        class="floral-ornament hero-floral-bottom-left -bottom-12 left-0 w-44 sm:w-52 md:w-64 h-auto object-contain"
+      />
+      <img
+        src="./assets/images/flor-background.png"
+        alt=""
+        aria-hidden="true"
+        class="floral-ornament hero-floral-bottom-right -bottom-12 right-0 w-44 sm:w-52 md:w-64 h-auto object-contain"
+      />
 
       <!-- Conteúdo Central do Convite -->
       <div class="relative z-10 max-w-4xl mx-auto text-center">
@@ -214,7 +211,7 @@
           </p>
         </div>
 
-        <!-- Contagem Regressiva -->
+        <!-- Contagem Regressiva + Mini-Calendário Editorial + CTA -->
         <div class="animate-hero-4 mt-12 max-w-2xl mx-auto">
           <p class="countdown-kicker mb-5">
             CONTAGEM REGRESSIVA PARA O GRANDE DIA
@@ -238,7 +235,96 @@
             </div>
           </div>
 
-          <div class="mt-10">
+          <!-- Mini-Calendário Editorial de Abril de 2027 -->
+          <div
+            class="editorial-calendar my-8 sm:my-10 max-w-[320px] sm:max-w-[360px] mx-auto bg-white/75 backdrop-blur-sm border border-gold/30 ring-1 ring-gold/15 ring-inset rounded-3xl p-6 sm:p-8 shadow-[0_12px_35px_-12px_rgba(140,103,35,0.12)]"
+            aria-label="Calendário de Abril de 2027 destacando o sábado, dia 17"
+          >
+            <p class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-gold-dark">
+              SAVE THE DATE
+            </p>
+            <p class="serif-lining text-2xl sm:text-[26px] font-semibold text-ink mt-1 leading-tight">
+              Abril de 2027
+            </p>
+            <div class="calendar-divider" aria-hidden="true"><span></span></div>
+
+            <!-- Dias da semana (Domingo a Sábado) -->
+            <div class="grid grid-cols-7 text-center font-sans text-[11px] font-semibold tracking-[0.14em] text-gold-dark mb-3" aria-hidden="true">
+              <span>D</span>
+              <span>S</span>
+              <span>T</span>
+              <span>Q</span>
+              <span>Q</span>
+              <span>S</span>
+              <span>S</span>
+            </div>
+
+            <!-- Grade exata de Abril de 2027 -->
+            <div class="grid grid-cols-7 gap-y-3 sm:gap-y-3.5 items-center text-center font-sans text-sm tabular-nums text-[#4A4642]">
+              <!-- Semana 1 -->
+              <span></span>
+              <span></span>
+              <span></span>
+              <span></span>
+              <span class="py-1">1</span>
+              <span class="py-1">2</span>
+              <span class="py-1">3</span>
+
+              <!-- Semana 2 -->
+              <span class="py-1">4</span>
+              <span class="py-1">5</span>
+              <span class="py-1">6</span>
+              <span class="py-1">7</span>
+              <span class="py-1">8</span>
+              <span class="py-1">9</span>
+              <span class="py-1">10</span>
+
+              <!-- Semana 3 -->
+              <span class="py-1">11</span>
+              <span class="py-1">12</span>
+              <span class="py-1">13</span>
+              <span class="py-1">14</span>
+              <span class="py-1">15</span>
+              <span class="py-1">16</span>
+              <span class="relative inline-flex items-center justify-center h-8" aria-label="Dia 17 de Abril de 2027, dia do casamento">
+                <svg
+                  class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 sm:w-12 sm:h-12 pointer-events-none"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M24 41.5C24 41.5 6.8 30.2 6.8 18.2C6.8 11.7 11.9 7.2 17.8 7.2C21.1 7.2 23 8.8 24 10.9C25 8.8 26.9 7.2 30.2 7.2C36.1 7.2 41.2 11.7 41.2 18.2C41.2 30.2 24 41.5 24 41.5Z"
+                    fill="#F6E2E4"
+                    stroke="#8C6723"
+                    stroke-width="1.3"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <strong class="relative z-10 text-sm sm:text-base font-bold text-[#725116] leading-none -mt-0.5">17</strong>
+              </span>
+
+              <!-- Semana 4 -->
+              <span class="py-1">18</span>
+              <span class="py-1">19</span>
+              <span class="py-1">20</span>
+              <span class="py-1">21</span>
+              <span class="py-1">22</span>
+              <span class="py-1">23</span>
+              <span class="py-1">24</span>
+
+              <!-- Semana 5 -->
+              <span class="py-1">25</span>
+              <span class="py-1">26</span>
+              <span class="py-1">27</span>
+              <span class="py-1">28</span>
+              <span class="py-1">29</span>
+              <span class="py-1">30</span>
+              <span></span>
+            </div>
+          </div>
+
+          <div class="mt-2">
             <a
               href="#rsvp"
               class="btn-gold-glow inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gold hover:bg-gold-dark text-white font-semibold text-base sm:text-lg transition-all"
@@ -252,7 +338,17 @@
     </section>
 
     <!-- SEÇÃO: CERIMÔNIA E LOCALIZAÇÃO COM GOOGLE MAPS IFRAME -->
-    <section id="cerimonia" class="py-20 sm:py-28 px-4 sm:px-6 max-w-5xl mx-auto reveal">
+    <section id="cerimonia" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 reveal">
+      <!-- Halo integrado ao fundo e ornamento floral na borda inferior direita -->
+      <div class="floral-aura -bottom-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
+      <img
+        src="./assets/images/flor-background.png"
+        alt=""
+        aria-hidden="true"
+        class="floral-ornament floral-cerimonia right-0 -bottom-10 w-56 sm:w-72 md:w-80 h-auto object-contain"
+      />
+
+      <div class="relative z-10 max-w-5xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
         <span class="section-kicker text-gold-dark">Onde e Quando</span>
         <h2 class="section-title text-3xl sm:text-5xl text-ink mt-3">Cerimônia e Recepção</h2>
@@ -262,43 +358,50 @@
         </p>
       </div>
 
-      <!-- Faixa Editorial Simétrica: Quando + Onde -->
-      <div class="pt-12 border-t border-gold/25 grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-0 items-start max-w-5xl mx-auto text-center">
-        <!-- Coluna Esquerda: Quando -->
-        <div class="pb-12 md:pb-0 md:px-8 border-b border-gold/25 md:border-b-0 md:border-r md:border-gold/30 flex flex-col items-center">
-          <i data-lucide="clock" class="w-5 h-5 stroke-[1.5] text-gold mb-2.5"></i>
-          <span class="font-sans text-[11px] uppercase tracking-[0.22em] font-semibold text-gold-dark">
+      <!-- Blocos QUANDO e ONDE empilhados verticalmente com medalhões dourados -->
+      <div class="pt-10 border-t border-gold/25 flex flex-col items-center gap-12 sm:gap-16 max-w-xl mx-auto text-center">
+        <!-- Bloco 1: Quando -->
+        <div class="flex flex-col items-center">
+          <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border border-gold/30 bg-white/80 flex items-center justify-center shadow-sm">
+            <i data-lucide="clock" class="w-7 h-7 sm:w-8 sm:h-8 stroke-[1.5] text-gold-dark"></i>
+          </div>
+          <span class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-gold-dark mt-4 mb-2">
             Quando
           </span>
-          <h3 class="block-title text-2xl sm:text-3xl text-ink mt-2.5">
+          <h3 class="block-title text-3xl sm:text-[38px] text-ink leading-tight">
             Data e Horário
           </h3>
-          <p class="serif-lining mt-5 text-xl font-normal text-ink leading-8">
+          <p class="serif-lining mt-4 text-base sm:text-lg font-normal text-ink leading-relaxed">
             Sábado, 17 de Abril de 2027<br />
             às <strong class="font-bold text-ink">18h00</strong>
           </p>
         </div>
 
-        <!-- Coluna Direita: Onde -->
-        <div class="md:px-8 flex flex-col items-center">
-          <i data-lucide="map-pin" class="w-5 h-5 stroke-[1.5] text-gold mb-2.5"></i>
-          <span class="font-sans text-[11px] uppercase tracking-[0.22em] font-semibold text-gold-dark">
+        <!-- Divisor horizontal editorial delicado -->
+        <div class="cerimonia-divider" aria-hidden="true"><span></span></div>
+
+        <!-- Bloco 2: Onde -->
+        <div class="flex flex-col items-center">
+          <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border border-gold/30 bg-white/80 flex items-center justify-center shadow-sm">
+            <i data-lucide="map-pin" class="w-7 h-7 sm:w-8 sm:h-8 stroke-[1.5] text-gold-dark"></i>
+          </div>
+          <span class="font-sans text-[11px] sm:text-xs uppercase tracking-[0.22em] font-semibold text-gold-dark mt-4 mb-2">
             Onde
           </span>
-          <h3 class="block-title text-2xl sm:text-3xl text-ink mt-2.5">
+          <h3 class="block-title text-3xl sm:text-[38px] text-ink leading-tight">
             Local do Evento
           </h3>
-          <p class="mt-5 font-sans text-base leading-7 text-[#4A4642]">
+          <p class="mt-4 font-sans text-base sm:text-lg leading-relaxed text-[#4A4642]">
             <strong class="font-semibold text-ink">Estr. do Gopiúva, 741</strong> — Parque Jandaia<br />
             Carapicuíba - SP <span class="text-gold mx-1" aria-hidden="true">•</span> CEP <span class="tabular-nums">06330-000</span>
           </p>
 
-          <!-- Botões de Ação alinhados na mesma linha no desktop -->
-          <div class="mt-7 flex flex-wrap sm:flex-nowrap items-center justify-center gap-2.5">
+          <!-- Botões de Ação alinhados lado a lado -->
+          <div class="mt-7 flex flex-wrap sm:flex-nowrap items-center justify-center gap-3">
             <button
               type="button"
               onclick="copyText('Estr. do Gopiúva, 741 - Parque Jandaia, Carapicuíba - SP, 06330-000', 'Endereço copiado!')"
-              class="inline-flex items-center gap-1.5 py-2.5 px-3.5 rounded-full border border-gold/40 bg-white/85 hover:bg-champagne text-ink font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+              class="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-full border border-gold/40 bg-white/85 hover:bg-champagne text-ink font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
             >
               <i data-lucide="copy" class="w-3.5 h-3.5 text-gold-dark"></i>
               <span>Copiar Endereço</span>
@@ -307,7 +410,7 @@
               href="https://www.google.com/maps/search/?api=1&query=Estr.+do+Gopi%C3%BAva,+741+-+Parque+Jandaia,+Carapicu%C3%ADba+-+SP,+06330-000"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 py-2.5 px-3.5 rounded-full bg-ink hover:bg-ink/85 text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+              class="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-full bg-ink hover:bg-ink/85 text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
             >
               <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
               <span>Google Maps</span>
@@ -316,7 +419,7 @@
               href="https://waze.com/ul?q=Estr.%20do%20Gopi%C3%BAva%2C%20741%20-%20Parque%20Jandaia%2C%20Carapicu%C3%ADba%20-%20SP%2C%2006330-000&navigate=yes"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 py-2.5 px-3.5 rounded-full bg-gold hover:bg-gold-dark text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+              class="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-full bg-gold hover:bg-gold-dark text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
             >
               <i data-lucide="car" class="w-3.5 h-3.5"></i>
               <span>Waze</span>
@@ -335,11 +438,12 @@
           referrerpolicy="no-referrer-when-downgrade"
         ></iframe>
       </div>
+      </div>
     </section>
 
     <!-- SEÇÃO: CONFIRMAÇÃO DE PRESENÇA (RSVP EM 3 ETAPAS) -->
-    <section id="rsvp" class="py-20 sm:py-28 px-4 sm:px-6 bg-champagne/55 border-y border-gold/20 reveal">
-      <div class="max-w-3xl mx-auto">
+    <section id="rsvp" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 bg-champagne/55 border-y border-gold/20 reveal">
+      <div class="relative z-10 max-w-3xl mx-auto">
         <div class="text-center mb-12 sm:mb-14">
           <span class="section-kicker text-gold-dark">RSVP Oficial</span>
           <h2 class="section-title text-3xl sm:text-5xl text-ink mt-3">Confirme sua Presença</h2>
@@ -570,7 +674,17 @@
     </section>
 
     <!-- SEÇÃO: LISTA DE PRESENTES -->
-    <section id="presentes" class="py-20 sm:py-28 px-4 sm:px-6 max-w-5xl mx-auto reveal">
+    <section id="presentes" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 reveal">
+      <!-- Halo integrado ao fundo e ornamento floral emergindo da margem esquerda -->
+      <div class="floral-aura top-4 sm:top-10 -left-24 sm:-left-28 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
+      <img
+        src="./assets/images/flor-background.png"
+        alt=""
+        aria-hidden="true"
+        class="floral-ornament floral-presentes top-16 sm:top-24 left-0 w-52 sm:w-64 md:w-80 h-auto object-contain"
+      />
+
+      <div class="relative z-10 max-w-5xl mx-auto">
       <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
         <span class="section-kicker text-gold-dark">Mimo aos Noivos</span>
         <h2 class="section-title text-3xl sm:text-5xl text-ink mt-3">Lista de Presentes</h2>
@@ -632,11 +746,21 @@
           </a>
         </div>
       </div>
+      </div>
     </section>
 
     <!-- SEÇÃO: DICAS E ORIENTAÇÕES -->
-    <section id="dicas" class="py-20 sm:py-28 px-4 sm:px-6 bg-champagne/45 border-t border-gold/20 reveal">
-      <div class="max-w-5xl mx-auto">
+    <section id="dicas" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 bg-champagne/45 border-t border-gold/20 reveal">
+      <!-- Halo integrado ao fundo e ornamento floral no canto superior direito -->
+      <div class="floral-aura -top-14 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
+      <img
+        src="./assets/images/flor-background.png"
+        alt=""
+        aria-hidden="true"
+        class="floral-ornament floral-dicas top-4 right-0 w-48 sm:w-60 md:w-72 h-auto object-contain"
+      />
+
+      <div class="relative z-10 max-w-5xl mx-auto">
         <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <span class="section-kicker text-gold-dark">Informações Úteis</span>
           <h2 class="section-title text-3xl sm:text-5xl text-ink mt-3">Dicas e Orientações</h2>
@@ -648,10 +772,15 @@
             <div class="w-12 h-12 rounded-2xl bg-champagne border border-gold/30 flex items-center justify-center text-gold-dark mb-5">
               <i data-lucide="shirt" class="w-6 h-6"></i>
             </div>
-            <h3 class="block-title text-2xl text-ink">Traje Social</h3>
-            <p class="body-copy mt-3.5 text-ink/80">
-              Sugerimos traje <strong class="text-highlight text-ink">social completo ou esporte fino</strong>. Pedimos apenas a gentileza de reservar a cor branca exclusivamente para a noiva.
-            </p>
+            <h3 class="block-title text-2xl text-ink">Traje</h3>
+            <div class="body-copy mt-3.5 text-ink/80 space-y-3">
+              <p>
+                <strong class="text-highlight text-ink">Traje:</strong> Esporte fino.
+              </p>
+              <p>
+                <strong class="text-highlight text-ink">Cores proibidas para mulheres:</strong> Branco (inclui cores que remetem ao branco), rosa e dourado.
+              </p>
+            </div>
           </div>
 
           <div class="card-editorial rounded-3xl p-7 sm:p-9">
@@ -685,19 +814,32 @@
   </main>
 
   <!-- RODAPÉ -->
-  <footer class="py-16 px-4 text-center border-t border-gold/25 bg-ivory">
+  <footer class="relative overflow-hidden py-14 px-4 text-center border-t border-gold/25 bg-ivory">
+    <!-- Halos integrados ao fundo e flores simétricas nos dois cantos do rodapé -->
+    <div class="floral-aura -bottom-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
+    <div class="floral-aura -bottom-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
     <img
-      src="./capa-whatsapp.png"
-      alt="Monograma Gabrielly e Gabriel"
-      class="w-16 h-16 rounded-full object-cover mx-auto mb-5 border border-gold/35"
-      onerror="this.style.display='none'"
+      src="./assets/images/flor-background.png"
+      alt=""
+      aria-hidden="true"
+      class="floral-ornament floral-footer-left -bottom-8 left-0 w-40 sm:w-52 md:w-60 h-auto object-contain"
     />
-    <p class="font-serif text-2xl font-semibold text-ink">Gabrielly &amp; Gabriel</p>
-    <p class="mt-2 font-sans text-sm sm:text-base text-ink/70">17 de Abril de 2027 • Carapicuíba, SP</p>
-    <div class="mt-7 pt-7 max-w-xl mx-auto border-t border-gold/15 text-xs text-ink/60 space-y-1.5 leading-relaxed">
-      <p class="uppercase tracking-widest text-[11px] text-gold-dark font-semibold">Nossos Pais</p>
-      <p>Elaine Cristina Antunes Rodriguez e Israel Andrade de Sá Miranda</p>
-      <p>Zuleide Soares Silva e Clodomildo Evangelista Silva</p>
+    <img
+      src="./assets/images/flor-background.png"
+      alt=""
+      aria-hidden="true"
+      class="floral-ornament floral-footer-right -bottom-8 right-0 w-40 sm:w-52 md:w-60 h-auto object-contain"
+    />
+
+    <div class="relative z-10">
+      <img
+        src="./capa-whatsapp.png"
+        alt="Monograma Gabrielly e Gabriel"
+        class="w-16 h-16 rounded-full object-cover mx-auto mb-5 border border-gold/35"
+        onerror="this.style.display='none'"
+      />
+      <p class="font-serif text-2xl font-semibold text-ink">Gabrielly &amp; Gabriel</p>
+      <p class="mt-2 font-sans text-sm sm:text-base text-ink/70">17 de Abril de 2027 • Carapicuíba, SP</p>
     </div>
   </footer>
 
