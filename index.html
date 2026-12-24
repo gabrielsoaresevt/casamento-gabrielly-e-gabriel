@@ -78,14 +78,14 @@
   </script>
 
   <!-- Estilos Customizados (caminho relativo para GitHub Pages e uso local) -->
-  <link rel="stylesheet" href="./css/style.css?v=39" />
+  <link rel="stylesheet" href="./css/style.css?v=42" />
 
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <!-- Script Principal (caminho relativo para GitHub Pages e uso local) -->
-  <script src="./js/app.js?v=22" defer></script>
+  <script src="./js/app.js?v=25" defer></script>
   <!-- Script Modular do Catálogo de Presentes (slideshow horizontal) -->
-  <script src="./js/presentes.js?v=5" defer></script>
+  <script src="./js/presentes.js?v=6" defer></script>
 </head>
 <body class="envelope-lock antialiased selection:bg-gold/20 selection:text-ink">
 
@@ -678,7 +678,7 @@
           <div class="mt-2">
             <a
               href="#rsvp"
-              class="btn-gold-glow inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gold hover:bg-gold-dark text-white font-semibold text-base sm:text-lg transition-all"
+              class="btn-gold-metal inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full text-white font-semibold text-base sm:text-lg"
             >
               <i data-lucide="calendar-check" class="w-5 h-5"></i>
               Confirmar Minha Presença
@@ -761,7 +761,7 @@
               href="https://www.google.com/maps/search/?api=1&query=Estr.+do+Gopi%C3%BAva,+741+-+Parque+Jandaia,+Carapicu%C3%ADba+-+SP,+06330-000"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-full bg-ink hover:bg-ink/85 text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+              class="btn-dark-metal inline-flex items-center gap-1.5 py-2.5 px-4 rounded-full text-white font-semibold text-xs sm:text-sm whitespace-nowrap"
             >
               <i data-lucide="navigation" class="w-3.5 h-3.5"></i>
               <span>Google Maps</span>
@@ -770,7 +770,7 @@
               href="https://waze.com/ul?q=Estr.%20do%20Gopi%C3%BAva%2C%20741%20-%20Parque%20Jandaia%2C%20Carapicu%C3%ADba%20-%20SP%2C%2006330-000&navigate=yes"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 py-2.5 px-4 rounded-full bg-gold hover:bg-gold-dark text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+              class="btn-gold-metal inline-flex items-center gap-1.5 py-2.5 px-4 rounded-full text-white font-semibold text-xs sm:text-sm whitespace-nowrap"
             >
               <i data-lucide="car" class="w-3.5 h-3.5"></i>
               <span>Waze</span>
@@ -820,12 +820,12 @@
         </div>
 
         <!-- Card Principal do RSVP -->
-        <div id="rsvp-card" class="scroll-mt-24 reveal-right card-editorial card-editorial-static rounded-3xl p-7 sm:p-10">
+        <div id="rsvp-card" class="scroll-mt-24 h-auto reveal-right card-editorial card-editorial-static rounded-3xl p-7 sm:p-10">
 
           <!-- ETAPA 1: BUSCA DINÂMICA POR LISTA FECHADA -->
-          <div id="rsvp-step-1" class="scroll-mt-20">
+          <div id="rsvp-step-1" class="scroll-mt-24">
             <label for="guest-search" class="block text-base sm:text-lg font-semibold text-ink mb-2">
-              Digite seu nome ou sobrenome para localizar seu convite:
+              Digite seu nome ou sobrenome...
             </label>
             <div class="flex flex-col sm:flex-row gap-3">
               <div class="relative flex-1">
@@ -849,7 +849,7 @@
               <button
                 type="button"
                 id="rsvp-search-btn"
-                class="px-6 py-4 rounded-2xl bg-gold hover:bg-gold-dark text-white font-semibold text-base transition-colors shadow-sm inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap disabled:opacity-65 disabled:cursor-not-allowed"
+                class="btn-gold-metal px-6 py-4 rounded-2xl text-white font-semibold text-base inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap disabled:opacity-65 disabled:cursor-not-allowed"
               >
                 <span id="rsvp-search-btn-label">Buscar convite</span>
               </button>
@@ -864,7 +864,7 @@
             </div>
 
             <!-- Sugestões / Resultados dinâmicos da lista -->
-            <div id="search-results" class="mt-4 space-y-2.5"></div>
+            <div id="search-results" class="mt-4 empty:hidden space-y-2.5"></div>
           </div>
 
           <!-- ETAPA 2: LISTA DA FAMÍLIA, TELEFONE INTELIGENTE E RECADO -->
@@ -996,7 +996,7 @@
               <button
                 type="button"
                 id="rsvp-go-review-btn"
-                class="px-7 py-3.5 rounded-xl bg-gold hover:bg-gold-dark text-white font-semibold text-base shadow-sm transition-colors inline-flex items-center justify-center gap-2"
+                class="btn-gold-metal px-7 py-3.5 rounded-xl text-white font-semibold text-base inline-flex items-center justify-center gap-2"
               >
                 <span>Revisar confirmação</span>
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -1024,7 +1024,7 @@
               <button
                 id="btn-submit-rsvp"
                 type="button"
-                class="px-8 py-3.5 rounded-xl bg-gold hover:bg-gold-dark text-white font-semibold text-base shadow-md transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-65 disabled:cursor-not-allowed"
+                class="btn-gold-metal px-8 py-3.5 rounded-xl text-white font-semibold text-base inline-flex items-center justify-center gap-2 disabled:opacity-65 disabled:cursor-not-allowed"
               >
                 <i data-lucide="send" class="w-4 h-4"></i>
                 <span id="btn-submit-rsvp-label">Confirmar Presença</span>
@@ -1056,7 +1056,7 @@
               <button
                 id="rsvp-new-search-btn"
                 type="button"
-                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gold hover:bg-gold-dark text-white font-semibold text-base transition-colors shadow-sm"
+                class="btn-gold-metal w-full sm:w-auto px-6 py-3 rounded-xl text-white font-semibold text-base"
               >
                 Fazer nova busca
               </button>
@@ -1105,7 +1105,7 @@
             <button
               type="button"
               onclick="openPixModal('Presente em Valor Livre', 'Valor à sua escolha')"
-              class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gold hover:bg-gold-dark text-white font-semibold text-base transition-colors shadow-sm"
+              class="btn-gold-metal inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl text-white font-semibold text-base"
             >
               <i data-lucide="gift" class="w-5 h-5"></i>
               <span>Presentear via Pix</span>
@@ -1131,7 +1131,7 @@
           <a
             id="btn-open-gifts-panel"
             href="./presentes.html"
-            class="bg-ink hover:bg-ink/85 text-white font-semibold px-6 py-3.5 rounded-2xl inline-flex items-center gap-2 shrink-0 transition-colors whitespace-nowrap"
+            class="btn-dark-metal text-white font-semibold px-6 py-3.5 rounded-2xl inline-flex items-center gap-2 shrink-0 whitespace-nowrap"
           >
             <span>Ver Lista de Presentes</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
@@ -1279,7 +1279,7 @@
       <button
         type="button"
         onclick="copyText(document.getElementById('pix-key-text').textContent.trim(), 'Chave Pix copiada! Muito obrigado pelo carinho.')"
-        class="mt-5 w-full py-3.5 rounded-xl bg-gold hover:bg-gold-dark text-white font-semibold text-base transition-colors inline-flex items-center justify-center gap-2"
+        class="btn-gold-metal mt-5 w-full py-3.5 rounded-xl text-white font-semibold text-base inline-flex items-center justify-center gap-2"
       >
         <i data-lucide="copy" class="w-4 h-4"></i>
         <span>Copiar Chave Pix</span>
@@ -1320,7 +1320,7 @@
         <button
           type="button"
           id="btn-store-not-yet"
-          class="flex-1 px-5 py-3 rounded-xl bg-gold hover:bg-gold-dark text-white font-semibold text-sm sm:text-base shadow-sm transition-colors"
+          class="btn-gold-metal flex-1 px-5 py-3 rounded-xl text-white font-semibold text-sm sm:text-base"
         >
           Ainda não
         </button>

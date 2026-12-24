@@ -50,9 +50,8 @@ section[id] {
   border-bottom: 1px solid rgba(184, 145, 70, 0.22);
 }
 
-/* Barra de rolagem oculta com rolagem lateral suave na navegação horizontal em telas estreitas */
+/* Barra de rolagem oculta na navegação horizontal em telas estreitas (animação via rAF no JS) */
 .no-scrollbar {
-  scroll-behavior: smooth;
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
@@ -1714,6 +1713,77 @@ html.envelope-already-open .envelope-overlay {
     animation: none;
     opacity: 0.35;
   }
+}
+
+/* Acabamento metálico ouro escovado/champanhe sutil para botões primários dourados */
+.btn-gold-metal {
+  background-color: #b8964e;
+  background-image: linear-gradient(135deg, #b8964e 0%, #c9a75c 45%, #a8863d 100%);
+  border: 1px solid rgba(154, 123, 56, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 4px 12px rgba(138, 109, 47, 0.18);
+  transition:
+    filter 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.18s ease,
+    opacity 0.2s ease;
+}
+
+.btn-gold-metal:hover:not(:disabled) {
+  background-image: linear-gradient(135deg, #be9d55 0%, #d1b166 45%, #af8d43 100%);
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 6px 16px rgba(138, 109, 47, 0.24);
+}
+
+.btn-gold-metal:active:not(:disabled) {
+  transform: translateY(1px);
+  filter: brightness(0.99);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 2px 8px rgba(138, 109, 47, 0.16);
+}
+
+/* Acabamento metálico grafite/ônix acetinado para botões pretos principais */
+.btn-dark-metal {
+  background-color: #1d1c1a;
+  background-image: linear-gradient(
+    145deg,
+    #45423d 0%,
+    #262421 42%,
+    #171614 58%,
+    #35322e 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.45),
+    0 6px 16px rgba(20, 19, 17, 0.28);
+  transition:
+    filter 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.18s ease,
+    opacity 0.2s ease;
+}
+
+.btn-dark-metal:hover:not(:disabled) {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.48),
+    0 8px 20px rgba(20, 19, 17, 0.34);
+}
+
+.btn-dark-metal:active:not(:disabled) {
+  transform: translateY(1px);
+  filter: brightness(1.03);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.4),
+    0 3px 10px rgba(20, 19, 17, 0.24);
 }
 
 /* ==========================================================================

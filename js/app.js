@@ -206,7 +206,7 @@ function goToStep(stepNumber, options = {}) {
 
   if (scroll) {
     window.requestAnimationFrame(() => {
-      scrollToRsvpSection(520);
+      scrollToRsvpCard(520);
     });
   }
 }
@@ -287,7 +287,7 @@ function renderSearchSuggestions(groups) {
         <button
           type="button"
           data-group-index="${idx}"
-          class="rsvp-suggestion-btn w-full text-left p-4 rounded-2xl bg-ivory hover:bg-champagne border border-gold/30 flex items-center justify-between gap-3 transition-colors group"
+          class="rsvp-suggestion-btn w-full text-left p-4 rounded-2xl bg-ivory hover:bg-champagne border border-gold/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors group"
         >
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
@@ -298,8 +298,8 @@ function renderSearchSuggestions(groups) {
             </div>
             <p class="text-sm text-ink/70 mt-0.5 leading-snug">${subtitle}</p>
           </div>
-          <span class="px-3.5 py-1.5 rounded-full bg-gold group-hover:bg-gold-dark text-white text-sm font-semibold shrink-0 transition-colors">
-            Selecionar
+          <span class="btn-gold-metal px-4 py-2 rounded-full text-white text-xs sm:text-sm font-semibold shrink-0 self-start sm:self-center whitespace-nowrap">
+            Realizar confirmação
           </span>
         </button>
       `;
@@ -384,15 +384,33 @@ async function performGuestSearch(isExplicitTrigger) {
   }
 }
 
+function scrollToRsvpCard(duration = 520) {
+  const rsvpCard = document.getElementById("rsvp-card") || document.getElementById("rsvp");
+  if (!rsvpCard) return;
+
+  const header = document.getElementById("site-header") || document.querySelector("header");
+  const offset = (header ? header.offsetHeight : 0) + 16;
+  const targetTop = Math.max(
+    0,
+    rsvpCard.getBoundingClientRect().top + window.scrollY - offset
+  );
+
+  if (typeof smoothScrollToPosition === "function") {
+    smoothScrollToPosition(targetTop, duration);
+  } else {
+    window.scrollTo({ top: targetTop, behavior: "smooth" });
+  }
+}
+
 function scrollToRsvpSection(duration = 650) {
   const rsvpSection = document.getElementById("rsvp");
   if (!rsvpSection) return;
 
-  const header = document.getElementById("site-header");
-  const headerHeight = header ? header.offsetHeight : 80;
+  const header = document.getElementById("site-header") || document.querySelector("header");
+  const offset = (header ? header.offsetHeight : 0) + 16;
   const targetTop = Math.max(
     0,
-    rsvpSection.getBoundingClientRect().top + window.scrollY - headerHeight - 12
+    rsvpSection.getBoundingClientRect().top + window.scrollY - offset
   );
 
   if (typeof smoothScrollToPosition === "function") {
@@ -409,9 +427,8 @@ function scrollSearchInputToTopOnMobile() {
     document.getElementById("rsvp-step-1") || document.getElementById("guest-search");
   if (!searchBlock || searchBlock.classList.contains("hidden")) return;
 
-  const header = document.getElementById("site-header");
-  const headerHeight = header ? header.offsetHeight : 64;
-  const desiredTop = headerHeight + 14;
+  const header = document.getElementById("site-header") || document.querySelector("header");
+  const desiredTop = (header ? header.offsetHeight : 0) + 12;
   const rect = searchBlock.getBoundingClientRect();
 
   // Evita tremores caso o campo já esteja bem posicionado no topo
@@ -891,7 +908,7 @@ async function submitRSVP() {
     document.getElementById("rsvp-success")?.classList.remove("hidden");
     refreshIcons();
     window.requestAnimationFrame(() => {
-      scrollToRsvpSection(520);
+      scrollToRsvpCard(520);
     });
     showToast("Confirmação salva com sucesso!");
   } catch (error) {
@@ -944,10 +961,10 @@ function initRsvpEvents() {
   const cancelPhoneBtn = document.getElementById("rsvp-phone-cancel-btn");
 
   if (searchInput) {
-    // No mobile, sobe o campo de busca ao focar para manter a lista visível acima do teclado
+    // No mobile, aguarda o teclado virtual abrir (~300ms) e sobe o campo de busca para o topo
     searchInput.addEventListener("focus", () => {
       if (window.innerWidth <= 768) {
-        setTimeout(scrollSearchInputToTopOnMobile, 180);
+        setTimeout(scrollSearchInputToTopOnMobile, 300);
       }
     });
 
@@ -1020,7 +1037,10 @@ function initRsvpEvents() {
   }
 
   if (submitBtn) {
-    submitBtn.addEventListener("click", submitRSVP);
+    submitBtn.addEventListener("click", (event) => {
+      event.preventDefault();
+      submitRSVP();
+    });
   }
 
   if (copySummaryBtn) {
@@ -1121,12 +1141,52 @@ function initNavigationAndScrollSpy() {
 
   let currentHighlightedId = null;
   let scrollAnimationId = null;
+  let navScrollAnimationId = null;
 
   function cancelScrollAnimation() {
     if (scrollAnimationId !== null) {
       window.cancelAnimationFrame(scrollAnimationId);
       scrollAnimationId = null;
     }
+  }
+
+  function cancelNavScrollAnimation() {
+    if (navScrollAnimationId !== null) {
+      window.cancelAnimationFrame(navScrollAnimationId);
+      navScrollAnimationId = null;
+    }
+  }
+
+  function animateNavScrollLeft(scrollWrapper, targetLeft, duration = 450) {
+    cancelNavScrollAnimation();
+
+    const startLeft = scrollWrapper.scrollLeft;
+    const distance = targetLeft - startLeft;
+    if (Math.abs(distance) < 1) {
+      scrollWrapper.scrollLeft = targetLeft;
+      scheduleIndicatorUpdate();
+      return;
+    }
+
+    const startTime = performance.now();
+
+    function step(currentTime) {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(1, elapsed / duration);
+      // Curva ease-out cúbica suave
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      scrollWrapper.scrollLeft = startLeft + distance * eased;
+      updateContinuousIndicator();
+
+      if (progress < 1) {
+        navScrollAnimationId = window.requestAnimationFrame(step);
+      } else {
+        navScrollAnimationId = null;
+      }
+    }
+
+    navScrollAnimationId = window.requestAnimationFrame(step);
   }
 
   function getLinkMetrics(link) {
@@ -1166,12 +1226,7 @@ function initNavigationAndScrollSpy() {
         const targetLeft = Math.max(0, Math.min(maxScrollLeft, centeredLeft));
 
         if (Math.abs(scrollWrapper.scrollLeft - targetLeft) > 2) {
-          if (typeof scrollWrapper.scrollTo === "function") {
-            scrollWrapper.scrollTo({ left: targetLeft, behavior: "smooth" });
-          } else {
-            scrollWrapper.scrollLeft = targetLeft;
-          }
-          scheduleIndicatorUpdate();
+          animateNavScrollLeft(scrollWrapper, targetLeft, 450);
         }
       }
     }
@@ -1316,6 +1371,8 @@ function initNavigationAndScrollSpy() {
   window.addEventListener("load", updateContinuousIndicator);
   if (nav && nav.parentElement) {
     nav.parentElement.addEventListener("scroll", scheduleIndicatorUpdate, { passive: true });
+    nav.parentElement.addEventListener("touchstart", cancelNavScrollAnimation, { passive: true });
+    nav.parentElement.addEventListener("pointerdown", cancelNavScrollAnimation, { passive: true });
   }
 
   if (document.fonts && document.fonts.ready) {

@@ -198,7 +198,7 @@ function renderPresentesCatalog() {
             <button
               type="button"
               data-gift-id="${escapeGiftHtml(item.id)}"
-              class="btn-open-gift-modal w-full py-3 px-5 rounded-2xl bg-gold hover:bg-gold-dark text-white font-semibold text-sm sm:text-base transition-colors shadow-sm inline-flex items-center justify-center gap-2"
+              class="btn-open-gift-modal btn-gold-metal w-full py-3 px-5 rounded-2xl text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2"
             >
               <i data-lucide="gift" class="w-4 h-4"></i>
               <span>Presentear</span>
@@ -560,7 +560,7 @@ function mountEmbeddedGiftsSlidePanel() {
           <button
             type="button"
             id="btn-copy-gift-pix"
-            class="w-full py-3.5 px-5 rounded-xl bg-gold hover:bg-gold-dark text-white font-semibold text-sm sm:text-base transition-colors shadow-sm inline-flex items-center justify-center gap-2"
+            class="btn-gold-metal w-full py-3.5 px-5 rounded-xl text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2"
           >
             <i data-lucide="copy" class="w-4 h-4"></i>
             <span id="btn-copy-gift-pix-label">Copiar chave Pix</span>
@@ -589,7 +589,7 @@ function mountEmbeddedGiftsSlidePanel() {
             href="#"
             target="_blank"
             rel="noopener noreferrer"
-            class="w-full py-3.5 px-5 rounded-xl bg-gold hover:bg-gold-dark text-white font-semibold text-sm sm:text-base transition-colors shadow-sm inline-flex items-center justify-center gap-2"
+            class="btn-gold-metal w-full py-3.5 px-5 rounded-xl text-white font-semibold text-sm sm:text-base inline-flex items-center justify-center gap-2"
           >
             <span>Ir para o Mercado Pago</span>
             <i data-lucide="external-link" class="w-4 h-4"></i>
