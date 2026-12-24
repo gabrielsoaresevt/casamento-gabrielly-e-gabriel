@@ -69,7 +69,7 @@
   </script>
 
   <!-- Estilos Customizados (caminho relativo para GitHub Pages e uso local) -->
-  <link rel="stylesheet" href="./css/style.css?v=32" />
+  <link rel="stylesheet" href="./css/style.css?v=34" />
 
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
@@ -138,64 +138,96 @@
           <!-- Corpo traseiro do envelope -->
           <div class="envelope-back" aria-hidden="true"></div>
 
-          <!-- Cartão interno do convite: miniatura fiel do topo real da página -->
-          <div class="envelope-card" aria-hidden="true">
-            <div class="envelope-mini-page">
-              <!-- Miniatura do cabeçalho fixo com link ativo em Cerimônia -->
-              <div class="envelope-mini-header">
-                <div class="envelope-mini-nav">
-                  <span class="envelope-mini-link is-active">Cerimônia</span>
-                  <span class="envelope-mini-link">Confirmar Presença</span>
-                  <span class="envelope-mini-link">Lista de Presentes</span>
-                  <span class="envelope-mini-link">Dicas</span>
-                </div>
-              </div>
-
-              <!-- Miniatura da abertura / hero do site -->
-              <div class="envelope-mini-hero">
-                <div class="envelope-mini-aura envelope-mini-aura-left"></div>
-                <div class="envelope-mini-aura envelope-mini-aura-right"></div>
-
-                <img
-                  src="./assets/images/flor-background.png"
-                  alt=""
-                  class="envelope-mini-floral envelope-mini-floral-right"
-                  draggable="false"
-                />
-                <img
-                  src="./assets/images/flor-background.png"
-                  alt=""
-                  class="envelope-mini-floral envelope-mini-floral-left"
-                  draggable="false"
-                />
-
-                <img
-                  src="./capa-whatsapp.png"
-                  alt=""
-                  class="envelope-mini-monogram"
-                  draggable="false"
-                />
-
-                <p class="envelope-mini-verse">
-                  “Assim, eles já não são dois, mas uma só carne. Portanto,<br />
-                  o que Deus uniu, ninguém separa.”
-                  <span class="envelope-mini-ref">(Mateus 19:6)</span>
-                </p>
-
-                <p class="envelope-mini-blessing">
-                  Com a bênção de Deus e de nossos pais
-                </p>
-
-                <div class="envelope-mini-parents">
-                  <div class="envelope-mini-parent-col">
-                    <span class="envelope-mini-parent-label">Noiva</span>
-                    <span class="envelope-mini-parent-name">Elaine Cristina Antunes Rodriguez</span>
-                    <span class="envelope-mini-parent-name">Israel Andrade de Sá Miranda</span>
+          <!-- Slot de recorte inferior alinhado à base do envelope + cartão contínuo -->
+          <div class="envelope-card-slot" aria-hidden="true">
+            <div class="envelope-card">
+              <div class="envelope-mini-page">
+                <!-- Miniatura do cabeçalho fixo com link ativo em Cerimônia -->
+                <div class="envelope-mini-header">
+                  <div class="envelope-mini-nav">
+                    <span class="envelope-mini-link is-active">Cerimônia</span>
+                    <span class="envelope-mini-link">Confirmar Presença</span>
+                    <span class="envelope-mini-link">Lista de Presentes</span>
+                    <span class="envelope-mini-link">Dicas</span>
                   </div>
-                  <div class="envelope-mini-parent-col">
-                    <span class="envelope-mini-parent-label">Noivo</span>
-                    <span class="envelope-mini-parent-name">Zuleide Soares Silva</span>
-                    <span class="envelope-mini-parent-name">Clodomildo Evangelista Silva</span>
+                </div>
+
+                <!-- Miniatura contínua da abertura / hero do site -->
+                <div class="envelope-mini-hero">
+                  <div class="envelope-mini-aura envelope-mini-aura-left"></div>
+                  <div class="envelope-mini-aura envelope-mini-aura-right"></div>
+
+                  <img
+                    src="./assets/images/flor-background.png"
+                    alt=""
+                    class="envelope-mini-floral envelope-mini-floral-right"
+                    draggable="false"
+                  />
+                  <img
+                    src="./assets/images/flor-background.png"
+                    alt=""
+                    class="envelope-mini-floral envelope-mini-floral-left"
+                    draggable="false"
+                  />
+
+                  <img
+                    src="./capa-whatsapp.png"
+                    alt=""
+                    class="envelope-mini-monogram"
+                    draggable="false"
+                  />
+
+                  <p class="envelope-mini-verse">
+                    “Assim, eles já não são dois, mas uma só carne. Portanto,<br />
+                    o que Deus uniu, ninguém separa.”
+                    <span class="envelope-mini-ref">(Mateus 19:6)</span>
+                  </p>
+
+                  <p class="envelope-mini-blessing">
+                    Com a bênção de Deus e de nossos pais
+                  </p>
+
+                  <div class="envelope-mini-parents">
+                    <div class="envelope-mini-parent-col">
+                      <span class="envelope-mini-parent-label">Noiva</span>
+                      <span class="envelope-mini-parent-name">Elaine Cristina Antunes Rodriguez</span>
+                      <span class="envelope-mini-parent-name">Israel Andrade de Sá Miranda</span>
+                    </div>
+                    <div class="envelope-mini-parent-col">
+                      <span class="envelope-mini-parent-label">Noivo</span>
+                      <span class="envelope-mini-parent-name">Zuleide Soares Silva</span>
+                      <span class="envelope-mini-parent-name">Clodomildo Evangelista Silva</span>
+                    </div>
+                  </div>
+
+                  <!-- Continuação natural da página: linhas douradas com losango + tipografia oficial -->
+                  <div class="envelope-mini-couple">
+                    <div class="envelope-mini-bar">
+                      <span class="envelope-mini-line-left"></span>
+                      <svg class="envelope-mini-diamond" viewBox="0 0 12 12" fill="currentColor">
+                        <path d="M6 0.5L11.5 6L6 11.5L0.5 6L6 0.5Z" />
+                      </svg>
+                      <span class="envelope-mini-line-right"></span>
+                    </div>
+
+                    <img
+                      src="./assets/gabrielly-e-gabriel.png"
+                      alt=""
+                      class="envelope-mini-couple-img"
+                      draggable="false"
+                    />
+
+                    <div class="envelope-mini-bar">
+                      <span class="envelope-mini-line-left"></span>
+                      <svg class="envelope-mini-diamond" viewBox="0 0 12 12" fill="currentColor">
+                        <path d="M6 0.5L11.5 6L6 11.5L0.5 6L6 0.5Z" />
+                      </svg>
+                      <span class="envelope-mini-line-right"></span>
+                    </div>
+
+                    <p class="envelope-mini-invite-text">
+                      Convidam para a cerimônia de seu casamento
+                    </p>
                   </div>
                 </div>
               </div>
@@ -470,10 +502,10 @@
         </div>
 
         <!-- Nomes dos Noivos em Tipografia Oficial com Enquadramento Editorial Minimalista -->
-        <div class="my-12 sm:my-20 flex justify-center">
-          <div class="couple-editorial-frame">
+        <div class="my-10 sm:my-20 -mx-4 sm:mx-0 flex justify-center">
+          <div class="couple-editorial-frame !px-0 sm:!px-9">
             <!-- Linha superior com losango central -->
-            <div class="animate-hero-2 relative z-[1] couple-frame-bar couple-frame-bar-top !mb-2 sm:!mb-3" aria-hidden="true">
+            <div class="animate-hero-2 relative z-[1] couple-frame-bar couple-frame-bar-top px-5 sm:px-0 !mb-1 sm:!mb-2" aria-hidden="true">
               <span class="couple-frame-line-left"></span>
               <svg class="couple-frame-diamond" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
                 <path d="M6 0.5L11.5 6L6 11.5L0.5 6L6 0.5Z" />
@@ -482,18 +514,18 @@
             </div>
 
             <!-- Nomes dos noivos em tipografia oficial integrada ao fundo -->
-            <h1 class="m-0 flex justify-center">
+            <h1 class="m-0 w-full overflow-hidden py-1 sm:py-0 flex justify-center">
               <img
                 src="./assets/gabrielly-e-gabriel.png"
                 alt="Gabrielly &amp; Gabriel"
                 width="1200"
                 height="320"
-                class="animate-hero-2 relative z-[1] hero-monogram mix-blend-multiply bg-transparent border-0 shadow-none w-full max-w-[800px] h-auto object-contain block select-none"
+                class="animate-hero-2 relative z-[1] hero-monogram hero-couple-name-img mix-blend-multiply bg-transparent border-0 shadow-none w-full max-w-none sm:max-w-[800px] h-auto object-contain block select-none"
               />
             </h1>
 
             <!-- Linha inferior simétrica com losango central -->
-            <div class="animate-hero-2 relative z-[1] couple-frame-bar couple-frame-bar-bottom !mt-2 sm:!mt-3" aria-hidden="true">
+            <div class="animate-hero-2 relative z-[1] couple-frame-bar couple-frame-bar-bottom px-5 sm:px-0 !mt-1 sm:!mt-2" aria-hidden="true">
               <span class="couple-frame-line-left"></span>
               <svg class="couple-frame-diamond" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
                 <path d="M6 0.5L11.5 6L6 11.5L0.5 6L6 0.5Z" />
@@ -757,7 +789,7 @@
           <h2 class="section-title text-3xl sm:text-5xl text-ink mt-3">Confirme sua Presença</h2>
           <div class="gold-divider" aria-hidden="true"><span></span></div>
           <p class="body-copy text-ink/80 max-w-xl mx-auto">
-            Para organizarmos tudo com conforto, pedimos que confirme sua presença até <strong class="text-highlight text-ink">17 de Abril de 2027</strong>.
+            Para organizarmos tudo com conforto, pedimos que confirme sua presença <strong class="text-highlight text-ink">o quanto antes</strong>.
           </p>
         </div>
 

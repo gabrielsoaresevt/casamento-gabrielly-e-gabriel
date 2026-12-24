@@ -724,6 +724,19 @@ body {
   filter: drop-shadow(0 2px 8px rgba(140, 107, 45, 0.14));
 }
 
+/* Aproveita o respiro lateral da imagem no mobile sem conflitar com o transform de heroFadeUp */
+.hero-couple-name-img {
+  scale: 1.14;
+  transform-origin: 51% 54%;
+}
+
+@media (min-width: 640px) {
+  .hero-couple-name-img {
+    scale: 1;
+    transform-origin: center;
+  }
+}
+
 .couple-ampersand {
   font-family: 'Forum', Georgia, serif;
   font-style: normal;
@@ -963,14 +976,14 @@ body.envelope-lock {
 }
 
 .envelope-kicker {
-  max-width: 90%;
-  margin-bottom: 2.85rem;
+  max-width: 92%;
+  margin-bottom: 2.5rem;
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: 0.68rem;
+  font-size: 13.5px;
   font-weight: 600;
-  line-height: 1.6;
-  letter-spacing: 0.24em;
-  padding-left: 0.24em;
+  line-height: 1.55;
+  letter-spacing: 0.18em;
+  padding-left: 0.18em;
   text-transform: uppercase;
   color: rgba(140, 103, 35, 0.88);
   text-align: center;
@@ -979,10 +992,10 @@ body.envelope-lock {
 
 @media (min-width: 640px) {
   .envelope-kicker {
-    margin-bottom: 3.6rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.28em;
-    padding-left: 0.28em;
+    margin-bottom: 3.25rem;
+    font-size: 15.5px;
+    letter-spacing: 0.24em;
+    padding-left: 0.24em;
   }
 }
 
@@ -1047,22 +1060,34 @@ body.envelope-lock {
     0 10px 24px -10px rgba(92, 66, 22, 0.14);
 }
 
-/* Cartão interno: miniatura fiel do topo real da página, 100% escondida com envelope fechado */
+/* Slot de recorte inferior: mantém a carta contínua dentro do envelope sem vazar pela base */
+.envelope-card-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  top: -120%;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Cartão interno: miniatura contínua e nítida do topo real da página, sem fade na base */
 .envelope-card {
   position: absolute;
   left: 6%;
   right: 6%;
-  top: 5%;
-  height: 90%;
-  z-index: 2;
-  border-radius: 6px;
+  bottom: 0;
+  height: 70%;
+  border-radius: 6px 6px 0 0;
   overflow: hidden;
   background-color: var(--bg-page);
   border: 1px solid rgba(184, 145, 70, 0.28);
+  border-bottom: 0;
   box-shadow: 0 6px 20px rgba(140, 103, 35, 0.14);
   opacity: 0;
   visibility: hidden;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 38%, 0);
   transition:
     transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 1.05s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1084,26 +1109,13 @@ body.envelope-lock {
   }
 }
 
-/* Fade sutil nos últimos 20px da base para reforçar a continuação da página */
-.envelope-card::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 20px;
-  z-index: 3;
-  background: linear-gradient(to bottom, rgba(252, 246, 245, 0) 0%, var(--bg-page) 100%);
-  pointer-events: none;
-}
-
-/* Canvas virtual em escala proporcional (960px) fiel ao topo real do site */
+/* Canvas virtual em escala proporcional (960px) fiel e contínuo ao topo real do site */
 .envelope-mini-page {
   position: absolute;
   top: 0;
   left: 50%;
   width: 960px;
-  height: 700px;
+  height: 1120px;
   background-color: var(--bg-page);
   transform-origin: top center;
   transform: translateX(-50%) scale(var(--mini-scale));
@@ -1158,10 +1170,10 @@ body.envelope-lock {
 
 .envelope-mini-hero {
   position: relative;
-  padding: 46px 40px 0;
+  padding: 40px 40px 0;
   text-align: center;
   overflow: hidden;
-  min-height: 632px;
+  min-height: 1052px;
 }
 
 .envelope-mini-aura {
@@ -1213,11 +1225,11 @@ body.envelope-lock {
 .envelope-mini-monogram {
   position: relative;
   z-index: 1;
-  width: 204px;
-  height: 204px;
+  width: 184px;
+  height: 184px;
   object-fit: contain;
   display: block;
-  margin: 0 auto 30px;
+  margin: 0 auto 24px;
   background: transparent;
   mix-blend-mode: multiply;
 }
@@ -1250,7 +1262,7 @@ body.envelope-lock {
 .envelope-mini-blessing {
   position: relative;
   z-index: 2;
-  margin-top: 48px;
+  margin-top: 38px;
   font-family: 'Inter', system-ui, sans-serif;
   font-size: 13.5px;
   font-weight: 600;
@@ -1262,8 +1274,8 @@ body.envelope-lock {
 .envelope-mini-parents {
   position: relative;
   z-index: 2;
-  margin: 30px auto 0;
-  max-width: 640px;
+  margin: 24px auto 0;
+  max-width: 660px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 44px;
@@ -1273,7 +1285,7 @@ body.envelope-lock {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .envelope-mini-parent-label {
@@ -1290,8 +1302,73 @@ body.envelope-lock {
   font-family: 'Bodoni Moda', Georgia, serif;
   font-size: 17.5px;
   font-weight: 500;
-  line-height: 1.45;
+  line-height: 1.42;
   color: var(--text-ink);
+}
+
+/* Continuação da página abaixo dos pais: enquadramento dourado + tipografia oficial */
+.envelope-mini-couple {
+  margin: 36px auto 0;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.envelope-mini-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.envelope-mini-line-left,
+.envelope-mini-line-right {
+  height: 1px;
+  flex: 1 1 0%;
+}
+
+.envelope-mini-line-left {
+  background: linear-gradient(90deg, transparent 0%, rgba(154, 123, 62, 0.55) 100%);
+}
+
+.envelope-mini-line-right {
+  background: linear-gradient(270deg, transparent 0%, rgba(154, 123, 62, 0.55) 100%);
+}
+
+.envelope-mini-diamond {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  color: #9A7B3E;
+  opacity: 0.85;
+}
+
+.envelope-mini-couple-img {
+  position: relative;
+  z-index: 1;
+  width: 680px;
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 4px auto;
+  background: transparent;
+  mix-blend-mode: multiply;
+}
+
+.envelope-mini-invite-text {
+  position: relative;
+  z-index: 2;
+  margin-top: 28px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(34, 32, 30, 0.72);
 }
 
 /* Bolso frontal do envelope com leve textura de papel algodão */
@@ -1485,7 +1562,7 @@ body.envelope-lock {
   margin-top: 2rem;
   font-family: 'Bodoni Moda', Georgia, serif;
   font-style: italic;
-  font-size: 0.96rem;
+  font-size: 19px;
   letter-spacing: 0.03em;
   color: var(--gold-dark);
   text-align: center;
@@ -1495,8 +1572,8 @@ body.envelope-lock {
 
 @media (min-width: 640px) {
   .envelope-hint {
-    margin-top: 2.35rem;
-    font-size: 1.06rem;
+    margin-top: 2.4rem;
+    font-size: 23px;
   }
 }
 
@@ -1541,7 +1618,7 @@ body.envelope-lock {
 .envelope-overlay.is-card-rising .envelope-card {
   opacity: 1;
   visibility: visible;
-  transform: translate3d(0, -68%, 0);
+  transform: translate3d(0, 0, 0);
   box-shadow: 0 20px 42px -12px rgba(92, 66, 22, 0.24);
 }
 
