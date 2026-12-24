@@ -31,6 +31,7 @@ const rsvpState = {
   lastUpdated: "",
   telefoneRow: null,
   existingPhone: "",
+  existingPhoneHolderName: "",
   isEditingPhone: false,
   lastSubmittedSummaryText: ""
 };
@@ -382,6 +383,13 @@ function clearGuestSearch() {
   }
 }
 
+function isValidRegisteredPhone(telefone) {
+  const value = String(telefone ?? "").trim();
+  if (!value) return false;
+  if (normalizeText(value).startsWith("mesmo contato")) return false;
+  return formatPhoneMask(value) !== "";
+}
+
 function openFamilyRsvp(familyGroup) {
   const rawMembers = familyGroup.members || [];
   if (rawMembers.length === 0) return;
@@ -411,12 +419,16 @@ function openFamilyRsvp(familyGroup) {
   rsvpState.lastUpdated =
     rsvpState.members.map((m) => m.atualizadoEm).find((val) => val !== "") || "";
 
-  // Identifica o titular do telefone: primeiro membro com telefone preenchido, senão o primeiro da família
-  const phoneHolder =
-    rsvpState.members.find((m) => m.telefone !== "") || rsvpState.members[0];
+  // Identifica o titular do telefone: primeiro membro com telefone válido (ignorando "Mesmo contato..."), senão o primeiro da família
+  const validPhoneHolder = rsvpState.members.find((m) =>
+    isValidRegisteredPhone(m.telefone)
+  );
+  const phoneHolder = validPhoneHolder || rsvpState.members[0];
   rsvpState.telefoneRow = phoneHolder ? phoneHolder.row : null;
-  rsvpState.existingPhone =
-    phoneHolder && phoneHolder.telefone ? formatPhoneMask(phoneHolder.telefone) : "";
+  rsvpState.existingPhone = validPhoneHolder
+    ? formatPhoneMask(validPhoneHolder.telefone)
+    : "";
+  rsvpState.existingPhoneHolderName = validPhoneHolder ? validPhoneHolder.nome : "";
   rsvpState.isEditingPhone = rsvpState.existingPhone === "";
 
   // Preenche cabeçalho da Etapa 2
@@ -560,6 +572,13 @@ function renderPhoneSection() {
   if (!existingBox || !inputBox || !phoneInput) return;
 
   if (rsvpState.existingPhone && !rsvpState.isEditingPhone) {
+    const existingLabelEl =
+      existingValueEl?.previousElementSibling || existingBox.querySelector("span");
+    if (existingLabelEl) {
+      existingLabelEl.textContent = rsvpState.existingPhoneHolderName
+        ? `Contato cadastrado (${rsvpState.existingPhoneHolderName}):`
+        : "Contato cadastrado:";
+    }
     if (existingValueEl) existingValueEl.textContent = rsvpState.existingPhone;
     existingBox.classList.remove("hidden");
     inputBox.classList.add("hidden");
@@ -813,6 +832,8 @@ function resetRsvpToSearch() {
 
   rsvpState.members = [];
   rsvpState.searchGroups = [];
+  rsvpState.existingPhone = "";
+  rsvpState.existingPhoneHolderName = "";
   rsvpState.lastSubmittedSummaryText = "";
 
   goToStep(1);
