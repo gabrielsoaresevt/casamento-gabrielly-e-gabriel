@@ -78,12 +78,14 @@
   </script>
 
   <!-- Estilos Customizados (caminho relativo para GitHub Pages e uso local) -->
-  <link rel="stylesheet" href="./css/style.css?v=35" />
+  <link rel="stylesheet" href="./css/style.css?v=37" />
 
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <!-- Script Principal (caminho relativo para GitHub Pages e uso local) -->
   <script src="./js/app.js?v=19" defer></script>
+  <!-- Script Modular do Catálogo de Presentes (slideshow horizontal) -->
+  <script src="./js/presentes.js?v=5" defer></script>
 </head>
 <body class="envelope-lock antialiased selection:bg-gold/20 selection:text-ink">
 
@@ -1104,13 +1106,13 @@
               onclick="openPixModal('Presente em Valor Livre', 'Valor à sua escolha')"
               class="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-gold hover:bg-gold-dark text-white font-semibold text-base transition-colors shadow-sm"
             >
-              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
-              <span>Contribuir via Pix</span>
+              <i data-lucide="gift" class="w-5 h-5"></i>
+              <span>Presentear via Pix</span>
             </button>
           </div>
         </div>
 
-        <!-- Faixa Horizontal: Lista de Presentes na Loja Parceira -->
+        <!-- Faixa Horizontal: Catálogo de Presentes dos Noivos -->
         <div class="reveal-right bg-white border border-gold/30 rounded-3xl p-7 sm:p-10 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-sm">
           <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
             <div class="w-14 h-14 rounded-full bg-champagne border border-gold/30 flex items-center justify-center text-gold-dark shrink-0">
@@ -1118,22 +1120,20 @@
             </div>
             <div class="space-y-1.5">
               <h3 class="block-title text-2xl sm:text-3xl text-ink">
-                Prefere escolher um item físico?
+                Prefere escolher um presente?
               </h3>
               <p class="body-copy text-ink/75">
-                Acesse nossa lista completa de presentes na loja parceira.
+                Confira os itens que separamos com carinho para o nosso lar.
               </p>
             </div>
           </div>
-          <!-- Substitua href="#" pelo link oficial da sua lista de presentes na loja parceira -->
           <a
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
+            id="btn-open-gifts-panel"
+            href="./presentes.html"
             class="bg-ink hover:bg-ink/85 text-white font-semibold px-6 py-3.5 rounded-2xl inline-flex items-center gap-2 shrink-0 transition-colors whitespace-nowrap"
           >
-            <span>Ver Lista na Loja</span>
-            <i data-lucide="external-link" class="w-4 h-4"></i>
+            <span>Ver Lista de Presentes</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
           </a>
         </div>
       </div>
@@ -1334,8 +1334,8 @@
     </div>
   </div>
 
-  <!-- TOAST DE NOTIFICAÇÃO -->
-  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+  <!-- TOAST DE NOTIFICAÇÃO (acima dos modais e do painel de presentes) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
     <div class="px-5 py-3 rounded-full bg-ink text-white text-sm sm:text-base font-medium shadow-xl border border-gold/40 flex items-center gap-2">
       <i data-lucide="check" class="w-4 h-4 text-gold-light shrink-0"></i>
       <span id="toast-message">Copiado com sucesso!</span>

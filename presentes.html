@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista de Presentes — Casamento Gabrielly &amp; Gabriel</title>
+  <meta name="description" content="Sugestões de presentes para o casamento de Gabrielly & Gabriel — 17 de Abril de 2027." />
+  <meta name="theme-color" content="#B89146" />
+
+  <!-- Favicon da guia do navegador -->
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Forum + Bodoni Moda + Inter (mesma tipografia do site principal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Forum&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Configuração de Tema do Tailwind (idêntica ao index.html) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Bodoni Moda"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            couple: ['"Forum"', 'Georgia', 'serif'],
+          },
+          colors: {
+            ivory: 'var(--bg-page)',
+            champagne: '#F6F0E6',
+            gold: {
+              DEFAULT: '#B89146',
+              light: '#D4B36A',
+              dark: '#8C6723',
+            },
+            rosewater: {
+              soft: '#F7E3E7',
+              blush: '#E6A4AE',
+            },
+            ink: '#22201E',
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Estilos Customizados compartilhados com o site principal -->
+  <link rel="stylesheet" href="./css/style.css?v=37" />
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <!-- Script modular do catálogo de presentes -->
+  <script src="./js/presentes.js?v=5" defer></script>
+</head>
+<body class="antialiased selection:bg-gold/20 selection:text-ink">
+
+  <!-- BARRA SUPERIOR OPACA ACIMA DOS CARDS COM RETORNO CONTÍNUO AO CONVITE -->
+  <header class="sticky top-0 z-30 border-b border-gold/25 shadow-sm overflow-hidden" style="background-color: var(--bg-page);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a
+        href="./index.html"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-gold/30 bg-white/75 hover:bg-champagne text-sm sm:text-base font-medium text-ink/85 hover:text-gold-dark transition-colors whitespace-nowrap shrink-0"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Voltar ao convite</span>
+      </a>
+
+      <img
+        src="./assets/gabrielly-e-gabriel.png"
+        alt="Gabrielly &amp; Gabriel"
+        width="1200"
+        height="320"
+        class="h-11 sm:h-14 w-auto max-w-[155px] sm:max-w-none -my-2 scale-[1.12] sm:scale-[1.15] origin-right object-contain bg-transparent border-0 shadow-none hero-monogram mix-blend-multiply select-none"
+      />
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <!-- CABEÇALHO EDITORIAL E CATÁLOGO DE PRESENTES -->
+    <section id="catalogo-presentes" class="relative overflow-hidden py-14 sm:py-20 px-4 sm:px-6">
+      <!-- Halos e flores sutis nas bordas harmonizados com o site principal -->
+      <div class="floral-aura top-0 -left-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[440px] md:h-[440px]" aria-hidden="true"></div>
+      <div class="floral-aura top-12 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[440px] md:h-[440px]" aria-hidden="true"></div>
+      <img
+        src="./assets/images/flor-background.png"
+        alt=""
+        aria-hidden="true"
+        class="floral-ornament hero-floral-top-right -top-6 right-0 w-36 sm:w-64 md:w-72 h-auto object-contain"
+      />
+      <img
+        src="./assets/images/flor-background.png"
+        alt=""
+        aria-hidden="true"
+        class="floral-ornament hero-floral-top-left top-12 left-0 w-36 sm:w-64 md:w-72 h-auto object-contain"
+      />
+
+      <div class="relative z-10 max-w-6xl mx-auto">
+        <!-- Título Editorial -->
+        <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+          <span class="section-kicker text-gold-dark">Mimo aos Noivos</span>
+          <h1 class="section-title text-3xl sm:text-5xl text-ink mt-3">Lista de Presentes</h1>
+          <div class="gold-divider" aria-hidden="true"><span></span></div>
+          <p class="body-copy text-ink/80">
+            Sua presença é o nosso maior presente, mas se desejar nos abençoar nesta nova fase, preparamos algumas sugestões com carinho.
+          </p>
+        </div>
+
+        <!-- Grade Responsiva de Produtos (renderizada dinamicamente por js/presentes.js) -->
+        <div
+          id="presentes-grid"
+          class="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7"
+          aria-live="polite"
+        ></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ DISCRETO -->
+  <footer class="relative overflow-hidden py-12 px-4 text-center border-t border-gold/25 bg-ivory flex flex-col items-center gap-4">
+    <img
+      src="./capa-whatsapp.png"
+      alt="Monograma Gabrielly e Gabriel"
+      class="relative z-[1] hero-monogram w-24 h-24 object-contain block select-none"
+      onerror="this.style.display='none'"
+    />
+    <img
+      src="./assets/gabrielly-e-gabriel.png"
+      alt="Gabrielly &amp; Gabriel"
+      width="1200"
+      height="320"
+      class="relative z-[1] hero-monogram mix-blend-multiply bg-transparent border-0 shadow-none w-full max-w-[260px] sm:max-w-[320px] h-auto object-contain mx-auto block select-none"
+    />
+    <a
+      href="./index.html"
+      class="relative z-10 mt-1 inline-flex items-center gap-2 text-sm font-medium text-gold-dark hover:underline"
+    >
+      <span aria-hidden="true">←</span>
+      <span>Voltar ao convite principal</span>
+    </a>
+    <p class="relative z-10 mt-2 font-sans text-xs sm:text-sm text-ink/65">
+      17 de Abril de 2027 • Carapicuíba, SP
+    </p>
+  </footer>
+
+  <!-- MODAL DE PAGAMENTO TRANSPARENTE (PIX OU MERCADO PAGO) -->
+  <div
+    id="gift-payment-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gift-modal-title"
+    class="fixed inset-0 z-[55] hidden items-center justify-center bg-ink/55 backdrop-blur-sm p-4"
+  >
+    <div class="bg-ivory rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto p-6 sm:p-8 border border-gold/40 shadow-2xl relative animate-fade-in">
+      <button
+        type="button"
+        id="btn-close-gift-modal"
+        aria-label="Fechar janela"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-champagne hover:bg-gold/20 flex items-center justify-center text-ink/75 hover:text-ink transition-colors"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <!-- Cabeçalho com nome e valor do presente escolhido -->
+      <div class="text-center pr-6 sm:pr-0">
+        <span class="section-kicker text-gold-dark">Presente Escolhido</span>
+        <h2 id="gift-modal-title" class="block-title text-2xl sm:text-3xl text-ink mt-1.5 leading-snug"></h2>
+        <p id="gift-modal-price" class="text-highlight text-xl sm:text-2xl text-gold-dark mt-1.5 tabular-nums"></p>
+      </div>
+
+      <!-- Abas de escolha de pagamento -->
+      <div class="mt-6 grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-champagne/80 border border-gold/25" role="tablist" aria-label="Formas de pagamento">
+        <button
+          type="button"
+          id="tab-payment-pix"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-payment-pix"
+          class="px-3 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all inline-flex items-center justify-center gap-1.5 bg-gold text-white shadow-sm"
+        >
+          <i data-lucide="qr-code" class="w-4 h-4 shrink-0"></i>
+          <span>Pix (sem taxas)</span>
+        </button>
+        <button
+          type="button"
+          id="tab-payment-card"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-payment-card"
+          class="px-3 py-2.5 rounded-xl font-semibold text-xs sm:text-sm transition-all inline-flex items-center justify-center gap-1.5 text-ink/75 hover:text-ink"
+        >
+          <i data-lucide="credit-card" class="w-4 h-4 shrink-0"></i>
+          <span>Cartão / Parcelado</span>
+        </button>
+      </div>
+
+      <!-- OPÇÃO 1: PIX (SEM TAXAS) -->
+      <div id="panel-payment-pix" role="tabpanel" aria-labelledby="tab-payment-pix" class="mt-5 space-y-4">
+        <p class="text-sm text-ink/80 text-center leading-relaxed">
+          Via <strong class="font-semibold text-ink">Pix</strong>, 100% do valor vai direto para os noivos, sem taxas de intermediação.
+        </p>
+
+        <!-- Espaço opcional reservado para QR Code Pix -->
+        <div id="gift-pix-qr-box" class="flex flex-col items-center justify-center p-4 rounded-2xl bg-white/75 border border-dashed border-gold/35">
+          <img
+            id="gift-pix-qr-img"
+            src=""
+            alt="QR Code Pix"
+            class="hidden w-40 h-40 object-contain rounded-xl"
+          />
+          <div id="gift-pix-qr-placeholder" class="flex flex-col items-center text-center py-2">
+            <i data-lucide="qr-code" class="w-10 h-10 text-gold/70 mb-1.5"></i>
+            <span class="text-xs text-ink/55">Espaço reservado para QR Code Pix</span>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-white/85 border border-gold/30 text-center">
+          <p class="text-[11px] uppercase tracking-[0.16em] text-ink/60 font-semibold">Chave Pix</p>
+          <p id="gift-pix-key-text" class="mt-1 font-mono text-sm sm:text-base font-semibold text-ink select-all break-all"></p>
+          <p id="gift-pix-owner" class="text-xs text-ink/65 mt-1.5"></p>
+        </div>
+
+        <button
+          type="button"
+          id="btn-copy-gift-pix"
+          class="w-full py-3.5 px-5 rounded-xl bg-gold hover:bg-gold-dark text-white font-semibold text-sm sm:text-base transition-colors shadow-sm inline-flex items-center justify-center gap-2"
+        >
+          <i data-lucide="copy" class="w-4 h-4"></i>
+          <span id="btn-copy-gift-pix-label">Copiar chave Pix</span>
+        </button>
+      </div>
+
+      <!-- OPÇÃO 2: CARTÃO DE CRÉDITO / PARCELADO (MERCADO PAGO) -->
+      <div id="panel-payment-card" role="tabpanel" aria-labelledby="tab-payment-card" class="hidden mt-5 space-y-4">
+        <div class="p-4 rounded-2xl bg-champagne/75 border border-gold/35 text-left">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center shrink-0 mt-0.5">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <div class="space-y-1">
+              <p class="text-xs uppercase tracking-[0.16em] font-bold text-gold-dark">
+                Pagamento Seguro
+              </p>
+              <p class="text-sm text-ink/85 leading-relaxed">
+                Ao continuar, você será redirecionado para o ambiente 100% seguro do Mercado Pago para concluir o pagamento (com opção de parcelamento no cartão). Seus dados ficam protegidos diretamente pela plataforma — nosso site não coleta nem armazena nenhum dado do seu cartão.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <a
+          id="gift-mp-link"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3.5 px-5 rounded-xl bg-gold hover:bg-gold-dark text-white font-semibold text-sm sm:text-base transition-colors shadow-sm inline-flex items-center justify-center gap-2"
+        >
+          <span>Ir para o Mercado Pago</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST DE NOTIFICAÇÃO (acima do modal) -->
+  <div id="toast" role="status" aria-live="polite" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div class="px-5 py-3 rounded-full bg-ink text-white text-sm sm:text-base font-medium shadow-xl border border-gold/40 flex items-center gap-2">
+      <i data-lucide="check" class="w-4 h-4 text-gold-light shrink-0"></i>
+      <span id="toast-message">Chave Pix copiada! Muito obrigado pelo carinho.</span>
+    </div>
+  </div>
+
+</body>
+</html>

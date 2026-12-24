@@ -1687,3 +1687,55 @@ html.envelope-already-open .envelope-overlay {
     opacity: 0.35;
   }
 }
+
+/* ==========================================================================
+   SLIDESHOW HORIZONTAL: PAINEL DE LISTA DE PRESENTES NO INDEX
+   ========================================================================== */
+
+body.gifts-panel-open {
+  overflow: hidden;
+}
+
+body.gifts-panel-animating #site-header,
+body.gifts-panel-animating main,
+body.gifts-panel-animating footer {
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+body.gifts-panel-open #site-header,
+body.gifts-panel-open main,
+body.gifts-panel-open footer {
+  transform: translate3d(-25%, 0, 0);
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.gifts-slide-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background-color: var(--bg-page);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(100%, 0, 0);
+  box-shadow: -18px 0 48px rgba(34, 32, 30, 0.14);
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.85s;
+  will-change: transform;
+}
+
+.gifts-slide-panel.is-open {
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
+}
