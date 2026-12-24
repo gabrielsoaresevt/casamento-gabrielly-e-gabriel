@@ -169,7 +169,8 @@ function normalizeApiStatus(rawStatus) {
   return "";
 }
 
-function goToStep(stepNumber) {
+function goToStep(stepNumber, options = {}) {
+  const { scroll = true } = options;
   const stepper = document.getElementById("rsvp-stepper");
   if (stepper) stepper.classList.remove("hidden");
 
@@ -202,6 +203,12 @@ function goToStep(stepNumber) {
   if (step3Err) step3Err.classList.add("hidden");
 
   refreshIcons();
+
+  if (scroll) {
+    window.requestAnimationFrame(() => {
+      scrollToRsvpSection(520);
+    });
+  }
 }
 
 function setSearchLoading(isLoading) {
@@ -355,13 +362,15 @@ async function performGuestSearch(isExplicitTrigger) {
 
     if (resultados.length === 0) {
       renderSearchMessage(
-        "Não encontramos esse nome na lista. Tente digitar apenas o primeiro nome ou sobrenome, ou fale com os noivos."
+        "Não encontramos esse nome. Verifique se digitou corretamente, tente pesquisar apenas pelo sobrenome ou pelas iniciais do nome."
       );
+      scrollSearchInputToTopOnMobile();
       return;
     }
 
     const groups = groupResultsByFamily(resultados);
     renderSearchSuggestions(groups);
+    scrollSearchInputToTopOnMobile();
   } catch (error) {
     if (currentSeq !== activeSearchSeq) return;
     console.error("Erro ao consultar a lista de convidados:", error);
@@ -375,7 +384,7 @@ async function performGuestSearch(isExplicitTrigger) {
   }
 }
 
-function scrollToRsvpSection(duration = 750) {
+function scrollToRsvpSection(duration = 650) {
   const rsvpSection = document.getElementById("rsvp");
   if (!rsvpSection) return;
 
@@ -388,6 +397,29 @@ function scrollToRsvpSection(duration = 750) {
 
   if (typeof smoothScrollToPosition === "function") {
     smoothScrollToPosition(targetTop, duration);
+  } else {
+    window.scrollTo({ top: targetTop, behavior: "smooth" });
+  }
+}
+
+function scrollSearchInputToTopOnMobile() {
+  if (window.innerWidth > 768) return;
+
+  const searchBlock =
+    document.getElementById("rsvp-step-1") || document.getElementById("guest-search");
+  if (!searchBlock || searchBlock.classList.contains("hidden")) return;
+
+  const header = document.getElementById("site-header");
+  const headerHeight = header ? header.offsetHeight : 64;
+  const desiredTop = headerHeight + 14;
+  const rect = searchBlock.getBoundingClientRect();
+
+  // Evita tremores caso o campo já esteja bem posicionado no topo
+  if (Math.abs(rect.top - desiredTop) < 28) return;
+
+  const targetTop = Math.max(0, rect.top + window.scrollY - desiredTop);
+  if (typeof smoothScrollToPosition === "function") {
+    smoothScrollToPosition(targetTop, 420);
   } else {
     window.scrollTo({ top: targetTop, behavior: "smooth" });
   }
@@ -432,6 +464,11 @@ function isValidRegisteredPhone(telefone) {
 function openFamilyRsvp(familyGroup) {
   const rawMembers = familyGroup.members || [];
   if (rawMembers.length === 0) return;
+
+  const searchInputEl = document.getElementById("guest-search");
+  if (searchInputEl && document.activeElement === searchInputEl) {
+    searchInputEl.blur();
+  }
 
   rsvpState.familiaId = familyGroup.familiaId;
   rsvpState.members = rawMembers.map((item) => {
@@ -853,6 +890,9 @@ async function submitRSVP() {
     [1, 2, 3].forEach((n) => document.getElementById(`rsvp-step-${n}`)?.classList.add("hidden"));
     document.getElementById("rsvp-success")?.classList.remove("hidden");
     refreshIcons();
+    window.requestAnimationFrame(() => {
+      scrollToRsvpSection(520);
+    });
     showToast("Confirmação salva com sucesso!");
   } catch (error) {
     console.error("Erro ao enviar confirmação:", error);
@@ -883,9 +923,8 @@ function resetRsvpToSearch() {
   rsvpState.existingPhoneHolderName = "";
   rsvpState.lastSubmittedSummaryText = "";
 
-  goToStep(1);
   clearGuestSearch(false);
-  scrollToRsvpSection();
+  goToStep(1, { scroll: true });
 }
 
 function initRsvpEvents() {
@@ -905,11 +944,22 @@ function initRsvpEvents() {
   const cancelPhoneBtn = document.getElementById("rsvp-phone-cancel-btn");
 
   if (searchInput) {
+    // No mobile, sobe o campo de busca ao focar para manter a lista visível acima do teclado
+    searchInput.addEventListener("focus", () => {
+      if (window.innerWidth <= 768) {
+        setTimeout(scrollSearchInputToTopOnMobile, 180);
+      }
+    });
+
     // Busca dinâmica com debounce (350ms) ao digitar >= 3 letras
     searchInput.addEventListener("input", () => {
       const val = searchInput.value.trim();
       if (clearBtn) {
         clearBtn.classList.toggle("hidden", val.length === 0);
+      }
+
+      if (window.innerWidth <= 768 && val.length >= 1) {
+        scrollSearchInputToTopOnMobile();
       }
 
       clearTimeout(searchDebounceTimer);
@@ -949,15 +999,13 @@ function initRsvpEvents() {
 
   if (changeInviteBtn) {
     changeInviteBtn.addEventListener("click", () => {
-      goToStep(1);
-      scrollToRsvpSection();
+      goToStep(1, { scroll: true });
     });
   }
 
   if (backStep1Btn) {
     backStep1Btn.addEventListener("click", () => {
-      goToStep(1);
-      scrollToRsvpSection();
+      goToStep(1, { scroll: true });
     });
   }
 
@@ -967,8 +1015,7 @@ function initRsvpEvents() {
 
   if (backEditBtn) {
     backEditBtn.addEventListener("click", () => {
-      goToStep(2);
-      scrollToRsvpSection();
+      goToStep(2, { scroll: true });
     });
   }
 
@@ -1113,15 +1160,17 @@ function initNavigationAndScrollSpy() {
     if (activeLink && nav) {
       const scrollWrapper = nav.parentElement;
       if (scrollWrapper && scrollWrapper.scrollWidth > scrollWrapper.clientWidth) {
-        const linkStart = activeLink.offsetLeft;
-        const linkEnd = linkStart + activeLink.offsetWidth;
-        const viewStart = scrollWrapper.scrollLeft;
-        const viewEnd = viewStart + scrollWrapper.clientWidth;
+        const maxScrollLeft = scrollWrapper.scrollWidth - scrollWrapper.clientWidth;
+        const centeredLeft =
+          activeLink.offsetLeft - (scrollWrapper.clientWidth - activeLink.offsetWidth) / 2;
+        const targetLeft = Math.max(0, Math.min(maxScrollLeft, centeredLeft));
 
-        if (linkStart < viewStart || linkEnd > viewEnd) {
-          const centeredLeft =
-            linkStart - (scrollWrapper.clientWidth - activeLink.offsetWidth) / 2;
-          scrollWrapper.scrollLeft = Math.max(0, centeredLeft);
+        if (Math.abs(scrollWrapper.scrollLeft - targetLeft) > 2) {
+          if (typeof scrollWrapper.scrollTo === "function") {
+            scrollWrapper.scrollTo({ left: targetLeft, behavior: "smooth" });
+          } else {
+            scrollWrapper.scrollLeft = targetLeft;
+          }
           scheduleIndicatorUpdate();
         }
       }
@@ -1488,7 +1537,13 @@ function initEnvelopeIntro() {
     wrapper.style.cursor = "default";
 
     // Prepara o estado inicial da animação reversa: envelope aberto, carta levantada e overlay invisível
-    overlay.classList.add("is-seal-hidden", "is-flap-open", "is-card-rising", "is-exiting");
+    overlay.classList.add(
+      "is-closing-reverse",
+      "is-seal-hidden",
+      "is-flap-open",
+      "is-card-rising",
+      "is-exiting"
+    );
     overlay.style.display = "flex";
     overlay.removeAttribute("aria-hidden");
 
@@ -1501,23 +1556,24 @@ function initEnvelopeIntro() {
     // 2. Carta desliza de volta para dentro do envelope mantendo opacity: 1
     setTimeout(() => {
       overlay.classList.remove("is-card-rising");
-    }, 850);
+    }, 760);
 
-    // 3. Só após a carta entrar por completo no envelope, a aba superior fecha em 3D
+    // 3. Aba superior fecha em 3D de forma mais ágil e fluida
     setTimeout(() => {
       overlay.classList.remove("is-flap-open");
-    }, 1950);
+    }, 1680);
 
     // 4. Selo de cera dourado e textos retornam suavemente ao lugar
     setTimeout(() => {
       overlay.classList.remove("is-seal-hidden");
-    }, 2720);
+    }, 2120);
 
     // Libera o envelope fechado para poder ser aberto novamente
     setTimeout(() => {
+      overlay.classList.remove("is-closing-reverse");
       wrapper.style.cursor = "pointer";
       isAnimating = false;
-    }, 3120);
+    }, 2400);
   }
 
   function openStoreModal() {

@@ -78,12 +78,12 @@
   </script>
 
   <!-- Estilos Customizados (caminho relativo para GitHub Pages e uso local) -->
-  <link rel="stylesheet" href="./css/style.css?v=37" />
+  <link rel="stylesheet" href="./css/style.css?v=39" />
 
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <!-- Script Principal (caminho relativo para GitHub Pages e uso local) -->
-  <script src="./js/app.js?v=19" defer></script>
+  <script src="./js/app.js?v=22" defer></script>
   <!-- Script Modular do Catálogo de Presentes (slideshow horizontal) -->
   <script src="./js/presentes.js?v=5" defer></script>
 </head>
@@ -793,7 +793,7 @@
     </section>
 
     <!-- SEÇÃO: CONFIRMAÇÃO DE PRESENÇA (RSVP EM 3 ETAPAS — INTEGRADO AO GOOGLE SHEETS) -->
-    <section id="rsvp" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 bg-champagne/55 border-y border-gold/20">
+    <section id="rsvp" class="scroll-mt-20 relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 bg-champagne/55 border-y border-gold/20">
       <div class="relative z-10 max-w-3xl mx-auto">
         <div class="reveal text-center mb-12 sm:mb-14">
           <span class="section-kicker text-gold-dark">RSVP Oficial</span>
@@ -804,26 +804,26 @@
           </p>
         </div>
 
-        <!-- Indicador de Progresso das 3 Etapas (caixinhas explicativas do fluxo) -->
-        <div id="rsvp-stepper" class="reveal-left mb-9 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-sm sm:text-base font-semibold">
+        <!-- Indicador de Progresso das 3 Etapas (vertical centralizado no mobile, horizontal no desktop) -->
+        <div id="rsvp-stepper" class="reveal-left mb-9 flex flex-col md:flex-row items-center justify-center gap-1.5 md:gap-4 text-sm sm:text-base font-semibold">
           <div id="step-badge-1" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-gold text-white shadow-sm transition-colors">
             <span>1. Buscar nome</span>
           </div>
-          <span class="text-gold/50" aria-hidden="true">→</span>
+          <span class="inline-block text-gold/60 leading-none rotate-90 md:rotate-0" aria-hidden="true">→</span>
           <div id="step-badge-2" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-ink/60 border border-gold/25 transition-colors">
             <span>2. Preencher informações</span>
           </div>
-          <span class="text-gold/50" aria-hidden="true">→</span>
+          <span class="inline-block text-gold/60 leading-none rotate-90 md:rotate-0" aria-hidden="true">→</span>
           <div id="step-badge-3" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-ink/60 border border-gold/25 transition-colors">
             <span>3. Revisar e enviar</span>
           </div>
         </div>
 
         <!-- Card Principal do RSVP -->
-        <div class="reveal-right card-editorial card-editorial-static rounded-3xl p-7 sm:p-10">
+        <div id="rsvp-card" class="scroll-mt-24 reveal-right card-editorial card-editorial-static rounded-3xl p-7 sm:p-10">
 
           <!-- ETAPA 1: BUSCA DINÂMICA POR LISTA FECHADA -->
-          <div id="rsvp-step-1">
+          <div id="rsvp-step-1" class="scroll-mt-20">
             <label for="guest-search" class="block text-base sm:text-lg font-semibold text-ink mb-2">
               Digite seu nome ou sobrenome para localizar seu convite:
             </label>
@@ -835,7 +835,7 @@
                   type="text"
                   placeholder="Digite seu nome ou sobrenome..."
                   autocomplete="off"
-                  class="w-full pl-12 pr-11 py-4 rounded-2xl border border-gold/40 bg-ivory text-ink text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-gold"
+                  class="scroll-mt-20 w-full pl-12 pr-11 py-4 rounded-2xl border border-gold/40 bg-ivory text-ink text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-gold"
                 />
                 <button
                   type="button"
@@ -931,9 +931,10 @@
                 <button
                   type="button"
                   id="rsvp-phone-change-btn"
-                  class="text-sm font-semibold text-gold-dark hover:underline"
+                  class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white hover:bg-champagne active:scale-[0.98] border border-gold/45 text-gold-dark text-sm font-medium shadow-sm transition-all shrink-0"
                 >
-                  Alterar número
+                  <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                  <span>Alterar número</span>
                 </button>
               </div>
 

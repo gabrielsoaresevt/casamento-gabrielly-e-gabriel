@@ -50,8 +50,9 @@ section[id] {
   border-bottom: 1px solid rgba(184, 145, 70, 0.22);
 }
 
-/* Barra de rolagem oculta na navegação horizontal em telas estreitas */
+/* Barra de rolagem oculta com rolagem lateral suave na navegação horizontal em telas estreitas */
 .no-scrollbar {
+  scroll-behavior: smooth;
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
@@ -1629,6 +1630,33 @@ html.envelope-already-open .envelope-overlay {
   visibility: visible;
   transform: translate3d(0, 0, 0);
   box-shadow: 0 20px 42px -12px rgba(92, 66, 22, 0.24);
+}
+
+/* Fechamento reverso mais ágil e fluido para a aba e o selo (~35-40% mais rápido) */
+.envelope-overlay.is-closing-reverse .envelope-flap-wrap {
+  transition:
+    transform 0.52s cubic-bezier(0.4, 0, 0.2, 1),
+    z-index 0s linear 0.23s;
+}
+
+.envelope-overlay.is-closing-reverse .envelope-card {
+  transition:
+    transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0s linear 0.42s,
+    visibility 0s linear 0.42s;
+}
+
+.envelope-overlay.is-closing-reverse .envelope-seal {
+  transition:
+    opacity 0.24s ease-out,
+    transform 0.24s ease-out,
+    box-shadow 0.24s ease-out;
+}
+
+.envelope-overlay.is-closing-reverse .envelope-hint,
+.envelope-overlay.is-closing-reverse .envelope-kicker {
+  transition: opacity 0.24s ease-out, transform 0.24s ease-out;
 }
 
 @keyframes envelopeHeartFloat {
