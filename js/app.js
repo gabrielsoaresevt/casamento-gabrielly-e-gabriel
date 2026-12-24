@@ -1293,7 +1293,129 @@ function initModalEvents() {
   });
 }
 
+// ==========================================================================
+// 0. TELA INICIAL INTERATIVA: ENVELOPE DE CONVITE 3D
+// ==========================================================================
+
+function spawnEnvelopeHearts(container) {
+  if (!container) return;
+
+  const colors = ["#D9BA73", "#E8B2BA", "#E5D3B3", "#C9A34E", "#F0C5CC", "#DEC494"];
+  const heartConfigs = [
+    { x: 24, y: 36, drift: -36, rise: -145, rot: -22, size: 13, delay: 0.0, dur: 1.45 },
+    { x: 32, y: 32, drift: -20, rise: -175, rot: 14, size: 16, delay: 0.08, dur: 1.6 },
+    { x: 41, y: 38, drift: -10, rise: -155, rot: -14, size: 12, delay: 0.14, dur: 1.4 },
+    { x: 48, y: 30, drift: 8, rise: -195, rot: 18, size: 17, delay: 0.04, dur: 1.7 },
+    { x: 54, y: 35, drift: -14, rise: -165, rot: -18, size: 13, delay: 0.18, dur: 1.5 },
+    { x: 60, y: 31, drift: 22, rise: -180, rot: 22, size: 15, delay: 0.1, dur: 1.62 },
+    { x: 68, y: 36, drift: 30, rise: -150, rot: -16, size: 12, delay: 0.22, dur: 1.42 },
+    { x: 75, y: 34, drift: 40, rise: -168, rot: 24, size: 14, delay: 0.06, dur: 1.55 },
+    { x: 28, y: 40, drift: -28, rise: -135, rot: 12, size: 11, delay: 0.28, dur: 1.38 },
+    { x: 45, y: 34, drift: 16, rise: -160, rot: -20, size: 14, delay: 0.24, dur: 1.5 },
+    { x: 57, y: 39, drift: -6, rise: -142, rot: 15, size: 11, delay: 0.32, dur: 1.36 },
+    { x: 71, y: 40, drift: 26, rise: -148, rot: -12, size: 15, delay: 0.16, dur: 1.52 }
+  ];
+
+  const heartSvg =
+    '<svg viewBox="0 0 16 14" fill="currentColor" aria-hidden="true"><path d="M8 13.2C8 13.2 1.2 8.7 1.2 4.3C1.2 2.1 2.9 0.6 5 0.6C6.3 0.6 7.4 1.3 8 2.4C8.6 1.3 9.7 0.6 11 0.6C13.1 0.6 14.8 2.1 14.8 4.3C14.8 8.7 8 13.2 8 13.2Z"/></svg>';
+
+  const fragment = document.createDocumentFragment();
+
+  heartConfigs.forEach((cfg, index) => {
+    const el = document.createElement("span");
+    el.className = "envelope-heart";
+    el.style.setProperty("--heart-x", `${cfg.x}%`);
+    el.style.setProperty("--heart-y", `${cfg.y}%`);
+    el.style.setProperty("--heart-drift", `${cfg.drift}px`);
+    el.style.setProperty("--heart-rise", `${cfg.rise}px`);
+    el.style.setProperty("--heart-rot", `${cfg.rot}deg`);
+    el.style.setProperty("--heart-size", `${cfg.size}px`);
+    el.style.setProperty("--heart-delay", `${cfg.delay}s`);
+    el.style.setProperty("--heart-duration", `${cfg.dur}s`);
+    el.style.setProperty("--heart-scale", String((0.92 + (index % 3) * 0.1).toFixed(2)));
+    el.style.setProperty("--heart-color", colors[index % colors.length]);
+    el.innerHTML = heartSvg;
+
+    el.addEventListener(
+      "animationend",
+      () => {
+        el.remove();
+      },
+      { once: true }
+    );
+
+    fragment.appendChild(el);
+  });
+
+  container.appendChild(fragment);
+}
+
+function initEnvelopeIntro() {
+  const overlay = document.getElementById("envelope-overlay");
+  const wrapper = document.getElementById("envelope-wrapper");
+  const sealBtn = document.getElementById("envelope-seal-btn");
+  const heartsLayer = document.getElementById("envelope-hearts-layer");
+
+  if (!overlay || !wrapper) {
+    document.body.classList.remove("envelope-lock");
+    return;
+  }
+
+  document.body.classList.add("envelope-lock");
+  let isOpening = false;
+
+  function openEnvelope() {
+    if (isOpening) return;
+    isOpening = true;
+
+    wrapper.style.cursor = "default";
+
+    // 1. Selo desaparece suavemente (opacity: 0; scale: 0.8)
+    overlay.classList.add("is-seal-hidden");
+
+    // 2. Aba superior abre em 3D (rotateX(180deg))
+    setTimeout(() => {
+      overlay.classList.add("is-flap-open");
+    }, 260);
+
+    // 3. Cartão interno desliza suavemente para cima + coraçõezinhos flutuantes
+    setTimeout(() => {
+      overlay.classList.add("is-card-rising");
+      spawnEnvelopeHearts(heartsLayer);
+    }, 760);
+
+    // 4. Overlay inteiro faz fade-out com leve zoom-in e libera o scroll
+    setTimeout(() => {
+      overlay.classList.add("is-exiting");
+    }, 1980);
+
+    setTimeout(() => {
+      if (heartsLayer) heartsLayer.innerHTML = "";
+      overlay.style.display = "none";
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("envelope-lock");
+    }, 2750);
+  }
+
+  wrapper.addEventListener("click", openEnvelope);
+
+  if (sealBtn) {
+    sealBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openEnvelope();
+    });
+  }
+
+  wrapper.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openEnvelope();
+    }
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  initEnvelopeIntro();
   refreshIcons();
   updateCountdown();
   setInterval(updateCountdown, 1000);
