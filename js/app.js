@@ -573,7 +573,9 @@ function renderPhoneSection() {
 
   if (rsvpState.existingPhone && !rsvpState.isEditingPhone) {
     const existingLabelEl =
-      existingValueEl?.previousElementSibling || existingBox.querySelector("span");
+      document.getElementById("rsvp-phone-existing-label") ||
+      existingValueEl?.previousElementSibling ||
+      existingBox.querySelector("span");
     if (existingLabelEl) {
       existingLabelEl.textContent = rsvpState.existingPhoneHolderName
         ? `Contato cadastrado (${rsvpState.existingPhoneHolderName}):`

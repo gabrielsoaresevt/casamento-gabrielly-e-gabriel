@@ -72,7 +72,7 @@
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <!-- Script Principal (caminho relativo para GitHub Pages e uso local) -->
-  <script src="./js/app.js?v=8" defer></script>
+  <script src="./js/app.js?v=9" defer></script>
 </head>
 <body class="antialiased selection:bg-gold/20 selection:text-ink">
 
@@ -539,10 +539,6 @@
 
             <!-- Sugestões / Resultados dinâmicos da lista -->
             <div id="search-results" class="mt-4 space-y-2.5"></div>
-
-            <p class="mt-6 text-sm sm:text-base text-ink/70 text-center">
-              Não encontrou seu nome na lista? Tente digitar apenas o primeiro nome ou sobrenome, ou fale com os noivos.
-            </p>
           </div>
 
           <!-- ETAPA 2: LISTA DA FAMÍLIA, TELEFONE INTELIGENTE E RECADO -->
@@ -603,7 +599,7 @@
                 class="hidden flex flex-wrap items-center justify-between gap-2 p-4 rounded-2xl bg-ivory border border-gold/35"
               >
                 <div class="text-sm sm:text-base text-ink/85">
-                  <span class="text-ink/65">Contato cadastrado:</span>
+                  <span id="rsvp-phone-existing-label" class="text-ink/65">Contato cadastrado:</span>
                   <strong id="rsvp-phone-existing-value" class="font-semibold text-ink tabular-nums ml-1"></strong>
                 </div>
                 <button
