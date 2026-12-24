@@ -69,12 +69,12 @@
   </script>
 
   <!-- Estilos Customizados (caminho relativo para GitHub Pages e uso local) -->
-  <link rel="stylesheet" href="./css/style.css?v=26" />
+  <link rel="stylesheet" href="./css/style.css?v=32" />
 
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <!-- Script Principal (caminho relativo para GitHub Pages e uso local) -->
-  <script src="./js/app.js?v=13" defer></script>
+  <script src="./js/app.js?v=16" defer></script>
 </head>
 <body class="envelope-lock antialiased selection:bg-gold/20 selection:text-ink">
 
@@ -86,6 +86,30 @@
     aria-modal="true"
     aria-label="Convite de Casamento Gabrielly e Gabriel"
   >
+    <!-- Halo de luz centralizado atrás do envelope -->
+    <div class="envelope-halo" aria-hidden="true"></div>
+
+    <!-- Moldura dourada fina e translúcida em toda a tela -->
+    <div class="envelope-overlay-frame" aria-hidden="true"></div>
+
+    <!-- Partículas douradas flutuantes (efeito pó de ouro) -->
+    <div class="envelope-particles" aria-hidden="true">
+      <span class="envelope-particle" style="--px: 12%; --py: 22%; --ps: 4px; --pd: 8.5s; --pdelay: -1.2s; --pdrift: 8px;"></span>
+      <span class="envelope-particle" style="--px: 20%; --py: 68%; --ps: 5px; --pd: 9.5s; --pdelay: -3.4s; --pdrift: -10px;"></span>
+      <span class="envelope-particle" style="--px: 26%; --py: 34%; --ps: 3px; --pd: 7.4s; --pdelay: -0.6s; --pdrift: 6px;"></span>
+      <span class="envelope-particle" style="--px: 15%; --py: 48%; --ps: 3.5px; --pd: 10.2s; --pdelay: -5.1s; --pdrift: 9px;"></span>
+      <span class="envelope-particle" style="--px: 31%; --py: 82%; --ps: 4.5px; --pd: 8.8s; --pdelay: -2.5s; --pdrift: -7px;"></span>
+      <span class="envelope-particle" style="--px: 38%; --py: 16%; --ps: 3.5px; --pd: 9.2s; --pdelay: -4.2s; --pdrift: 7px;"></span>
+      <span class="envelope-particle" style="--px: 62%; --py: 18%; --ps: 4px; --pd: 8.0s; --pdelay: -1.8s; --pdrift: -8px;"></span>
+      <span class="envelope-particle" style="--px: 72%; --py: 28%; --ps: 5px; --pd: 9.6s; --pdelay: -6.0s; --pdrift: 9px;"></span>
+      <span class="envelope-particle" style="--px: 84%; --py: 38%; --ps: 3.5px; --pd: 7.8s; --pdelay: -2.9s; --pdrift: -6px;"></span>
+      <span class="envelope-particle" style="--px: 78%; --py: 64%; --ps: 4.5px; --pd: 10.4s; --pdelay: -0.9s; --pdrift: 10px;"></span>
+      <span class="envelope-particle" style="--px: 88%; --py: 76%; --ps: 4px; --pd: 8.6s; --pdelay: -4.7s; --pdrift: -8px;"></span>
+      <span class="envelope-particle" style="--px: 67%; --py: 84%; --ps: 3px; --pd: 7.6s; --pdelay: -3.1s; --pdrift: 6px;"></span>
+      <span class="envelope-particle" style="--px: 44%; --py: 88%; --ps: 3.5px; --pd: 9.0s; --pdelay: -5.6s; --pdrift: -7px;"></span>
+      <span class="envelope-particle" style="--px: 54%; --py: 12%; --ps: 4px; --pd: 8.4s; --pdelay: -2.1s; --pdrift: 7px;"></span>
+    </div>
+
     <!-- Ornamentos florais sutis nas bordas harmonizados com o site -->
     <img
       src="./assets/images/flor-background.png"
@@ -101,6 +125,8 @@
     />
 
     <div class="envelope-stage">
+      <p class="envelope-kicker">Com carinho, um convite especial para você</p>
+
       <div class="envelope-scene">
         <div
           id="envelope-wrapper"
@@ -112,39 +138,67 @@
           <!-- Corpo traseiro do envelope -->
           <div class="envelope-back" aria-hidden="true"></div>
 
-          <!-- Cartão interno do convite -->
+          <!-- Cartão interno do convite: miniatura fiel do topo real da página -->
           <div class="envelope-card" aria-hidden="true">
-            <div class="envelope-card-inner">
-              <!-- Monograma oficial G & G centralizado -->
-              <img
-                src="./capa-whatsapp.png"
-                alt=""
-                class="envelope-card-monogram"
-                draggable="false"
-              />
-
-              <!-- Divisória superior fina dourada com mini estrela -->
-              <div class="envelope-card-ornament envelope-card-ornament-top">
-                <span></span>
-                <svg viewBox="0 0 14 14" fill="currentColor">
-                  <path d="M7 0.5L8.4 5.6L13.5 7L8.4 8.4L7 13.5L5.6 8.4L0.5 7L5.6 5.6L7 0.5Z" />
-                </svg>
-                <span></span>
+            <div class="envelope-mini-page">
+              <!-- Miniatura do cabeçalho fixo com link ativo em Cerimônia -->
+              <div class="envelope-mini-header">
+                <div class="envelope-mini-nav">
+                  <span class="envelope-mini-link is-active">Cerimônia</span>
+                  <span class="envelope-mini-link">Confirmar Presença</span>
+                  <span class="envelope-mini-link">Lista de Presentes</span>
+                  <span class="envelope-mini-link">Dicas</span>
+                </div>
               </div>
 
-              <p class="envelope-card-names">Gabrielly &amp; Gabriel</p>
+              <!-- Miniatura da abertura / hero do site -->
+              <div class="envelope-mini-hero">
+                <div class="envelope-mini-aura envelope-mini-aura-left"></div>
+                <div class="envelope-mini-aura envelope-mini-aura-right"></div>
 
-              <!-- Divisória inferior fina dourada com mini coração -->
-              <div class="envelope-card-ornament envelope-card-ornament-bottom">
-                <span></span>
-                <svg viewBox="0 0 16 14" fill="currentColor">
-                  <path d="M8 13.2C8 13.2 1.2 8.7 1.2 4.3C1.2 2.1 2.9 0.6 5 0.6C6.3 0.6 7.4 1.3 8 2.4C8.6 1.3 9.7 0.6 11 0.6C13.1 0.6 14.8 2.1 14.8 4.3C14.8 8.7 8 13.2 8 13.2Z" />
-                </svg>
-                <span></span>
+                <img
+                  src="./assets/images/flor-background.png"
+                  alt=""
+                  class="envelope-mini-floral envelope-mini-floral-right"
+                  draggable="false"
+                />
+                <img
+                  src="./assets/images/flor-background.png"
+                  alt=""
+                  class="envelope-mini-floral envelope-mini-floral-left"
+                  draggable="false"
+                />
+
+                <img
+                  src="./capa-whatsapp.png"
+                  alt=""
+                  class="envelope-mini-monogram"
+                  draggable="false"
+                />
+
+                <p class="envelope-mini-verse">
+                  “Assim, eles já não são dois, mas uma só carne. Portanto,<br />
+                  o que Deus uniu, ninguém separa.”
+                  <span class="envelope-mini-ref">(Mateus 19:6)</span>
+                </p>
+
+                <p class="envelope-mini-blessing">
+                  Com a bênção de Deus e de nossos pais
+                </p>
+
+                <div class="envelope-mini-parents">
+                  <div class="envelope-mini-parent-col">
+                    <span class="envelope-mini-parent-label">Noiva</span>
+                    <span class="envelope-mini-parent-name">Elaine Cristina Antunes Rodriguez</span>
+                    <span class="envelope-mini-parent-name">Israel Andrade de Sá Miranda</span>
+                  </div>
+                  <div class="envelope-mini-parent-col">
+                    <span class="envelope-mini-parent-label">Noivo</span>
+                    <span class="envelope-mini-parent-name">Zuleide Soares Silva</span>
+                    <span class="envelope-mini-parent-name">Clodomildo Evangelista Silva</span>
+                  </div>
+                </div>
               </div>
-
-              <p class="envelope-card-date">17 de Abril de 2027</p>
-              <p class="envelope-card-time">Sábado • às 18h00</p>
             </div>
           </div>
 
@@ -415,11 +469,11 @@
           </div>
         </div>
 
-        <!-- Nomes dos Noivos em Forum com Enquadramento Editorial Minimalista -->
-        <div class="animate-hero-2 relative z-10 my-16 sm:my-24 flex justify-center">
+        <!-- Nomes dos Noivos em Tipografia Oficial com Enquadramento Editorial Minimalista -->
+        <div class="my-12 sm:my-20 flex justify-center">
           <div class="couple-editorial-frame">
             <!-- Linha superior com losango central -->
-            <div class="couple-frame-bar couple-frame-bar-top" aria-hidden="true">
+            <div class="animate-hero-2 relative z-[1] couple-frame-bar couple-frame-bar-top !mb-2 sm:!mb-3" aria-hidden="true">
               <span class="couple-frame-line-left"></span>
               <svg class="couple-frame-diamond" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
                 <path d="M6 0.5L11.5 6L6 11.5L0.5 6L6 0.5Z" />
@@ -427,15 +481,19 @@
               <span class="couple-frame-line-right"></span>
             </div>
 
-            <!-- Nomes dos noivos centralizados -->
-            <h1 class="hero-couple-names w-full max-w-[320px] mx-auto sm:max-w-none flex flex-col sm:block">
-              <span class="block sm:inline text-left pl-1 sm:text-center sm:pl-0 leading-[1.2]">Gabrielly</span>
-              <span class="couple-ampersand block sm:inline text-center text-[0.88em] leading-[1.1] my-1 sm:my-0 sm:mx-2.5">&amp;</span>
-              <span class="block sm:inline text-right pr-1 sm:text-center sm:pr-0 leading-[1.2]">Gabriel</span>
+            <!-- Nomes dos noivos em tipografia oficial integrada ao fundo -->
+            <h1 class="m-0 flex justify-center">
+              <img
+                src="./assets/gabrielly-e-gabriel.png"
+                alt="Gabrielly &amp; Gabriel"
+                width="1200"
+                height="320"
+                class="animate-hero-2 relative z-[1] hero-monogram mix-blend-multiply bg-transparent border-0 shadow-none w-full max-w-[800px] h-auto object-contain block select-none"
+              />
             </h1>
 
             <!-- Linha inferior simétrica com losango central -->
-            <div class="couple-frame-bar couple-frame-bar-bottom" aria-hidden="true">
+            <div class="animate-hero-2 relative z-[1] couple-frame-bar couple-frame-bar-bottom !mt-2 sm:!mt-3" aria-hidden="true">
               <span class="couple-frame-line-left"></span>
               <svg class="couple-frame-diamond" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
                 <path d="M6 0.5L11.5 6L6 11.5L0.5 6L6 0.5Z" />
@@ -1126,9 +1184,21 @@
         class="relative z-[1] hero-monogram w-32 h-32 md:w-36 md:h-36 object-contain block select-none"
         onerror="this.style.display='none'"
       />
-      <p class="relative z-10 footer-couple-names text-xl sm:text-2xl py-1">
-        Gabrielly <span class="couple-ampersand mx-1">&amp;</span> Gabriel
-      </p>
+      <img
+        src="./assets/gabrielly-e-gabriel.png"
+        alt="Gabrielly &amp; Gabriel"
+        width="1200"
+        height="320"
+        class="relative z-[1] hero-monogram mix-blend-multiply bg-transparent border-0 shadow-none w-full max-w-[320px] sm:max-w-[380px] h-auto object-contain mx-auto block select-none"
+      />
+      <button
+        type="button"
+        id="btn-store-envelope"
+        class="relative z-10 mt-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/40 bg-white/75 hover:bg-champagne text-gold-dark font-medium text-xs sm:text-sm tracking-wide transition-colors shadow-sm"
+      >
+        <i data-lucide="mail" class="w-4 h-4"></i>
+        <span>Guardar convite no envelope</span>
+      </button>
     </div>
 
     <p class="relative z-10 mt-10 sm:mt-12 mb-0 font-sans text-sm sm:text-base text-ink/70">
@@ -1168,6 +1238,54 @@
         <i data-lucide="copy" class="w-4 h-4"></i>
         <span>Copiar Chave Pix</span>
       </button>
+    </div>
+  </div>
+
+  <!-- MODAL: CONFIRMAÇÃO DE RSVP ANTES DE GUARDAR O CONVITE NO ENVELOPE -->
+  <div
+    id="store-envelope-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="store-envelope-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/55 backdrop-blur-sm p-4"
+  >
+    <div class="bg-ivory rounded-3xl max-w-md w-full p-7 sm:p-8 border border-gold/40 shadow-2xl relative text-center animate-fade-in">
+      <button
+        type="button"
+        id="btn-close-store-modal"
+        aria-label="Fechar janela"
+        class="absolute top-4 right-4 w-9 h-9 rounded-full bg-champagne hover:bg-gold/20 flex items-center justify-center text-ink/75 hover:text-ink transition-colors"
+      >
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div class="w-12 h-12 rounded-full bg-champagne border border-gold/35 text-gold-dark flex items-center justify-center mx-auto mb-4">
+        <i data-lucide="mail" class="w-5 h-5"></i>
+      </div>
+
+      <h3 id="store-envelope-title" class="block-title text-2xl sm:text-3xl text-ink">
+        Antes de guardar...
+      </h3>
+      <p class="body-copy mt-2.5 text-ink/80">
+        Você já confirmou sua presença?
+      </p>
+
+      <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+        <button
+          type="button"
+          id="btn-store-not-yet"
+          class="flex-1 px-5 py-3 rounded-xl bg-gold hover:bg-gold-dark text-white font-semibold text-sm sm:text-base shadow-sm transition-colors"
+        >
+          Ainda não
+        </button>
+        <button
+          type="button"
+          id="btn-store-confirmed"
+          class="flex-1 px-5 py-3 rounded-xl border border-gold/40 bg-white/80 hover:bg-champagne text-ink font-semibold text-sm sm:text-base transition-colors"
+        >
+          Sim, já confirmei
+        </button>
+      </div>
     </div>
   </div>
 

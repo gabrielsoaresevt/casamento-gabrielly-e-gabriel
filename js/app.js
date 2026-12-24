@@ -29,6 +29,7 @@ const WEDDING_DATE_MS = new Date("2027-04-17T18:00:00-03:00").getTime();
 let toastTimeout = null;
 let searchDebounceTimer = null;
 let activeSearchSeq = 0;
+let smoothScrollToPosition = null;
 
 const rsvpState = {
   searchGroups: [],
@@ -374,7 +375,7 @@ async function performGuestSearch(isExplicitTrigger) {
   }
 }
 
-function scrollToRsvpSection() {
+function scrollToRsvpSection(duration = 750) {
   const rsvpSection = document.getElementById("rsvp");
   if (!rsvpSection) return;
 
@@ -385,7 +386,11 @@ function scrollToRsvpSection() {
     rsvpSection.getBoundingClientRect().top + window.scrollY - headerHeight - 12
   );
 
-  window.scrollTo({ top: targetTop, behavior: "smooth" });
+  if (typeof smoothScrollToPosition === "function") {
+    smoothScrollToPosition(targetTop, duration);
+  } else {
+    window.scrollTo({ top: targetTop, behavior: "smooth" });
+  }
 }
 
 function clearGuestSearch(shouldFocus = true) {
@@ -1199,6 +1204,8 @@ function initNavigationAndScrollSpy() {
     scrollAnimationId = window.requestAnimationFrame(step);
   }
 
+  smoothScrollToPosition = smoothScrollTo;
+
   window.addEventListener("wheel", cancelScrollAnimation, { passive: true });
   window.addEventListener("touchstart", cancelScrollAnimation, { passive: true });
   window.addEventListener("keydown", (event) => {
@@ -1364,17 +1371,23 @@ function initEnvelopeIntro() {
   const sealBtn = document.getElementById("envelope-seal-btn");
   const heartsLayer = document.getElementById("envelope-hearts-layer");
 
+  const storeBtn = document.getElementById("btn-store-envelope");
+  const storeModal = document.getElementById("store-envelope-modal");
+  const closeStoreModalBtn = document.getElementById("btn-close-store-modal");
+  const storeNotYetBtn = document.getElementById("btn-store-not-yet");
+  const storeConfirmedBtn = document.getElementById("btn-store-confirmed");
+
   if (!overlay || !wrapper) {
     document.body.classList.remove("envelope-lock");
     return;
   }
 
   document.body.classList.add("envelope-lock");
-  let isOpening = false;
+  let isAnimating = false;
 
   function openEnvelope() {
-    if (isOpening) return;
-    isOpening = true;
+    if (isAnimating || overlay.style.display === "none") return;
+    isAnimating = true;
 
     wrapper.style.cursor = "default";
 
@@ -1392,11 +1405,11 @@ function initEnvelopeIntro() {
       spawnEnvelopeHearts(heartsLayer);
     }, 760);
 
-    // 4. Overlay inteiro faz fade-out com leve zoom-in e libera o scroll
+    // 4. Overlay inteiro faz fade-out cinematográfico com leve zoom-in e libera o scroll
     setTimeout(() => {
       scrollToPageTop();
       overlay.classList.add("is-exiting");
-    }, 1980);
+    }, 2050);
 
     setTimeout(() => {
       if (heartsLayer) heartsLayer.innerHTML = "";
@@ -1405,7 +1418,62 @@ function initEnvelopeIntro() {
       document.body.classList.remove("envelope-lock");
       scrollToPageTop();
       window.dispatchEvent(new Event("scroll"));
-    }, 2750);
+      isAnimating = false;
+    }, 3300);
+  }
+
+  function closeEnvelopeReverse() {
+    if (isAnimating) return;
+    isAnimating = true;
+
+    if (heartsLayer) heartsLayer.innerHTML = "";
+    document.body.classList.add("envelope-lock");
+    wrapper.style.cursor = "default";
+
+    // Prepara o estado inicial da animação reversa: envelope aberto, carta levantada e overlay invisível
+    overlay.classList.add("is-seal-hidden", "is-flap-open", "is-card-rising", "is-exiting");
+    overlay.style.display = "flex";
+    overlay.removeAttribute("aria-hidden");
+
+    // Força reflow para garantir a transição suave de reentrada
+    void overlay.offsetWidth;
+
+    // 1. Overlay reaparece suavemente com o envelope aberto e a carta visível
+    overlay.classList.remove("is-exiting");
+
+    // 2. Carta desliza de volta para dentro do envelope mantendo opacity: 1
+    setTimeout(() => {
+      overlay.classList.remove("is-card-rising");
+    }, 850);
+
+    // 3. Só após a carta entrar por completo no envelope, a aba superior fecha em 3D
+    setTimeout(() => {
+      overlay.classList.remove("is-flap-open");
+    }, 1950);
+
+    // 4. Selo de cera dourado e textos retornam suavemente ao lugar
+    setTimeout(() => {
+      overlay.classList.remove("is-seal-hidden");
+    }, 2720);
+
+    // Libera o envelope fechado para poder ser aberto novamente
+    setTimeout(() => {
+      wrapper.style.cursor = "pointer";
+      isAnimating = false;
+    }, 3120);
+  }
+
+  function openStoreModal() {
+    if (!storeModal) return;
+    storeModal.classList.remove("hidden");
+    storeModal.classList.add("flex");
+    refreshIcons();
+  }
+
+  function closeStoreModal() {
+    if (!storeModal) return;
+    storeModal.classList.add("hidden");
+    storeModal.classList.remove("flex");
   }
 
   wrapper.addEventListener("click", openEnvelope);
@@ -1423,6 +1491,46 @@ function initEnvelopeIntro() {
       openEnvelope();
     }
   });
+
+  if (storeBtn) {
+    storeBtn.addEventListener("click", openStoreModal);
+  }
+
+  if (closeStoreModalBtn) {
+    closeStoreModalBtn.addEventListener("click", closeStoreModal);
+  }
+
+  if (storeModal) {
+    storeModal.addEventListener("click", (event) => {
+      if (event.target === storeModal) {
+        closeStoreModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !storeModal.classList.contains("hidden")) {
+        closeStoreModal();
+      }
+    });
+  }
+
+  if (storeNotYetBtn) {
+    storeNotYetBtn.addEventListener("click", () => {
+      closeStoreModal();
+      document.body.classList.remove("envelope-lock");
+      document.documentElement.style.overflow = "";
+      setTimeout(() => {
+        scrollToRsvpSection(850);
+      }, 240);
+    });
+  }
+
+  if (storeConfirmedBtn) {
+    storeConfirmedBtn.addEventListener("click", () => {
+      closeStoreModal();
+      closeEnvelopeReverse();
+    });
+  }
 }
 
 window.addEventListener("load", scrollToPageTop);
