@@ -257,8 +257,8 @@
             </p>
             <div class="calendar-divider" aria-hidden="true"><span></span></div>
 
-            <!-- Dias da semana (Domingo a Sábado) em faixa rosa -->
-            <div class="grid grid-cols-7 bg-[#FF6699] text-white rounded-lg py-1.5 px-1 mb-3 text-xs font-sans font-semibold tracking-wider text-center" aria-hidden="true">
+            <!-- Dias da semana (Domingo a Sábado) em faixa rosa pastel -->
+            <div class="grid grid-cols-7 bg-[#F7E4E8] text-[#8C6A32] rounded-lg py-1.5 px-1 mb-3 text-xs font-sans font-semibold tracking-wider text-center" aria-hidden="true">
               <span>D</span>
               <span>S</span>
               <span>T</span>
@@ -296,10 +296,21 @@
               <span class="py-1">15</span>
               <span class="py-1">16</span>
               <div class="relative flex items-center justify-center h-8" aria-label="Dia 17 de Abril de 2027, dia do casamento">
-                <svg class="w-10 h-10 text-[#FF6699] absolute" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                <svg
+                  class="w-11 h-11 sm:w-12 sm:h-12 absolute pointer-events-none"
+                  viewBox="0 0 48 48"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M24 41.5C24 41.5 6.8 30.2 6.8 18.2C6.8 11.7 11.9 7.2 17.8 7.2C21.1 7.2 23 8.8 24 10.9C25 8.8 26.9 7.2 30.2 7.2C36.1 7.2 41.2 11.7 41.2 18.2C41.2 30.2 24 41.5 24 41.5Z"
+                    fill="#F7E4E8"
+                    stroke="#8C6A32"
+                    stroke-width="1.6"
+                    stroke-linejoin="round"
+                  />
                 </svg>
-                <span class="relative z-10 text-white text-[13px] font-bold leading-none -mt-0.5">17</span>
+                <span class="relative z-10 text-[#8C6A32] text-sm font-bold leading-none -mt-0.5">17</span>
               </div>
 
               <!-- Semana 4 -->
@@ -766,8 +777,8 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
-          <div class="reveal-left card-editorial rounded-3xl p-7 sm:p-9">
-            <div class="w-12 h-12 rounded-2xl bg-champagne border border-gold/30 flex items-center justify-center text-gold-dark mb-5">
+          <div class="reveal-left card-editorial rounded-3xl p-7 sm:p-9 flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-2xl bg-champagne border border-gold/30 flex items-center justify-center text-gold-dark mx-auto mb-5">
               <i data-lucide="shirt" class="w-6 h-6"></i>
             </div>
             <h3 class="block-title text-2xl text-ink">Traje</h3>
@@ -781,8 +792,8 @@
             </div>
           </div>
 
-          <div class="reveal reveal-delay-1 card-editorial rounded-3xl p-7 sm:p-9">
-            <div class="w-12 h-12 rounded-2xl bg-champagne border border-gold/30 flex items-center justify-center text-gold-dark mb-5">
+          <div class="reveal reveal-delay-1 card-editorial rounded-3xl p-7 sm:p-9 flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-2xl bg-champagne border border-gold/30 flex items-center justify-center text-gold-dark mx-auto mb-5">
               <i data-lucide="alarm-clock" class="w-6 h-6"></i>
             </div>
             <h3 class="block-title text-2xl text-ink">Pontualidade</h3>
@@ -791,15 +802,15 @@
             </p>
           </div>
 
-          <div class="reveal-right reveal-delay-2 card-editorial rounded-3xl p-7 sm:p-9">
-            <div class="w-12 h-12 rounded-2xl bg-champagne border border-gold/30 flex items-center justify-center text-gold-dark mb-5">
+          <div class="reveal-right reveal-delay-2 card-editorial rounded-3xl p-7 sm:p-9 flex flex-col items-center text-center">
+            <div class="w-12 h-12 rounded-2xl bg-champagne border border-gold/30 flex items-center justify-center text-gold-dark mx-auto mb-5">
               <i data-lucide="camera" class="w-6 h-6"></i>
             </div>
             <h3 class="block-title text-2xl text-ink">Registre e Compartilhe</h3>
             <p class="body-copy mt-3.5 text-ink/80">
               Tire muitas fotos e marque a gente! Só pedimos atenção para não obstruir o corredor central durante a entrada dos cortejos.
             </p>
-            <div class="mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-ivory border border-gold/30 text-gold-dark font-semibold text-xs">
+            <div class="mt-5 mx-auto inline-flex items-center justify-center gap-2 px-3 py-1.5 rounded-lg bg-ivory border border-gold/30 text-gold-dark font-semibold text-xs">
               <span>#GabriellyEGabriel2027</span>
               <button type="button" onclick="copyText('#GabriellyEGabriel2027', 'Hashtag copiada!')" class="underline ml-1">
                 Copiar
@@ -812,32 +823,32 @@
   </main>
 
   <!-- RODAPÉ -->
-  <footer class="relative overflow-hidden py-14 px-4 text-center border-t border-gold/25 bg-ivory">
+  <footer class="relative overflow-hidden py-14 sm:py-20 md:py-24 px-4 text-center border-t border-gold/25 bg-ivory">
     <!-- Halos integrados ao fundo e flores simétricas nos dois cantos do rodapé -->
-    <div class="floral-aura -bottom-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
-    <div class="floral-aura -bottom-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
+    <div class="floral-aura -bottom-20 -left-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
+    <div class="floral-aura -bottom-20 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
     <img
       src="./assets/images/flor-background.png"
       alt=""
       aria-hidden="true"
-      class="floral-ornament floral-footer-left -bottom-8 left-0 w-36 sm:w-52 md:w-60 h-auto object-contain"
+      class="floral-ornament floral-footer-left -bottom-6 sm:-bottom-8 left-0 w-40 sm:w-60 md:w-72 h-auto object-contain"
     />
     <img
       src="./assets/images/flor-background.png"
       alt=""
       aria-hidden="true"
-      class="floral-ornament floral-footer-right -bottom-8 right-0 w-36 sm:w-52 md:w-60 h-auto object-contain"
+      class="floral-ornament floral-footer-right -bottom-6 sm:-bottom-8 right-0 w-40 sm:w-60 md:w-72 h-auto object-contain"
     />
 
-    <div class="relative z-10">
+    <div class="relative z-10 flex flex-col items-center gap-5 sm:gap-6">
       <img
         src="./capa-whatsapp.png"
         alt="Monograma Gabrielly e Gabriel"
-        class="w-16 h-16 rounded-full object-cover mx-auto mb-5 border border-gold/35"
+        class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover mx-auto border border-gold/35"
         onerror="this.style.display='none'"
       />
       <p class="font-couple text-3xl sm:text-4xl font-normal text-ink py-1">Gabrielly &amp; Gabriel</p>
-      <p class="mt-2 font-sans text-sm sm:text-base text-ink/70">17 de Abril de 2027 • Carapicuíba, SP</p>
+      <p class="font-sans text-sm sm:text-base text-ink/70">17 de Abril de 2027 • Carapicuíba, SP</p>
     </div>
   </footer>
 
