@@ -366,7 +366,21 @@ async function performGuestSearch(isExplicitTrigger) {
   }
 }
 
-function clearGuestSearch() {
+function scrollToRsvpSection() {
+  const rsvpSection = document.getElementById("rsvp");
+  if (!rsvpSection) return;
+
+  const header = document.getElementById("site-header");
+  const headerHeight = header ? header.offsetHeight : 80;
+  const targetTop = Math.max(
+    0,
+    rsvpSection.getBoundingClientRect().top + window.scrollY - headerHeight - 12
+  );
+
+  window.scrollTo({ top: targetTop, behavior: "smooth" });
+}
+
+function clearGuestSearch(shouldFocus = true) {
   const input = document.getElementById("guest-search");
   const clearBtn = document.getElementById("clear-search-btn");
   clearTimeout(searchDebounceTimer);
@@ -376,7 +390,9 @@ function clearGuestSearch() {
 
   if (input) {
     input.value = "";
-    input.focus();
+    if (shouldFocus) {
+      input.focus();
+    }
   }
   if (clearBtn) {
     clearBtn.classList.add("hidden");
@@ -839,7 +855,8 @@ function resetRsvpToSearch() {
   rsvpState.lastSubmittedSummaryText = "";
 
   goToStep(1);
-  clearGuestSearch();
+  clearGuestSearch(false);
+  scrollToRsvpSection();
 }
 
 function initRsvpEvents() {
@@ -897,15 +914,21 @@ function initRsvpEvents() {
   }
 
   if (clearBtn) {
-    clearBtn.addEventListener("click", clearGuestSearch);
+    clearBtn.addEventListener("click", () => clearGuestSearch(true));
   }
 
   if (changeInviteBtn) {
-    changeInviteBtn.addEventListener("click", () => goToStep(1));
+    changeInviteBtn.addEventListener("click", () => {
+      goToStep(1);
+      scrollToRsvpSection();
+    });
   }
 
   if (backStep1Btn) {
-    backStep1Btn.addEventListener("click", () => goToStep(1));
+    backStep1Btn.addEventListener("click", () => {
+      goToStep(1);
+      scrollToRsvpSection();
+    });
   }
 
   if (goReviewBtn) {
@@ -913,7 +936,10 @@ function initRsvpEvents() {
   }
 
   if (backEditBtn) {
-    backEditBtn.addEventListener("click", () => goToStep(2));
+    backEditBtn.addEventListener("click", () => {
+      goToStep(2);
+      scrollToRsvpSection();
+    });
   }
 
   if (submitBtn) {
