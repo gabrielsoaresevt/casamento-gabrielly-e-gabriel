@@ -4,6 +4,14 @@
    Modal Pix, Scroll Spy contínuo e Scroll Reveal direcional
    ========================================================================== */
 
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
+
+function scrollToPageTop() {
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+}
+
 // ==========================================================================
 // CONFIGURAÇÕES PRINCIPAIS
 // ==========================================================================
@@ -1386,6 +1394,7 @@ function initEnvelopeIntro() {
 
     // 4. Overlay inteiro faz fade-out com leve zoom-in e libera o scroll
     setTimeout(() => {
+      scrollToPageTop();
       overlay.classList.add("is-exiting");
     }, 1980);
 
@@ -1394,6 +1403,8 @@ function initEnvelopeIntro() {
       overlay.style.display = "none";
       overlay.setAttribute("aria-hidden", "true");
       document.body.classList.remove("envelope-lock");
+      scrollToPageTop();
+      window.dispatchEvent(new Event("scroll"));
     }, 2750);
   }
 
@@ -1414,7 +1425,10 @@ function initEnvelopeIntro() {
   });
 }
 
+window.addEventListener("load", scrollToPageTop);
+
 document.addEventListener("DOMContentLoaded", () => {
+  scrollToPageTop();
   initEnvelopeIntro();
   refreshIcons();
   updateCountdown();
