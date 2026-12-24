@@ -81,7 +81,7 @@ section[id] {
 
 /* ==========================================================================
    SISTEMA TIPOGRÁFICO PADRONIZADO
-   Fonte 1: Assinatura dos Noivos — Gabrielly & Gabriel (Ballet)
+   Fonte 1: Nomes dos Noivos — Gabrielly & Gabriel (Forum)
    Fonte 2: Títulos, Subtítulos, Versículo, Pais, Datas e Mês (Bodoni Moda)
    Fonte 3: Leitura, Rótulos, Dados, Horários e Interface (Inter)
    ========================================================================== */
@@ -107,9 +107,9 @@ section[id] {
   font-family: 'Bodoni Moda', Georgia, serif;
   font-optical-sizing: auto;
   font-style: italic;
-  font-weight: 700;
+  font-weight: 400;
   text-transform: none;
-  letter-spacing: 0.005em;
+  letter-spacing: 0.035em;
   line-height: 1.65;
   color: #6E6A65;
 }
@@ -177,26 +177,9 @@ section[id] {
   color: #6E6A65;
 }
 
-/* Moldura circular metálica dourada para a logo principal do hero */
-.hero-logo-frame {
-  padding: 3.5px;
-  background: linear-gradient(
-    135deg,
-    #8C6723 0%,
-    #C9A34E 35%,
-    #E6C97A 50%,
-    #A67E32 75%,
-    #7D5A1B 100%
-  );
-  box-shadow:
-    0 14px 34px -10px rgba(140, 103, 35, 0.32),
-    0 4px 12px -4px rgba(34, 32, 30, 0.08);
-}
-
-@media (min-width: 640px) {
-  .hero-logo-frame {
-    padding: 4px;
-  }
+/* Monograma integrado diretamente ao fundo da página (topo e rodapé) */
+.hero-monogram {
+  mix-blend-mode: multiply;
 }
 
 body {
@@ -589,34 +572,130 @@ body {
 }
 
 /* ==========================================================================
-   ASSINATURA CALIGRÁFICA BALLET (3 linhas em diagonal no mobile, 1 linha no desktop)
+   ENQUADRAMENTO EDITORIAL E NOMES DOS NOIVOS — FORUM
    ========================================================================== */
+.couple-editorial-frame {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 16px 20px;
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .couple-editorial-frame {
+    padding: 20px 36px;
+  }
+}
+
+.couple-frame-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.couple-frame-bar-top {
+  margin-bottom: 18px;
+}
+
+.couple-frame-bar-bottom {
+  margin-top: 18px;
+}
+
+@media (min-width: 640px) {
+  .couple-frame-bar {
+    gap: 16px;
+  }
+
+  .couple-frame-bar-top {
+    margin-bottom: 22px;
+  }
+
+  .couple-frame-bar-bottom {
+    margin-top: 22px;
+  }
+}
+
+.couple-frame-line-left,
+.couple-frame-line-right {
+  height: 1px;
+  flex: 1 1 0%;
+  min-width: 24px;
+  pointer-events: none;
+}
+
+.couple-frame-line-left {
+  background: linear-gradient(90deg, transparent 0%, rgba(154, 123, 62, 0.55) 100%);
+}
+
+.couple-frame-line-right {
+  background: linear-gradient(270deg, transparent 0%, rgba(154, 123, 62, 0.55) 100%);
+}
+
+.couple-frame-diamond {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  color: #9A7B3E;
+  opacity: 0.8;
+}
+
 .hero-couple-names {
-  font-family: 'Ballet', cursive !important;
-  font-weight: 400 !important;
-  font-style: normal !important;
-  font-optical-sizing: auto;
+  font-family: 'Forum', Georgia, serif !important;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
   display: block !important;
   white-space: normal;
-  font-size: clamp(3.8rem, 16.5vw, 4.8rem);
-  line-height: 1.25;
-  letter-spacing: 0;
-  padding: 0.28em 0.25em;
-  margin: -0.22em auto;
+  font-size: clamp(1.75rem, 8vw, 2.75rem);
+  line-height: 1.2;
+  letter-spacing: 0.16em;
+  padding: 0.08em 0.1em;
+  margin: 0 auto;
   background: linear-gradient(
     135deg,
-    #7D5A1B 0%,
-    #B89146 28%,
-    #DFC06E 50%,
-    #A67E32 74%,
-    #6E4E14 100%
+    #826126 0%,
+    #9A7B3E 32%,
+    #B69148 52%,
+    #9A7B3E 74%,
+    #7C5D22 100%
   );
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
-  filter: drop-shadow(0 2px 10px rgba(184, 145, 70, 0.15));
+  filter: drop-shadow(0 2px 8px rgba(140, 107, 45, 0.14));
+}
+
+.couple-ampersand {
+  font-family: 'Forum', Georgia, serif;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.footer-couple-names {
+  font-family: 'Forum', Georgia, serif;
+  font-weight: 400;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  display: inline-block;
+  background: linear-gradient(
+    135deg,
+    #826126 0%,
+    #9A7B3E 32%,
+    #B69148 52%,
+    #9A7B3E 74%,
+    #7C5D22 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(140, 107, 45, 0.14));
 }
 
 @media (min-width: 640px) {
@@ -624,10 +703,10 @@ body {
     display: inline-block !important;
     width: auto;
     white-space: nowrap;
-    font-size: clamp(3.2rem, 7.5vw, 5.4rem);
-    line-height: 1.35;
-    padding: 0.28em 0.25em;
-    margin: -0.28em auto;
+    font-size: clamp(1.85rem, 4.3vw, 3.1rem);
+    line-height: 1.2;
+    padding: 0.08em 0.12em;
+    margin: 0 auto;
   }
 }
 

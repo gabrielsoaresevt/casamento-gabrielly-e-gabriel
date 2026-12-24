@@ -32,10 +32,10 @@
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Ballet (Assinatura dos Noivos) + Bodoni Moda (Editorial) + Inter (Interface/Leitura) -->
+  <!-- Google Fonts: Forum (Nomes dos Noivos) + Bodoni Moda (Editorial) + Inter (Interface/Leitura) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Forum&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Configuração de Tema do Tailwind -->
   <script>
@@ -45,7 +45,7 @@
           fontFamily: {
             serif: ['"Bodoni Moda"', 'Georgia', 'serif'],
             sans: ['"Inter"', 'system-ui', 'sans-serif'],
-            couple: ['"Ballet"', 'cursive'],
+            couple: ['"Forum"', 'Georgia', 'serif'],
           },
           colors: {
             ivory: 'var(--bg-page)',
@@ -67,7 +67,7 @@
   </script>
 
   <!-- Estilos Customizados (caminho relativo para GitHub Pages e uso local) -->
-  <link rel="stylesheet" href="./css/style.css?v=11" />
+  <link rel="stylesheet" href="./css/style.css?v=22" />
 
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
@@ -150,29 +150,25 @@
         class="floral-ornament hero-floral-bottom-right -bottom-12 right-0 w-36 sm:w-52 md:w-64 h-auto object-contain"
       />
 
-      <!-- Conteúdo Central do Convite -->
-      <div class="relative z-10 max-w-4xl mx-auto text-center">
-        <!-- Logo Oficial Centralizada com Moldura Dourada Gradiente -->
-        <div class="animate-hero-1 mb-12 sm:mb-16">
-          <div class="hero-logo-frame inline-flex items-center justify-center rounded-full">
-            <div class="rounded-full bg-white p-1 overflow-hidden">
-              <img
-                src="./capa-whatsapp.png"
-                alt="Logo Oficial Gabrielly e Gabriel"
-                class="w-40 h-40 sm:w-48 sm:h-48 rounded-full object-cover block"
-              />
-            </div>
-          </div>
+      <!-- Conteúdo Central do Convite (sem z-index no wrapper para mix-blend-mode integrar o monograma ao fundo) -->
+      <div class="max-w-4xl mx-auto text-center">
+        <!-- Monograma Oficial Integrado ao Fundo -->
+        <div class="mb-10 sm:mb-14 flex justify-center">
+          <img
+            src="./capa-whatsapp.png"
+            alt="Logo Oficial Gabrielly e Gabriel"
+            class="animate-hero-1 relative z-[1] hero-monogram w-44 h-44 sm:w-56 sm:h-56 md:w-60 md:h-60 object-contain block select-none"
+          />
         </div>
 
         <!-- Versículo -->
-        <blockquote class="animate-hero-1 hero-verse max-w-3xl mx-auto text-xl sm:text-2xl font-bold">
+        <blockquote class="animate-hero-1 relative z-10 hero-verse max-w-4xl mx-auto text-lg sm:text-xl font-normal">
           “Assim, eles já não são dois, mas uma só carne. Portanto,<br class="hidden sm:inline" /> o que Deus uniu, ninguém separa.”
-          <span class="serif-lining block mt-4 sm:mt-5 not-italic text-sm sm:text-base font-semibold text-gold-dark/90">(Mateus 19:6)</span>
+          <span class="serif-lining block mt-4 sm:mt-5 not-italic text-[0.86em] text-gold-dark/90">(Mateus 19:6)</span>
         </blockquote>
 
         <!-- Bênção e Pais -->
-        <div class="animate-hero-2 mt-14 sm:mt-20">
+        <div class="animate-hero-2 relative z-10 mt-14 sm:mt-20">
           <p class="text-xs sm:text-sm uppercase tracking-[0.2em] text-ink/70 font-semibold">
             Com a bênção de Deus e de nossos pais
           </p>
@@ -195,17 +191,38 @@
           </div>
         </div>
 
-        <!-- Nomes dos Noivos (3 linhas em diagonal no mobile, linha única no desktop) com Gradiente Dourado -->
-        <div class="animate-hero-2 my-16 sm:my-24 text-center">
-          <h1 class="hero-couple-names w-full max-w-[360px] mx-auto sm:max-w-none flex flex-col sm:block">
-            <span class="block sm:inline text-left pl-1 sm:text-center sm:pl-0 leading-[1.25]">Gabrielly</span>
-            <span class="block sm:inline text-center text-[0.68em] leading-[1.1] my-1 sm:my-0 sm:mx-2">&amp;</span>
-            <span class="block sm:inline text-right pr-1 sm:text-center sm:pr-0 leading-[1.25]">Gabriel</span>
-          </h1>
+        <!-- Nomes dos Noivos em Forum com Enquadramento Editorial Minimalista -->
+        <div class="animate-hero-2 relative z-10 my-16 sm:my-24 flex justify-center">
+          <div class="couple-editorial-frame">
+            <!-- Linha superior com losango central -->
+            <div class="couple-frame-bar couple-frame-bar-top" aria-hidden="true">
+              <span class="couple-frame-line-left"></span>
+              <svg class="couple-frame-diamond" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <path d="M6 0.5L11.5 6L6 11.5L0.5 6L6 0.5Z" />
+              </svg>
+              <span class="couple-frame-line-right"></span>
+            </div>
+
+            <!-- Nomes dos noivos centralizados -->
+            <h1 class="hero-couple-names w-full max-w-[320px] mx-auto sm:max-w-none flex flex-col sm:block">
+              <span class="block sm:inline text-left pl-1 sm:text-center sm:pl-0 leading-[1.2]">Gabrielly</span>
+              <span class="couple-ampersand block sm:inline text-center text-[0.88em] leading-[1.1] my-1 sm:my-0 sm:mx-2.5">&amp;</span>
+              <span class="block sm:inline text-right pr-1 sm:text-center sm:pr-0 leading-[1.2]">Gabriel</span>
+            </h1>
+
+            <!-- Linha inferior simétrica com losango central -->
+            <div class="couple-frame-bar couple-frame-bar-bottom" aria-hidden="true">
+              <span class="couple-frame-line-left"></span>
+              <svg class="couple-frame-diamond" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                <path d="M6 0.5L11.5 6L6 11.5L0.5 6L6 0.5Z" />
+              </svg>
+              <span class="couple-frame-line-right"></span>
+            </div>
+          </div>
         </div>
 
         <!-- Convite e Data -->
-        <div class="animate-hero-3 space-y-4">
+        <div class="animate-hero-3 relative z-10 space-y-4">
           <p class="text-sm sm:text-base uppercase tracking-[0.22em] text-ink/75 font-semibold">
             Convidam para a cerimônia de seu casamento
           </p>
@@ -221,7 +238,7 @@
         </div>
 
         <!-- Contagem Regressiva + Mini-Calendário Editorial + CTA -->
-        <div class="animate-hero-4 mt-14 sm:mt-16 max-w-2xl mx-auto">
+        <div class="animate-hero-4 relative z-10 mt-14 sm:mt-16 max-w-2xl mx-auto">
           <p class="countdown-kicker mb-5">
             CONTAGEM REGRESSIVA PARA O GRANDE DIA
           </p>
@@ -823,7 +840,7 @@
   </main>
 
   <!-- RODAPÉ -->
-  <footer class="relative overflow-hidden py-14 sm:py-20 md:py-24 px-4 text-center border-t border-gold/25 bg-ivory">
+  <footer class="relative overflow-hidden min-h-[260px] sm:min-h-[300px] md:min-h-[330px] py-[30px] px-4 text-center border-t border-gold/25 bg-ivory flex flex-col justify-between items-center">
     <!-- Halos integrados ao fundo e flores simétricas nos dois cantos do rodapé -->
     <div class="floral-aura -bottom-20 -left-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
     <div class="floral-aura -bottom-20 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
@@ -840,16 +857,21 @@
       class="floral-ornament floral-footer-right -bottom-6 sm:-bottom-8 right-0 w-40 sm:w-60 md:w-72 h-auto object-contain"
     />
 
-    <div class="relative z-10 flex flex-col items-center gap-5 sm:gap-6">
+    <div class="mt-0 flex flex-col items-center gap-3 sm:gap-4">
       <img
         src="./capa-whatsapp.png"
         alt="Monograma Gabrielly e Gabriel"
-        class="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover mx-auto border border-gold/35"
+        class="relative z-[1] hero-monogram w-32 h-32 md:w-36 md:h-36 object-contain block select-none"
         onerror="this.style.display='none'"
       />
-      <p class="font-couple text-3xl sm:text-4xl font-normal text-ink py-1">Gabrielly &amp; Gabriel</p>
-      <p class="font-sans text-sm sm:text-base text-ink/70">17 de Abril de 2027 • Carapicuíba, SP</p>
+      <p class="relative z-10 footer-couple-names text-xl sm:text-2xl py-1">
+        Gabrielly <span class="couple-ampersand mx-1">&amp;</span> Gabriel
+      </p>
     </div>
+
+    <p class="relative z-10 mt-10 sm:mt-12 mb-0 font-sans text-sm sm:text-base text-ink/70">
+      17 de Abril de 2027 • Carapicuíba, SP
+    </p>
   </footer>
 
   <!-- MODAL PIX -->
