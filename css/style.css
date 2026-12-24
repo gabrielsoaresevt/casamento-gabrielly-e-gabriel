@@ -436,6 +436,59 @@ body {
   transform: none;
 }
 
+/* Spinner discreto e toggles em estilo pill do RSVP */
+.rsvp-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(184, 145, 70, 0.3);
+  border-top-color: var(--gold-dark);
+  border-radius: 9999px;
+  display: inline-block;
+  animation: rsvpSpin 0.75s linear infinite;
+}
+
+@keyframes rsvpSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.rsvp-pill {
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1px solid rgba(184, 145, 70, 0.35);
+  background-color: #FFFFFF;
+  color: rgba(34, 32, 30, 0.72);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.rsvp-pill:hover {
+  border-color: var(--gold-primary);
+  background-color: var(--bg-champagne);
+  color: var(--text-ink);
+}
+
+.rsvp-pill.is-going {
+  background-color: var(--gold-primary);
+  border-color: var(--gold-primary);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px -6px rgba(140, 103, 35, 0.45);
+}
+
+.rsvp-pill.is-not-going {
+  background-color: var(--text-ink);
+  border-color: var(--text-ink);
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px -6px rgba(34, 32, 30, 0.35);
+}
+
 /* Moldura editorial sutil para o mapa interativo do Google Maps */
 .cerimonia-map-frame {
   box-shadow:

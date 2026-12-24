@@ -67,12 +67,12 @@
   </script>
 
   <!-- Estilos Customizados (caminho relativo para GitHub Pages e uso local) -->
-  <link rel="stylesheet" href="./css/style.css?v=23" />
+  <link rel="stylesheet" href="./css/style.css?v=24" />
 
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <!-- Script Principal (caminho relativo para GitHub Pages e uso local) -->
-  <script src="./js/app.js?v=7" defer></script>
+  <script src="./js/app.js?v=8" defer></script>
 </head>
 <body class="antialiased selection:bg-gold/20 selection:text-ink">
 
@@ -89,6 +89,13 @@
             Cerimônia
           </a>
           <a
+            href="#rsvp"
+            data-nav-section="rsvp"
+            class="nav-link px-3 sm:px-4 py-2 text-sm sm:text-base font-medium tracking-wide text-ink/85 hover:text-gold-dark transition-colors whitespace-nowrap"
+          >
+            Confirmar Presença
+          </a>
+          <a
             href="#presentes"
             data-nav-section="presentes"
             class="nav-link px-3 sm:px-4 py-2 text-sm sm:text-base font-medium tracking-wide text-ink/85 hover:text-gold-dark transition-colors whitespace-nowrap"
@@ -101,13 +108,6 @@
             class="nav-link px-3 sm:px-4 py-2 text-sm sm:text-base font-medium tracking-wide text-ink/85 hover:text-gold-dark transition-colors whitespace-nowrap"
           >
             Dicas
-          </a>
-          <a
-            href="#rsvp"
-            data-nav-section="rsvp"
-            class="nav-link px-3 sm:px-4 py-2 text-sm sm:text-base font-medium tracking-wide text-ink/85 hover:text-gold-dark transition-colors whitespace-nowrap"
-          >
-            Confirmar Presença
           </a>
         </nav>
       </div>
@@ -467,6 +467,280 @@
       </div>
     </section>
 
+    <!-- SEÇÃO: CONFIRMAÇÃO DE PRESENÇA (RSVP EM 3 ETAPAS — INTEGRADO AO GOOGLE SHEETS) -->
+    <section id="rsvp" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 bg-champagne/55 border-y border-gold/20">
+      <div class="relative z-10 max-w-3xl mx-auto">
+        <div class="reveal text-center mb-12 sm:mb-14">
+          <span class="section-kicker text-gold-dark">RSVP Oficial</span>
+          <h2 class="section-title text-3xl sm:text-5xl text-ink mt-3">Confirme sua Presença</h2>
+          <div class="gold-divider" aria-hidden="true"><span></span></div>
+          <p class="body-copy text-ink/80 max-w-xl mx-auto">
+            Para organizarmos tudo com conforto, pedimos que confirme sua presença até <strong class="text-highlight text-ink">17 de Abril de 2027</strong>.
+          </p>
+        </div>
+
+        <!-- Indicador de Progresso das 3 Etapas (caixinhas explicativas do fluxo) -->
+        <div id="rsvp-stepper" class="reveal-left mb-9 flex flex-wrap items-center justify-center gap-2 sm:gap-4 text-sm sm:text-base font-semibold">
+          <div id="step-badge-1" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-gold text-white shadow-sm transition-colors">
+            <span>1. Buscar nome</span>
+          </div>
+          <span class="text-gold/50" aria-hidden="true">→</span>
+          <div id="step-badge-2" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-ink/60 border border-gold/25 transition-colors">
+            <span>2. Selecionar família</span>
+          </div>
+          <span class="text-gold/50" aria-hidden="true">→</span>
+          <div id="step-badge-3" class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white text-ink/60 border border-gold/25 transition-colors">
+            <span>3. Revisar e enviar</span>
+          </div>
+        </div>
+
+        <!-- Card Principal do RSVP -->
+        <div class="reveal-right card-editorial card-editorial-static rounded-3xl p-7 sm:p-10">
+
+          <!-- ETAPA 1: BUSCA DINÂMICA POR LISTA FECHADA -->
+          <div id="rsvp-step-1">
+            <label for="guest-search" class="block text-base sm:text-lg font-semibold text-ink mb-2">
+              Digite seu nome ou sobrenome para localizar seu convite:
+            </label>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <div class="relative flex-1">
+                <i data-lucide="search" class="w-5 h-5 text-gold-dark absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input
+                  id="guest-search"
+                  type="text"
+                  placeholder="Ex: Zuleide, Silva, Miranda..."
+                  autocomplete="off"
+                  class="w-full pl-12 pr-11 py-4 rounded-2xl border border-gold/40 bg-ivory text-ink text-base sm:text-lg focus:outline-none focus:ring-2 focus:ring-gold"
+                />
+                <button
+                  type="button"
+                  id="clear-search-btn"
+                  aria-label="Limpar busca"
+                  class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-ink/60 hover:text-ink p-1"
+                >
+                  <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+              </div>
+              <button
+                type="button"
+                id="rsvp-search-btn"
+                class="px-6 py-4 rounded-2xl bg-gold hover:bg-gold-dark text-white font-semibold text-base transition-colors shadow-sm inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap disabled:opacity-65 disabled:cursor-not-allowed"
+              >
+                <span id="rsvp-search-btn-label">Buscar convite</span>
+              </button>
+            </div>
+
+            <!-- Estado de carregamento discreto -->
+            <div id="rsvp-loading" class="hidden mt-4 py-2 text-center text-sm text-gold-dark font-medium">
+              <span class="inline-flex items-center gap-2">
+                <span class="rsvp-spinner" aria-hidden="true"></span>
+                <span>Buscando...</span>
+              </span>
+            </div>
+
+            <!-- Sugestões / Resultados dinâmicos da lista -->
+            <div id="search-results" class="mt-4 space-y-2.5"></div>
+
+            <p class="mt-6 text-sm sm:text-base text-ink/70 text-center">
+              Não encontrou seu nome na lista? Tente digitar apenas o primeiro nome ou sobrenome, ou fale com os noivos.
+            </p>
+          </div>
+
+          <!-- ETAPA 2: LISTA DA FAMÍLIA, TELEFONE INTELIGENTE E RECADO -->
+          <div id="rsvp-step-2" class="hidden">
+            <div class="flex items-start justify-between gap-4 pb-4 border-b border-gold/20">
+              <div>
+                <span class="section-kicker text-gold-dark">Convite Encontrado</span>
+                <h3 id="selected-invite-title" class="block-title text-2xl sm:text-3xl text-ink mt-0.5"></h3>
+                <p id="selected-invite-code" class="text-xs sm:text-sm text-ink/65 mt-0.5"></p>
+              </div>
+              <button
+                type="button"
+                id="rsvp-change-invite-btn"
+                class="text-sm sm:text-base font-semibold text-gold-dark hover:underline shrink-0"
+              >
+                Trocar convite
+              </button>
+            </div>
+
+            <!-- Aviso discreto quando o convite já foi respondido anteriormente -->
+            <div
+              id="rsvp-previous-notice"
+              class="hidden mt-5 p-4 rounded-2xl bg-champagne/75 border border-gold/35 text-sm sm:text-base text-ink/85 leading-relaxed"
+            >
+              <div class="flex items-start gap-2.5">
+                <i data-lucide="info" class="w-4 h-4 text-gold-dark shrink-0 mt-1"></i>
+                <p id="rsvp-previous-notice-text"></p>
+              </div>
+            </div>
+
+            <p class="mt-5 text-base text-ink/80">
+              Selecione quem poderá comparecer ao casamento:
+            </p>
+
+            <div id="members-list" class="mt-4 space-y-3"></div>
+
+            <!-- Resumo Dinâmico em Tempo Real -->
+            <div class="mt-5 rounded-2xl bg-champagne/70 border border-gold/30 p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-gold/15 text-gold-dark flex items-center justify-center shrink-0">
+                  <i data-lucide="users" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-ink/65 font-semibold block">Total Confirmado</span>
+                  <strong id="live-total-summary" class="text-highlight text-lg sm:text-xl text-ink">0 pessoas</strong>
+                </div>
+              </div>
+              <div class="text-right text-sm font-medium text-ink/75">
+                <span id="live-breakdown-summary">Selecione Vou ou Não vou acima</span>
+              </div>
+            </div>
+
+            <!-- Bloco Inteligente de Telefone / WhatsApp -->
+            <div class="mt-6 space-y-3">
+              <!-- Estado A: Número já cadastrado na planilha -->
+              <div
+                id="rsvp-phone-existing-box"
+                class="hidden flex flex-wrap items-center justify-between gap-2 p-4 rounded-2xl bg-ivory border border-gold/35"
+              >
+                <div class="text-sm sm:text-base text-ink/85">
+                  <span class="text-ink/65">Contato cadastrado:</span>
+                  <strong id="rsvp-phone-existing-value" class="font-semibold text-ink tabular-nums ml-1"></strong>
+                </div>
+                <button
+                  type="button"
+                  id="rsvp-phone-change-btn"
+                  class="text-sm font-semibold text-gold-dark hover:underline"
+                >
+                  Alterar número
+                </button>
+              </div>
+
+              <!-- Estado B: Campo de telefone com máscara (xx) xxxxx-xxxx -->
+              <div id="rsvp-phone-input-box" class="hidden">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <label for="guest-phone" class="block text-sm sm:text-base font-semibold text-ink">
+                    WhatsApp / Telefone <span class="font-normal text-ink/60">(opcional)</span>:
+                  </label>
+                  <button
+                    type="button"
+                    id="rsvp-phone-cancel-btn"
+                    class="hidden text-xs sm:text-sm font-semibold text-ink/60 hover:text-gold-dark underline underline-offset-2"
+                  >
+                    Cancelar
+                  </button>
+                </div>
+                <input
+                  id="guest-phone"
+                  type="tel"
+                  inputmode="numeric"
+                  maxlength="15"
+                  placeholder="(11) 99999-9999"
+                  autocomplete="tel"
+                  class="w-full px-4 py-3.5 rounded-2xl border border-gold/40 bg-ivory text-ink text-base tabular-nums focus:outline-none focus:ring-2 focus:ring-gold"
+                />
+                <p class="mt-1.5 text-xs sm:text-sm text-ink/65">
+                  Digite apenas os números (DDD + telefone).
+                </p>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <label for="guest-message" class="block text-sm sm:text-base font-semibold text-ink mb-1.5">
+                Recado aos noivos <span class="font-normal text-ink/60">(opcional)</span>:
+              </label>
+              <textarea
+                id="guest-message"
+                rows="3"
+                placeholder="Escreva seus votos de felicidade ou informe alguma restrição alimentar..."
+                class="w-full px-4 py-3 rounded-2xl border border-gold/40 bg-ivory text-ink text-base focus:outline-none focus:ring-2 focus:ring-gold"
+              ></textarea>
+            </div>
+
+            <div id="step-2-error" role="alert" class="hidden mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm sm:text-base font-medium"></div>
+
+            <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-end">
+              <button
+                type="button"
+                id="rsvp-back-step1-btn"
+                class="px-6 py-3.5 rounded-xl border border-gold/40 text-ink font-semibold text-base hover:bg-champagne transition-colors"
+              >
+                Voltar
+              </button>
+              <button
+                type="button"
+                id="rsvp-go-review-btn"
+                class="px-7 py-3.5 rounded-xl bg-gold hover:bg-gold-dark text-white font-semibold text-base shadow-sm transition-colors inline-flex items-center justify-center gap-2"
+              >
+                <span>Revisar confirmação</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- ETAPA 3: REVISÃO FINAL E ENVIO -->
+          <div id="rsvp-step-3" class="hidden">
+            <h3 class="block-title text-2xl sm:text-3xl text-ink">Confira os dados antes de enviar</h3>
+            <p class="body-copy mt-1 text-ink/75">Verifique se todas as confirmações estão corretas antes de salvar:</p>
+
+            <div id="review-summary" class="mt-5 p-5 rounded-2xl bg-ivory border border-gold/30 space-y-3 text-base"></div>
+
+            <div id="step-3-error" role="alert" class="hidden mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm sm:text-base font-medium"></div>
+
+            <div class="mt-7 flex flex-col sm:flex-row gap-3 justify-end">
+              <button
+                id="btn-back-edit"
+                type="button"
+                class="px-6 py-3.5 rounded-xl border border-gold/40 text-ink font-semibold text-base hover:bg-champagne transition-colors"
+              >
+                Editar seleção
+              </button>
+              <button
+                id="btn-submit-rsvp"
+                type="button"
+                class="px-8 py-3.5 rounded-xl bg-gold hover:bg-gold-dark text-white font-semibold text-base shadow-md transition-colors inline-flex items-center justify-center gap-2 disabled:opacity-65 disabled:cursor-not-allowed"
+              >
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span id="btn-submit-rsvp-label">Confirmar Presença</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- TELA DE SUCESSO -->
+          <div id="rsvp-success" class="hidden text-center py-4 sm:py-6">
+            <div class="w-16 h-16 rounded-full bg-champagne border border-gold/35 text-gold-dark flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+            </div>
+            <h3 id="rsvp-success-title" class="block-title text-3xl sm:text-4xl text-ink">
+              Confirmação enviada com sucesso!
+            </h3>
+            <p id="rsvp-success-desc" class="body-copy mt-3 text-ink/80 max-w-lg mx-auto">
+              Sua confirmação foi registrada com carinho. Caso precise ajustar alguma resposta no futuro, basta buscar seu nome novamente por aqui.
+            </p>
+
+            <div class="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+              <button
+                id="btn-copy-summary"
+                type="button"
+                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-champagne hover:bg-gold/20 border border-gold/35 text-ink font-semibold text-base transition-colors inline-flex items-center justify-center gap-2"
+              >
+                <i data-lucide="copy" class="w-4 h-4 text-gold-dark"></i>
+                <span>Copiar comprovante</span>
+              </button>
+              <button
+                id="rsvp-new-search-btn"
+                type="button"
+                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gold hover:bg-gold-dark text-white font-semibold text-base transition-colors shadow-sm"
+              >
+                Fazer nova busca
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
     <!-- SEÇÃO: LISTA DE PRESENTES -->
     <section id="presentes" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6">
       <!-- Halo integrado ao fundo e ornamento floral emergindo da margem esquerda -->
@@ -599,213 +873,6 @@
               <span>#GabriellyEGabriel2027</span>
               <button type="button" onclick="copyText('#GabriellyEGabriel2027', 'Hashtag copiada!')" class="underline ml-1">
                 Copiar
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEÇÃO: CONFIRMAÇÃO DE PRESENÇA (RSVP — LISTA FECHADA GOOGLE SHEETS) -->
-    <section id="rsvp" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 bg-ivory border-t border-gold/20">
-      <div class="relative z-10 max-w-[600px] mx-auto">
-        <div class="reveal text-center mb-10 sm:mb-12">
-          <span class="section-kicker text-gold-dark">RSVP Oficial</span>
-          <h2 class="section-title text-3xl sm:text-5xl text-ink mt-3">Confirmação de Presença</h2>
-          <div class="gold-divider" aria-hidden="true"><span></span></div>
-          <!-- Altere a data limite abaixo conforme desejado -->
-          <p class="body-copy text-ink/80 max-w-md mx-auto">
-            Digite seu nome para localizar seu convite e confirmar sua presença até <strong class="text-highlight text-ink">17 de Abril de 2027</strong>.
-          </p>
-        </div>
-
-        <!-- Card Centralizado (max-width: 600px) no mesmo estilo editorial dos cards informativos -->
-        <div class="reveal card-editorial card-editorial-static rounded-3xl p-6 sm:p-9">
-          <!-- ETAPA 1: BUSCA POR LISTA FECHADA -->
-          <div id="rsvp-step-1">
-            <form id="rsvp-search-form" novalidate class="space-y-4">
-              <div>
-                <label for="rsvp-search-input" class="block text-sm sm:text-base font-semibold text-ink mb-2">
-                  Nome ou sobrenome do convidado
-                </label>
-                <div class="flex flex-col sm:flex-row gap-3">
-                  <div class="relative flex-1">
-                    <i data-lucide="search" class="w-4 h-4 text-gold-dark absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-                    <input
-                      id="rsvp-search-input"
-                      type="text"
-                      placeholder="Ex: Maria, Silva..."
-                      autocomplete="off"
-                      class="w-full pl-11 pr-4 py-3.5 rounded-2xl border border-gold/40 bg-ivory text-ink text-base focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-colors"
-                    />
-                  </div>
-                  <button
-                    id="rsvp-search-btn"
-                    type="submit"
-                    class="px-6 py-3.5 rounded-2xl bg-gold hover:bg-gold-dark text-white font-semibold text-sm sm:text-base transition-colors shadow-sm inline-flex items-center justify-center gap-2 shrink-0 whitespace-nowrap disabled:opacity-65 disabled:cursor-not-allowed"
-                  >
-                    <span id="rsvp-search-btn-label">Buscar convite</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Estado de carregamento discreto -->
-              <div id="rsvp-loading" class="hidden py-2 text-center text-sm text-gold-dark font-medium">
-                <span class="inline-flex items-center gap-2">
-                  <span class="rsvp-spinner" aria-hidden="true"></span>
-                  <span>Buscando...</span>
-                </span>
-              </div>
-
-              <!-- Mensagem de erro / não encontrado -->
-              <div
-                id="rsvp-search-feedback"
-                role="alert"
-                class="hidden p-4 rounded-2xl bg-champagne/65 border border-gold/30 text-sm sm:text-base text-ink/85 text-center leading-relaxed"
-              ></div>
-
-              <!-- Lista de seleção caso mais de uma família corresponda ao termo -->
-              <div id="rsvp-family-picker" class="hidden space-y-2.5 pt-2"></div>
-            </form>
-          </div>
-
-          <!-- ETAPA 2: LISTA DA FAMÍLIA, CONTATO E RECADO -->
-          <div id="rsvp-step-2" class="hidden">
-            <!-- Cabeçalho discreto da família + link para trocar busca -->
-            <div class="flex items-center justify-between gap-3 pb-4 border-b border-gold/20">
-              <div>
-                <span class="section-kicker text-gold-dark block">Convite localizado</span>
-                <p id="rsvp-family-count" class="text-xs sm:text-sm text-ink/65 mt-0.5"></p>
-              </div>
-              <button
-                type="button"
-                id="rsvp-back-search-btn"
-                class="text-xs sm:text-sm font-semibold text-gold-dark hover:underline shrink-0"
-              >
-                Buscar outro nome
-              </button>
-            </div>
-
-            <!-- Aviso discreto e elegante quando o convite já foi respondido anteriormente -->
-            <div
-              id="rsvp-previous-notice"
-              class="hidden mt-5 p-4 rounded-2xl bg-champagne/75 border border-gold/35 text-sm text-ink/85 leading-relaxed"
-            >
-              <div class="flex items-start gap-2.5">
-                <i data-lucide="info" class="w-4 h-4 text-gold-dark shrink-0 mt-0.5"></i>
-                <p id="rsvp-previous-notice-text"></p>
-              </div>
-            </div>
-
-            <!-- Lista de membros da família com toggles Vou / Não vou -->
-            <form id="rsvp-confirm-form" novalidate class="mt-5 space-y-5">
-              <div>
-                <p class="text-sm sm:text-base font-medium text-ink/80 mb-3">
-                  Selecione quem poderá comparecer:
-                </p>
-                <div id="rsvp-members-container" class="space-y-3"></div>
-              </div>
-
-              <!-- Bloco inteligente de Telefone / WhatsApp -->
-              <div class="pt-4 border-t border-gold/20 space-y-3">
-                <!-- Estado A: Número já cadastrado -->
-                <div
-                  id="rsvp-phone-existing-box"
-                  class="hidden flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-2xl bg-ivory border border-gold/30"
-                >
-                  <div class="text-sm text-ink/85">
-                    <span class="text-ink/65">Contato cadastrado:</span>
-                    <strong id="rsvp-phone-existing-value" class="font-semibold text-ink tabular-nums ml-1"></strong>
-                  </div>
-                  <button
-                    type="button"
-                    id="rsvp-phone-change-btn"
-                    class="text-xs sm:text-sm font-semibold text-gold-dark hover:underline"
-                  >
-                    Alterar número
-                  </button>
-                </div>
-
-                <!-- Estado B: Input com máscara (xx) xxxxx-xxxx -->
-                <div id="rsvp-phone-input-box" class="hidden">
-                  <div class="flex items-center justify-between gap-2 mb-1.5">
-                    <label for="rsvp-phone-input" class="block text-sm font-semibold text-ink">
-                      WhatsApp / Telefone <span class="font-normal text-ink/60">(opcional)</span>
-                    </label>
-                    <button
-                      type="button"
-                      id="rsvp-phone-cancel-btn"
-                      class="hidden text-xs font-semibold text-ink/60 hover:text-gold-dark underline underline-offset-2"
-                    >
-                      Cancelar
-                    </button>
-                  </div>
-                  <input
-                    id="rsvp-phone-input"
-                    type="tel"
-                    inputmode="numeric"
-                    maxlength="15"
-                    placeholder="(11) 99999-9999"
-                    autocomplete="tel"
-                    class="w-full px-4 py-3 rounded-2xl border border-gold/40 bg-ivory text-ink text-base tabular-nums focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-colors"
-                  />
-                  <p class="mt-1.5 text-xs text-ink/65">
-                    Digite apenas os números (DDD + telefone).
-                  </p>
-                </div>
-              </div>
-
-              <!-- Campo opcional de recado aos noivos -->
-              <div>
-                <label for="rsvp-message-input" class="block text-sm font-semibold text-ink mb-1.5">
-                  Recado aos noivos <span class="font-normal text-ink/60">(opcional)</span>
-                </label>
-                <textarea
-                  id="rsvp-message-input"
-                  rows="3"
-                  placeholder="Deixe uma mensagem carinhosa ou informe alguma restrição alimentar..."
-                  class="w-full px-4 py-3 rounded-2xl border border-gold/40 bg-ivory text-ink text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold transition-colors"
-                ></textarea>
-              </div>
-
-              <!-- Erro de validação / envio -->
-              <div
-                id="rsvp-submit-error"
-                role="alert"
-                class="hidden p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-700 text-sm font-medium text-center"
-              ></div>
-
-              <!-- Botão de envio dinâmico ("Confirmar Presença" / "Atualizar Confirmação") -->
-              <div class="pt-1">
-                <button
-                  id="rsvp-submit-btn"
-                  type="submit"
-                  class="w-full py-3.5 px-6 rounded-2xl bg-gold hover:bg-gold-dark text-white font-semibold text-base transition-colors shadow-sm inline-flex items-center justify-center gap-2 disabled:opacity-65 disabled:cursor-not-allowed"
-                >
-                  <span id="rsvp-submit-btn-label">Confirmar Presença</span>
-                </button>
-              </div>
-            </form>
-          </div>
-
-          <!-- ETAPA 3: MENSAGEM DE AGRADECIMENTO -->
-          <div id="rsvp-step-success" class="hidden text-center py-4 sm:py-6">
-            <div class="w-14 h-14 rounded-full bg-champagne border border-gold/35 text-gold-dark flex items-center justify-center mx-auto mb-4">
-              <i data-lucide="check" class="w-7 h-7"></i>
-            </div>
-            <h3 id="rsvp-success-heading" class="block-title text-2xl sm:text-3xl text-ink">
-              Confirmação registrada com carinho!
-            </h3>
-            <p id="rsvp-success-message" class="body-copy mt-3 text-ink/80 max-w-md mx-auto">
-              Obrigado por responder ao nosso convite. Caso precise ajustar alguma informação no futuro, basta buscar seu nome novamente por aqui.
-            </p>
-            <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
-              <button
-                type="button"
-                id="rsvp-new-search-btn"
-                class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gold hover:bg-gold-dark text-white font-semibold text-sm sm:text-base transition-colors shadow-sm"
-              >
-                Fazer nova busca
               </button>
             </div>
           </div>
