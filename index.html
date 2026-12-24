@@ -68,13 +68,22 @@
     };
   </script>
 
+  <!-- Evita piscar do envelope quando o convidado já abriu o convite anteriormente -->
+  <script>
+    try {
+      if (localStorage.getItem("convite_aberto") === "true") {
+        document.documentElement.classList.add("envelope-already-open");
+      }
+    } catch (e) {}
+  </script>
+
   <!-- Estilos Customizados (caminho relativo para GitHub Pages e uso local) -->
-  <link rel="stylesheet" href="./css/style.css?v=34" />
+  <link rel="stylesheet" href="./css/style.css?v=35" />
 
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <!-- Script Principal (caminho relativo para GitHub Pages e uso local) -->
-  <script src="./js/app.js?v=16" defer></script>
+  <script src="./js/app.js?v=19" defer></script>
 </head>
 <body class="envelope-lock antialiased selection:bg-gold/20 selection:text-ink">
 
@@ -961,10 +970,14 @@
               </label>
               <textarea
                 id="guest-message"
-                rows="3"
+                rows="5"
+                maxlength="500"
                 placeholder="Escreva seus votos de felicidade ou deixe uma mensagem carinhosa para os noivos..."
-                class="w-full px-4 py-3 rounded-2xl border border-gold/40 bg-ivory text-ink text-base focus:outline-none focus:ring-2 focus:ring-gold"
+                class="w-full h-36 sm:h-40 resize-none px-4 py-3 rounded-2xl border border-gold/40 bg-ivory text-ink text-base focus:outline-none focus:ring-2 focus:ring-gold"
               ></textarea>
+              <div class="mt-1.5 flex justify-end">
+                <span id="guest-message-counter" class="text-xs text-ink/55 tabular-nums">0 / 500</span>
+              </div>
             </div>
 
             <div id="step-2-error" role="alert" class="hidden mt-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm sm:text-base font-medium"></div>
@@ -1156,7 +1169,7 @@
                 <strong class="text-highlight text-ink">Traje:</strong> Esporte fino.
               </p>
               <p>
-                <strong class="text-highlight text-ink">Cores proibidas para mulheres:</strong> Branco (inclui cores que remetem ao branco), rosa e dourado.
+                <strong class="text-highlight text-[#9B3A3A]">Cores proibidas para mulheres:</strong> Branco (inclui cores que remetem ao branco), rosa e dourado.
               </p>
             </div>
           </div>
@@ -1229,7 +1242,7 @@
         class="relative z-10 mt-3 inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-gold/40 bg-white/75 hover:bg-champagne text-gold-dark font-medium text-xs sm:text-sm tracking-wide transition-colors shadow-sm"
       >
         <i data-lucide="mail" class="w-4 h-4"></i>
-        <span>Guardar convite no envelope</span>
+        <span>Selar e guardar o convite</span>
       </button>
     </div>
 

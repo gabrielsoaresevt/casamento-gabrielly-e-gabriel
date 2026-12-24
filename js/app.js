@@ -393,6 +393,16 @@ function scrollToRsvpSection(duration = 750) {
   }
 }
 
+function updateMessageCounter() {
+  const msgInput = document.getElementById("guest-message");
+  const counterEl = document.getElementById("guest-message-counter");
+  if (!msgInput || !counterEl) return;
+
+  const max = Number(msgInput.getAttribute("maxlength")) || 500;
+  const current = Math.min(msgInput.value.length, max);
+  counterEl.textContent = `${current} / ${max}`;
+}
+
 function clearGuestSearch(shouldFocus = true) {
   const input = document.getElementById("guest-search");
   const clearBtn = document.getElementById("clear-search-btn");
@@ -496,6 +506,7 @@ function openFamilyRsvp(familyGroup) {
 
   const msgInput = document.getElementById("guest-message");
   if (msgInput) msgInput.value = "";
+  updateMessageCounter();
 
   renderMembersChecklist();
   updateLiveTotals();
@@ -833,6 +844,10 @@ async function submitRSVP() {
       }
     }
 
+    const msgInputAfterSubmit = document.getElementById("guest-message");
+    if (msgInputAfterSubmit) msgInputAfterSubmit.value = "";
+    updateMessageCounter();
+
     const stepper = document.getElementById("rsvp-stepper");
     if (stepper) stepper.classList.add("hidden");
     [1, 2, 3].forEach((n) => document.getElementById(`rsvp-step-${n}`)?.classList.add("hidden"));
@@ -860,6 +875,7 @@ function resetRsvpToSearch() {
   const msgInput = document.getElementById("guest-message");
   if (phoneInput) phoneInput.value = "";
   if (msgInput) msgInput.value = "";
+  updateMessageCounter();
 
   rsvpState.members = [];
   rsvpState.searchGroups = [];
@@ -884,6 +900,7 @@ function initRsvpEvents() {
   const copySummaryBtn = document.getElementById("btn-copy-summary");
   const newSearchBtn = document.getElementById("rsvp-new-search-btn");
   const phoneInput = document.getElementById("guest-phone");
+  const msgInput = document.getElementById("guest-message");
   const changePhoneBtn = document.getElementById("rsvp-phone-change-btn");
   const cancelPhoneBtn = document.getElementById("rsvp-phone-cancel-btn");
 
@@ -975,6 +992,11 @@ function initRsvpEvents() {
     phoneInput.addEventListener("input", (event) => {
       event.target.value = formatPhoneMask(event.target.value);
     });
+  }
+
+  if (msgInput) {
+    msgInput.addEventListener("input", updateMessageCounter);
+    updateMessageCounter();
   }
 
   if (changePhoneBtn) {
@@ -1365,6 +1387,28 @@ function spawnEnvelopeHearts(container) {
   container.appendChild(fragment);
 }
 
+const ENVELOPE_STORAGE_KEY = "convite_aberto";
+
+function isEnvelopeOpenedStored() {
+  try {
+    return localStorage.getItem(ENVELOPE_STORAGE_KEY) === "true";
+  } catch (err) {
+    return false;
+  }
+}
+
+function setEnvelopeOpenedStored(isOpen) {
+  try {
+    if (isOpen) {
+      localStorage.setItem(ENVELOPE_STORAGE_KEY, "true");
+    } else {
+      localStorage.removeItem(ENVELOPE_STORAGE_KEY);
+    }
+  } catch (err) {
+    // Ignora caso o navegador bloqueie acesso ao localStorage
+  }
+}
+
 function initEnvelopeIntro() {
   const overlay = document.getElementById("envelope-overlay");
   const wrapper = document.getElementById("envelope-wrapper");
@@ -1379,16 +1423,27 @@ function initEnvelopeIntro() {
 
   if (!overlay || !wrapper) {
     document.body.classList.remove("envelope-lock");
+    document.documentElement.classList.remove("envelope-already-open");
     return;
   }
 
-  document.body.classList.add("envelope-lock");
   let isAnimating = false;
+
+  if (isEnvelopeOpenedStored()) {
+    overlay.style.display = "none";
+    overlay.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("envelope-lock");
+    document.documentElement.classList.remove("envelope-already-open");
+  } else {
+    document.documentElement.classList.remove("envelope-already-open");
+    document.body.classList.add("envelope-lock");
+  }
 
   function openEnvelope() {
     if (isAnimating || overlay.style.display === "none") return;
     isAnimating = true;
 
+    setEnvelopeOpenedStored(true);
     wrapper.style.cursor = "default";
 
     // 1. Selo desaparece suavemente (opacity: 0; scale: 0.8)
@@ -1426,6 +1481,8 @@ function initEnvelopeIntro() {
     if (isAnimating) return;
     isAnimating = true;
 
+    setEnvelopeOpenedStored(false);
+    document.documentElement.classList.remove("envelope-already-open");
     if (heartsLayer) heartsLayer.innerHTML = "";
     document.body.classList.add("envelope-lock");
     wrapper.style.cursor = "default";
