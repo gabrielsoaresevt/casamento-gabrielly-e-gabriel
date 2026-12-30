@@ -41,5 +41,5 @@ Todo commit sugerido ou executado neste repositório **deve** seguir estritament
 
 ### Convenções do Projeto (GitHub Pages)
 
-- Utilizar sempre caminhos relativos (`./css/style.css`, `./js/app.js`, `./data/convidados.json`, `./capa-whatsapp.png`) para compatibilidade com o subdiretório `/casamento-gabrielly-e-gabriel/` no GitHub Pages.
+- Utilizar sempre caminhos relativos (`./css/style.css`, `./js/app.js`, `./data/convidados.json`, `./assets/monograma-gg.png`) para compatibilidade com o subdiretório `/casamento-gabrielly-e-gabriel/` no GitHub Pages.
 - Manter a separação modular entre `index.html`, `css/style.css`, `js/app.js` e `data/convidados.json`.

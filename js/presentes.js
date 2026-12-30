@@ -1,6 +1,6 @@
 /* ==========================================================================
    Catálogo de Presentes — Casamento Gabrielly & Gabriel
-   Módulo isolado (reaproveitável em presentes.html ou futuro acordeon no index.html)
+   Módulo isolado do slideshow horizontal e modal de pagamento no index.html
    ========================================================================== */
 
 // ==========================================================================
@@ -426,16 +426,16 @@ function mountEmbeddedGiftsSlidePanel() {
         <div class="floral-aura top-0 -left-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[440px] md:h-[440px]" aria-hidden="true"></div>
         <div class="floral-aura top-12 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[440px] md:h-[440px]" aria-hidden="true"></div>
         <img
-          src="./assets/images/flor-background.png"
+          src="./assets/images/lirio-canto.jpeg"
           alt=""
           aria-hidden="true"
-          class="floral-ornament hero-floral-top-right -top-6 right-0 w-36 sm:w-64 md:w-72 h-auto object-contain"
+          class="floral-lily-jpeg floral-canto-tr top-0 right-0 w-36 sm:w-60 md:w-72 h-auto object-contain"
         />
         <img
-          src="./assets/images/flor-background.png"
+          src="./assets/images/lirio-canto.jpeg"
           alt=""
           aria-hidden="true"
-          class="floral-ornament hero-floral-top-left top-12 left-0 w-36 sm:w-64 md:w-72 h-auto object-contain"
+          class="floral-lily-jpeg floral-canto-tl top-0 left-0 w-36 sm:w-60 md:w-72 h-auto object-contain"
         />
 
         <div class="relative z-10 max-w-6xl mx-auto">
@@ -454,12 +454,20 @@ function mountEmbeddedGiftsSlidePanel() {
             aria-live="polite"
           ></div>
         </div>
+
+        <!-- Divisor botânico horizontal fora do wrapper z-10 para mix-blend-mode integrar ao fundo -->
+        <img
+          src="./assets/images/lirio-divisor.jpeg"
+          alt=""
+          aria-hidden="true"
+          class="relative z-[1] floral-divisor mx-auto mt-10 sm:mt-14 w-full max-w-[200px] sm:max-w-[240px] h-auto object-contain"
+        />
       </section>
 
       <!-- RODAPÉ DISCRETO DO PAINEL -->
       <div class="relative overflow-hidden py-12 px-4 text-center border-t border-gold/25 bg-ivory flex flex-col items-center gap-4">
         <img
-          src="./capa-whatsapp.png"
+          src="./assets/monograma-gg.png"
           alt="Monograma Gabrielly e Gabriel"
           class="relative z-[1] hero-monogram w-24 h-24 object-contain block select-none"
           onerror="this.style.display='none'"
@@ -677,10 +685,6 @@ function initEmbeddedGiftsSlideshow() {
   }
 
   triggerBtn.addEventListener("click", (event) => {
-    // Permite abrir em nova aba se o usuário usar Ctrl/Cmd/Shift/clique do meio
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) {
-      return;
-    }
     event.preventDefault();
     openGiftsPanel(true);
   });

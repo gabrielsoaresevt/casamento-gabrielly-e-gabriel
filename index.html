@@ -78,14 +78,14 @@
   </script>
 
   <!-- Estilos Customizados (caminho relativo para GitHub Pages e uso local) -->
-  <link rel="stylesheet" href="./css/style.css?v=42" />
+  <link rel="stylesheet" href="./css/style.css?v=47" />
 
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <!-- Script Principal (caminho relativo para GitHub Pages e uso local) -->
   <script src="./js/app.js?v=25" defer></script>
   <!-- Script Modular do Catálogo de Presentes (slideshow horizontal) -->
-  <script src="./js/presentes.js?v=6" defer></script>
+  <script src="./js/presentes.js?v=10" defer></script>
 </head>
 <body class="envelope-lock antialiased selection:bg-gold/20 selection:text-ink">
 
@@ -123,13 +123,13 @@
 
     <!-- Ornamentos florais sutis nas bordas harmonizados com o site -->
     <img
-      src="./assets/images/flor-background.png"
+      src="./assets/images/lirio-buque.png"
       alt=""
       aria-hidden="true"
       class="envelope-floral envelope-floral-top-right"
     />
     <img
-      src="./assets/images/flor-background.png"
+      src="./assets/images/lirio-buque.png"
       alt=""
       aria-hidden="true"
       class="envelope-floral envelope-floral-bottom-left"
@@ -169,20 +169,20 @@
                   <div class="envelope-mini-aura envelope-mini-aura-right"></div>
 
                   <img
-                    src="./assets/images/flor-background.png"
+                    src="./assets/images/lirio-buque.png"
                     alt=""
                     class="envelope-mini-floral envelope-mini-floral-right"
                     draggable="false"
                   />
                   <img
-                    src="./assets/images/flor-background.png"
+                    src="./assets/images/lirio-buque.png"
                     alt=""
                     class="envelope-mini-floral envelope-mini-floral-left"
                     draggable="false"
                   />
 
                   <img
-                    src="./capa-whatsapp.png"
+                    src="./assets/monograma-gg.png"
                     alt=""
                     class="envelope-mini-monogram"
                     draggable="false"
@@ -382,7 +382,7 @@
             aria-label="Tocar no selo para abrir o convite"
           >
             <img
-              src="./capa-whatsapp.png"
+              src="./assets/monograma-gg.png"
               alt="Monograma G & G"
               class="envelope-seal-monogram"
               draggable="false"
@@ -447,28 +447,29 @@
 
       <!-- Ornamentos florais assimétricos brotando das bordas da abertura -->
       <img
-        src="./assets/images/flor-background.png"
+        src="./assets/images/lirio-buque.png"
         alt=""
         aria-hidden="true"
         class="floral-ornament hero-floral-top-right -top-6 sm:-top-8 md:-top-10 right-0 w-40 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
       />
       <img
-        src="./assets/images/flor-background.png"
+        src="./assets/images/lirio-buque.png"
         alt=""
         aria-hidden="true"
         class="floral-ornament hero-floral-top-left top-20 sm:top-28 md:top-36 left-0 w-40 sm:w-72 md:w-80 lg:w-96 h-auto object-contain"
       />
+      <!-- Cantoneiras espelhadas na base da abertura encontrando simetricamente as de Cerimônia -->
       <img
-        src="./assets/images/flor-background.png"
+        src="./assets/images/lirio-canto.jpeg"
         alt=""
         aria-hidden="true"
-        class="floral-ornament hero-floral-bottom-left -bottom-12 left-0 w-36 sm:w-52 md:w-64 h-auto object-contain"
+        class="hidden md:block floral-lily-jpeg floral-canto-bl bottom-0 left-0 w-60 lg:w-72 h-auto object-contain"
       />
       <img
-        src="./assets/images/flor-background.png"
+        src="./assets/images/lirio-canto.jpeg"
         alt=""
         aria-hidden="true"
-        class="floral-ornament hero-floral-bottom-right -bottom-12 right-0 w-36 sm:w-52 md:w-64 h-auto object-contain"
+        class="hidden md:block floral-lily-jpeg floral-canto-br bottom-0 right-0 w-60 lg:w-72 h-auto object-contain"
       />
 
       <!-- Conteúdo Central do Convite (sem z-index no wrapper para mix-blend-mode integrar o monograma ao fundo) -->
@@ -476,7 +477,7 @@
         <!-- Monograma Oficial Integrado ao Fundo -->
         <div class="mb-10 sm:mb-14 flex justify-center">
           <img
-            src="./capa-whatsapp.png"
+            src="./assets/monograma-gg.png"
             alt="Logo Oficial Gabrielly e Gabriel"
             class="animate-hero-1 relative z-[1] hero-monogram w-44 h-44 sm:w-56 sm:h-56 md:w-60 md:h-60 object-contain block select-none"
           />
@@ -690,17 +691,30 @@
 
     <!-- SEÇÃO: CERIMÔNIA E LOCALIZAÇÃO COM GOOGLE MAPS IFRAME -->
     <section id="cerimonia" class="relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6">
-      <!-- Halo integrado ao fundo e ornamento floral na borda inferior direita -->
+      <!-- Halo integrado ao fundo, cantoneiras curvas ancoradas nos cantos superiores e buquê na borda inferior direita -->
       <div class="floral-aura -bottom-24 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
       <img
-        src="./assets/images/flor-background.png"
+        src="./assets/images/lirio-canto.jpeg"
+        alt=""
+        aria-hidden="true"
+        class="hidden md:block floral-lily-jpeg floral-canto-tl top-0 left-0 w-60 lg:w-72 h-auto object-contain"
+      />
+      <img
+        src="./assets/images/lirio-canto.jpeg"
+        alt=""
+        aria-hidden="true"
+        class="hidden md:block floral-lily-jpeg floral-canto-tr top-0 right-0 w-60 lg:w-72 h-auto object-contain"
+      />
+      <img
+        src="./assets/images/lirio-buque.png"
         alt=""
         aria-hidden="true"
         class="floral-ornament floral-cerimonia right-0 -bottom-10 w-40 sm:w-72 md:w-80 h-auto object-contain"
       />
 
-      <div class="relative z-10 max-w-5xl mx-auto">
-      <div class="reveal text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+      <!-- Sem z-index no wrapper para mix-blend-mode integrar o divisor floral ao fundo -->
+      <div class="max-w-5xl mx-auto">
+      <div class="relative z-10 reveal text-center max-w-2xl mx-auto mb-3 sm:mb-4">
         <span class="section-kicker text-gold-dark">Onde e Quando</span>
         <h2 class="section-title text-3xl sm:text-5xl text-ink mt-3">Cerimônia e Recepção</h2>
         <div class="gold-divider" aria-hidden="true"><span></span></div>
@@ -709,8 +723,15 @@
         </p>
       </div>
 
+      <img
+        src="./assets/images/lirio-divisor.jpeg"
+        alt=""
+        aria-hidden="true"
+        class="relative z-[1] floral-divisor mx-auto -mt-2 mb-4 sm:-mt-3 sm:mb-6 w-full max-w-[215px] sm:max-w-[260px] h-auto object-contain"
+      />
+
       <!-- Blocos QUANDO e ONDE empilhados verticalmente com medalhões dourados -->
-      <div class="pt-10 border-t border-gold/25 flex flex-col items-center gap-12 sm:gap-16 max-w-xl mx-auto text-center">
+      <div class="relative z-10 pt-10 border-t border-gold/25 flex flex-col items-center gap-12 sm:gap-16 max-w-xl mx-auto text-center">
         <!-- Bloco 1: Quando -->
         <div class="reveal-left flex flex-col items-center">
           <div class="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-full border border-gold/30 bg-white/80 flex items-center justify-center shadow-sm">
@@ -780,7 +801,7 @@
       </div>
 
       <!-- Mapa Incorporado Google Maps (Iframe) -->
-      <div class="reveal reveal-delay-1 cerimonia-map-frame mt-14 rounded-2xl overflow-hidden border border-gold/30 shadow-md bg-white">
+      <div class="relative z-10 reveal reveal-delay-1 cerimonia-map-frame mt-14 rounded-2xl overflow-hidden border border-gold/30 shadow-md bg-white">
         <iframe
           title="Mapa de localização do casamento - Estr. do Gopiúva, 741, Carapicuíba - SP"
           src="https://maps.google.com/maps?q=Estr.%20do%20Gopi%C3%BAva,%20741%20-%20Parque%20Jandaia,%20Carapicu%C3%ADba%20-%20SP,%2006330-000&t=&z=16&ie=UTF8&iwloc=&output=embed"
@@ -794,6 +815,19 @@
 
     <!-- SEÇÃO: CONFIRMAÇÃO DE PRESENÇA (RSVP EM 3 ETAPAS — INTEGRADO AO GOOGLE SHEETS) -->
     <section id="rsvp" class="scroll-mt-20 relative overflow-hidden py-20 sm:py-28 px-4 sm:px-6 bg-champagne/55 border-y border-gold/20">
+      <!-- Ramos verticais ancorados na base e laterais da seção no desktop -->
+      <img
+        src="./assets/images/lirio-ramo.jpeg"
+        alt=""
+        aria-hidden="true"
+        class="hidden md:block floral-lily-jpeg floral-ramo-left bottom-0 left-0 w-56 lg:w-64 h-auto object-contain"
+      />
+      <img
+        src="./assets/images/lirio-ramo.jpeg"
+        alt=""
+        aria-hidden="true"
+        class="hidden md:block floral-lily-jpeg floral-ramo-right bottom-0 right-0 w-56 lg:w-64 h-auto object-contain"
+      />
       <div class="relative z-10 max-w-3xl mx-auto">
         <div class="reveal text-center mb-12 sm:mb-14">
           <span class="section-kicker text-gold-dark">RSVP Oficial</span>
@@ -1072,7 +1106,7 @@
       <!-- Halo integrado ao fundo e ornamento floral emergindo da margem esquerda -->
       <div class="floral-aura top-4 sm:top-10 -left-24 sm:-left-28 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
       <img
-        src="./assets/images/flor-background.png"
+        src="./assets/images/lirio-buque.png"
         alt=""
         aria-hidden="true"
         class="floral-ornament floral-presentes top-16 sm:top-24 left-0 w-40 sm:w-64 md:w-80 h-auto object-contain"
@@ -1128,14 +1162,14 @@
               </p>
             </div>
           </div>
-          <a
+          <button
+            type="button"
             id="btn-open-gifts-panel"
-            href="./presentes.html"
             class="btn-dark-metal text-white font-semibold px-6 py-3.5 rounded-2xl inline-flex items-center gap-2 shrink-0 whitespace-nowrap"
           >
             <span>Ver Lista de Presentes</span>
             <i data-lucide="arrow-right" class="w-4 h-4"></i>
-          </a>
+          </button>
         </div>
       </div>
       </div>
@@ -1146,7 +1180,7 @@
       <!-- Halo integrado ao fundo e ornamento floral no canto superior direito -->
       <div class="floral-aura -top-14 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
       <img
-        src="./assets/images/flor-background.png"
+        src="./assets/images/lirio-buque.png"
         alt=""
         aria-hidden="true"
         class="floral-ornament floral-dicas top-4 right-0 w-36 sm:w-60 md:w-72 h-auto object-contain"
@@ -1211,13 +1245,13 @@
     <div class="floral-aura -bottom-20 -left-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
     <div class="floral-aura -bottom-20 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[460px] md:h-[460px]" aria-hidden="true"></div>
     <img
-      src="./assets/images/flor-background.png"
+      src="./assets/images/lirio-buque.png"
       alt=""
       aria-hidden="true"
       class="floral-ornament floral-footer-left -bottom-6 sm:-bottom-8 left-0 w-40 sm:w-60 md:w-72 h-auto object-contain"
     />
     <img
-      src="./assets/images/flor-background.png"
+      src="./assets/images/lirio-buque.png"
       alt=""
       aria-hidden="true"
       class="floral-ornament floral-footer-right -bottom-6 sm:-bottom-8 right-0 w-40 sm:w-60 md:w-72 h-auto object-contain"
@@ -1225,7 +1259,7 @@
 
     <div class="mt-0 flex flex-col items-center gap-3 sm:gap-4">
       <img
-        src="./capa-whatsapp.png"
+        src="./assets/monograma-gg.png"
         alt="Monograma Gabrielly e Gabriel"
         class="relative z-[1] hero-monogram w-32 h-32 md:w-36 md:h-36 object-contain block select-none"
         onerror="this.style.display='none'"

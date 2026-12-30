@@ -13,16 +13,22 @@ Site interativo de convite de casamento de **Gabrielly & Gabriel**, desenvolvido
 ```text
 casamento-gabrielly-e-gabriel/
 ├── index.html                  # Página principal (HTML semântico, Tailwind CSS, Google Fonts, Lucide Icons e Open Graph)
-├── capa-whatsapp.png           # Logo / imagem de capa na raiz (header, hero, rodapé e Open Graph / WhatsApp)
 ├── css/
 │   └── style.css               # Variáveis da identidade visual, efeitos de aquarela, cards e animações suaves
 ├── js/
-│   └── app.js                  # Contagem regressiva, RSVP em 3 etapas, modal Pix, cópia e envio ao Google Sheets
+│   ├── app.js                  # Contagem regressiva, envelope 3D, RSVP em 3 etapas, modal Pix e envio ao Google Sheets
+│   └── presentes.js            # Catálogo de presentes, modal de pagamento e slideshow horizontal
 ├── data/
 │   └── convidados.json         # Base pré-cadastrada de convites (titular, acompanhantes e flag de criança)
 ├── assets/
+│   ├── monograma-gg.png        # Monograma oficial G & G (envelope, hero e rodapé)
+│   ├── gabrielly-e-gabriel.png # Tipografia oficial dos nomes dos noivos
+│   ├── og-image.jpg            # Imagem de prévia Open Graph 1200×630 para WhatsApp e redes sociais
 │   └── images/
-│       └── .gitkeep            # Pasta reservada para futuras imagens e ativos do site
+│       ├── lirio-buque.png     # Buquê de lírios lineares (envelope, hero, seções e rodapé)
+│       ├── lirio-canto.jpeg    # Cantoneira curva de lírios (cantos de seções e catálogo)
+│       ├── lirio-divisor.jpeg  # Arranjo horizontal de lírios (divisores discretos)
+│       └── lirio-ramo.jpeg     # Ramo vertical de lírio (laterais de RSVP e Dicas)
 ├── .githooks/
 │   └── commit-msg              # Git Hook versionado que valida o padrão Conventional Commits
 ├── AGENTS.md                   # Regras obrigatórias de commits para assistentes de IA
@@ -34,12 +40,12 @@ casamento-gabrielly-e-gabriel/
 
 ---
 
-## Imagem de Capa e Logo (`capa-whatsapp.png`)
+## Monograma (`assets/monograma-gg.png`) e Imagem de Capa (`assets/og-image.jpg`)
 
-O arquivo `capa-whatsapp.png` na raiz do repositório (junto ao `index.html`) é utilizado como monograma oficial no cabeçalho, hero e rodapé, além de imagem de prévia (Open Graph) ao compartilhar o link no WhatsApp.
+O arquivo `assets/monograma-gg.png` é utilizado como monograma oficial `G & G` no envelope 3D, no hero e no rodapé do site, enquanto `assets/og-image.jpg` (1200×630) é usado como imagem de prévia (Open Graph) ao compartilhar o link no WhatsApp.
 
 As meta tags `og:image`, `og:url` e `twitter:image` já estão configuradas no `index.html` apontando para:
-`https://gabrielsoaresevt.github.io/casamento-gabrielly-e-gabriel/capa-whatsapp.png`
+`https://gabrielsoaresevt.github.io/casamento-gabrielly-e-gabriel/assets/og-image.jpg`
 
 > **Dica para WhatsApp:** Se o preview não atualizar imediatamente ou demorar para aparecer, mantenha o arquivo abaixo de **300 KB** e teste o link novamente.
 

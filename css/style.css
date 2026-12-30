@@ -218,96 +218,157 @@ body {
 
 /* Hero (#inicio): assimetria elegante com ~35% cortado fora das margens */
 .hero-floral-top-right {
-  opacity: 0.34;
+  opacity: 0.42;
   transform: translateX(35%) rotate(-8deg);
 }
 
 .hero-floral-top-left {
-  opacity: 0.34;
+  opacity: 0.42;
   transform: translateX(-35%) scaleX(-1) rotate(-8deg);
 }
 
 .hero-floral-bottom-left {
-  opacity: 0.2;
+  opacity: 0.3;
   transform: translateX(-32%) rotate(-24deg);
 }
 
 .hero-floral-bottom-right {
-  opacity: 0.2;
+  opacity: 0.3;
   transform: translateX(32%) scaleX(-1) rotate(-24deg);
 }
 
 /* Flores estratégicas e variadas nas demais seções */
 .floral-cerimonia {
-  opacity: 0.19;
+  opacity: 0.31;
   transform: translateX(34%) rotate(-18deg);
 }
 
 .floral-presentes {
-  opacity: 0.19;
+  opacity: 0.31;
   transform: translateX(-36%) scaleY(-1) rotate(22deg);
 }
 
 .floral-dicas {
-  opacity: 0.18;
+  opacity: 0.3;
   transform: translateX(36%) scaleX(-1) rotate(28deg);
 }
 
 /* Flores simétricas no rodapé */
 .floral-footer-left {
-  opacity: 0.2;
+  opacity: 0.32;
   transform: translateX(-34%) rotate(-14deg);
 }
 
 .floral-footer-right {
-  opacity: 0.2;
+  opacity: 0.32;
   transform: translateX(34%) scaleX(-1) rotate(-14deg);
+}
+
+/* Novas ilustrações botânicas em JPEG (fundo off-white neutralizado e ancoradas rente às bordas) */
+.floral-lily-jpeg {
+  position: absolute;
+  z-index: 0;
+  mix-blend-mode: multiply;
+  filter: brightness(1.04) contrast(1.12);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.floral-canto-tl {
+  opacity: 0.38;
+  transform: translate(-18%, -18%);
+}
+
+.floral-canto-tr {
+  opacity: 0.38;
+  transform: translate(18%, -18%) scaleX(-1);
+}
+
+.floral-canto-bl {
+  opacity: 0.38;
+  transform: translate(-18%, 18%) scaleY(-1);
+}
+
+.floral-canto-br {
+  opacity: 0.38;
+  transform: translate(18%, 18%) scale(-1, -1);
+}
+
+.floral-ramo-left {
+  opacity: 0.36;
+  transform: translate(-32%, 14%);
+}
+
+.floral-ramo-right {
+  opacity: 0.36;
+  transform: translate(32%, 14%) scaleX(-1);
+}
+
+.floral-divisor {
+  display: block;
+  background: transparent;
+  mix-blend-mode: multiply;
+  filter: brightness(1.04) contrast(1.12);
+  opacity: 0.48;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* Ajustes exclusivos para mobile (< 640px): flores visíveis nas margens com pouco corte lateral */
 @media (max-width: 639px) {
+  .floral-canto-tl,
+  .floral-canto-tr {
+    opacity: 0.28;
+  }
+
+  .floral-divisor {
+    opacity: 0.44;
+  }
+
   .hero-floral-top-right {
-    opacity: 0.3;
+    opacity: 0.36;
     transform: translateX(38%) rotate(-8deg);
   }
 
   .hero-floral-top-left {
-    opacity: 0.3;
+    opacity: 0.36;
     transform: translateX(-38%) scaleX(-1) rotate(-8deg);
   }
 
   .hero-floral-bottom-left {
-    opacity: 0.24;
+    opacity: 0.28;
     transform: translateX(-27%) rotate(-24deg);
   }
 
   .hero-floral-bottom-right {
-    opacity: 0.24;
+    opacity: 0.28;
     transform: translateX(27%) scaleX(-1) rotate(-24deg);
   }
 
   .floral-cerimonia {
-    opacity: 0.24;
+    opacity: 0.3;
     transform: translateX(27%) rotate(-18deg);
   }
 
   .floral-presentes {
-    opacity: 0.24;
+    opacity: 0.3;
     transform: translateX(-27%) scaleY(-1) rotate(22deg);
   }
 
   .floral-dicas {
-    opacity: 0.23;
+    opacity: 0.28;
     transform: translateX(27%) scaleX(-1) rotate(28deg);
   }
 
   .floral-footer-left {
-    opacity: 0.24;
+    opacity: 0.3;
     transform: translateX(-27%) rotate(-14deg);
   }
 
   .floral-footer-right {
-    opacity: 0.24;
+    opacity: 0.3;
     transform: translateX(27%) scaleX(-1) rotate(-14deg);
   }
 }
