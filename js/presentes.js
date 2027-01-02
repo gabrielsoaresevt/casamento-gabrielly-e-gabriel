@@ -421,8 +421,8 @@ function mountEmbeddedGiftsSlidePanel() {
         </div>
       </header>
 
-      <!-- CATÁLOGO EDITORIAL DE PRESENTES -->
-      <section class="relative z-10 overflow-hidden py-14 sm:py-20 px-4 sm:px-6">
+      <!-- CATÁLOGO EDITORIAL DE PRESENTES (fundo opaco garante mix-blend-mode dentro do stacking context z-10) -->
+      <section class="relative z-10 overflow-hidden py-14 sm:py-20 px-4 sm:px-6 bg-ivory" style="background-color: var(--bg-page);">
         <div class="floral-aura top-0 -left-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[440px] md:h-[440px]" aria-hidden="true"></div>
         <div class="floral-aura top-12 -right-24 w-72 h-72 sm:w-96 sm:h-96 md:w-[440px] md:h-[440px]" aria-hidden="true"></div>
         <img

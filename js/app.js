@@ -1703,6 +1703,186 @@ function initEnvelopeIntro() {
   }
 }
 
+// ==========================================================================
+// 6. GALERIA DE FOTOS — CARROSSEL 3D COVERFLOW
+// ==========================================================================
+
+function initCoverflowGallery() {
+  const shell = document.getElementById("coverflow-gallery");
+  const stage = shell?.querySelector(".coverflow-stage");
+  const prevBtn = document.getElementById("coverflow-prev");
+  const nextBtn = document.getElementById("coverflow-next");
+  const baseSlides = stage ? Array.from(stage.querySelectorAll(".coverflow-slide")) : [];
+
+  if (!shell || !stage || baseSlides.length === 0) return;
+
+  // Clona o conjunto de 6 fotos para preencher simetricamente ±1, ±2 e ±3 sem saltos no loop
+  baseSlides.forEach((slide) => {
+    const img = slide.querySelector("img");
+    if (img) img.setAttribute("loading", "eager");
+  });
+
+  if (baseSlides.length < 8) {
+    const fragment = document.createDocumentFragment();
+    baseSlides.forEach((slide, idx) => {
+      const clone = slide.cloneNode(true);
+      clone.setAttribute("data-index", String(baseSlides.length + idx));
+      clone.setAttribute("data-pos", "back");
+      fragment.appendChild(clone);
+    });
+    stage.appendChild(fragment);
+  }
+
+  const slides = Array.from(stage.querySelectorAll(".coverflow-slide"));
+  const total = slides.length;
+  let activeIndex = 0;
+  let suppressClickUntil = 0;
+
+  function renderSlides() {
+    slides.forEach((slide, index) => {
+      let diff = (index - activeIndex + total) % total;
+      if (diff > total / 2) {
+        diff -= total;
+      }
+
+      let pos = "back";
+      if (diff >= -3 && diff <= 3) {
+        pos = String(diff);
+      } else if (diff === -4 || diff === -5) {
+        pos = "back-left";
+      } else if (diff === 4 || diff === 5) {
+        pos = "back-right";
+      }
+
+      slide.setAttribute("data-pos", pos);
+      slide.setAttribute("aria-hidden", diff < -3 || diff > 3 ? "true" : "false");
+    });
+  }
+
+  function goToSlide(targetIndex) {
+    activeIndex = ((targetIndex % total) + total) % total;
+    renderSlides();
+  }
+
+  function nextSlide() {
+    goToSlide(activeIndex + 1);
+  }
+
+  function prevSlide() {
+    goToSlide(activeIndex - 1);
+  }
+
+  if (prevBtn) {
+    prevBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      prevSlide();
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      nextSlide();
+    });
+  }
+
+  slides.forEach((slide, index) => {
+    slide.addEventListener("click", () => {
+      if (Date.now() < suppressClickUntil) return;
+      if (index !== activeIndex) {
+        goToSlide(index);
+      }
+    });
+  });
+
+  // Suporte a swipe/arraste horizontal no celular e desktop
+  const viewport = shell.querySelector(".coverflow-viewport");
+  let pointerStartX = null;
+  let pointerStartY = null;
+  let isPointerTracking = false;
+
+  if (viewport) {
+    viewport.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      pointerStartX = event.clientX;
+      pointerStartY = event.clientY;
+      isPointerTracking = true;
+    });
+
+    const handlePointerEnd = (event) => {
+      if (!isPointerTracking || pointerStartX === null || pointerStartY === null) return;
+      const dx = event.clientX - pointerStartX;
+      const dy = event.clientY - pointerStartY;
+      isPointerTracking = false;
+      pointerStartX = null;
+      pointerStartY = null;
+
+      if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+        suppressClickUntil = Date.now() + 260;
+        if (dx < 0) {
+          nextSlide();
+        } else {
+          prevSlide();
+        }
+      }
+    };
+
+    window.addEventListener("pointerup", handlePointerEnd);
+    window.addEventListener("pointercancel", () => {
+      isPointerTracking = false;
+      pointerStartX = null;
+      pointerStartY = null;
+    });
+  }
+
+  // Navegação por setas do teclado no desktop quando a galeria está visível ou em foco
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+    const activeTag = document.activeElement?.tagName;
+    if (
+      activeTag === "INPUT" ||
+      activeTag === "TEXTAREA" ||
+      activeTag === "SELECT" ||
+      document.activeElement?.isContentEditable
+    ) {
+      return;
+    }
+
+    if (
+      document.body.classList.contains("envelope-lock") ||
+      document.body.classList.contains("gifts-panel-open")
+    ) {
+      return;
+    }
+
+    const pixModal = document.getElementById("pix-modal");
+    const storeModal = document.getElementById("store-envelope-modal");
+    if (
+      (pixModal && !pixModal.classList.contains("hidden")) ||
+      (storeModal && !storeModal.classList.contains("hidden"))
+    ) {
+      return;
+    }
+
+    const rect = shell.getBoundingClientRect();
+    const isFocused = shell.contains(document.activeElement);
+    const isVisibleInViewport =
+      rect.bottom > window.innerHeight * 0.15 && rect.top < window.innerHeight * 0.85;
+
+    if (!isFocused && !isVisibleInViewport) return;
+
+    event.preventDefault();
+    if (event.key === "ArrowRight") {
+      nextSlide();
+    } else {
+      prevSlide();
+    }
+  });
+
+  renderSlides();
+}
+
 window.addEventListener("load", scrollToPageTop);
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -1711,6 +1891,7 @@ document.addEventListener("DOMContentLoaded", () => {
   refreshIcons();
   updateCountdown();
   setInterval(updateCountdown, 1000);
+  initCoverflowGallery();
   initRsvpEvents();
   initNavigationAndScrollSpy();
   initModalEvents();

@@ -78,14 +78,14 @@
   </script>
 
   <!-- Estilos Customizados (caminho relativo para GitHub Pages e uso local) -->
-  <link rel="stylesheet" href="./css/style.css?v=47" />
+  <link rel="stylesheet" href="./css/style.css?v=51" />
 
   <!-- Lucide Icons via CDN -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
   <!-- Script Principal (caminho relativo para GitHub Pages e uso local) -->
-  <script src="./js/app.js?v=25" defer></script>
+  <script src="./js/app.js?v=27" defer></script>
   <!-- Script Modular do Catálogo de Presentes (slideshow horizontal) -->
-  <script src="./js/presentes.js?v=10" defer></script>
+  <script src="./js/presentes.js?v=11" defer></script>
 </head>
 <body class="envelope-lock antialiased selection:bg-gold/20 selection:text-ink">
 
@@ -685,6 +685,111 @@
               Confirmar Minha Presença
             </a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEÇÃO: GALERIA DE FOTOS (CARROSSEL 3D COVERFLOW) -->
+    <section
+      id="galeria"
+      aria-labelledby="galeria-heading"
+      class="relative overflow-x-hidden py-16 sm:py-24 px-4 sm:px-6 border-b border-gold/20"
+    >
+      <div class="max-w-6xl mx-auto">
+        <div class="reveal text-center max-w-2xl mx-auto mb-8 sm:mb-12">
+          <h2
+            id="galeria-heading"
+            class="section-title text-2xl sm:text-4xl text-ink uppercase tracking-[0.14em]"
+          >
+            Galeria de Fotos
+          </h2>
+          <div class="gold-divider" aria-hidden="true"><span></span></div>
+        </div>
+
+        <div
+          id="coverflow-gallery"
+          class="coverflow-shell reveal"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Galeria de fotos de Gabrielly e Gabriel"
+          tabindex="0"
+        >
+          <button
+            type="button"
+            id="coverflow-prev"
+            class="coverflow-arrow coverflow-arrow-prev"
+            aria-label="Foto anterior"
+          >
+            <i data-lucide="chevron-left" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+          </button>
+
+          <div class="coverflow-viewport">
+            <div class="coverflow-stage">
+              <figure class="coverflow-slide" data-index="0" data-pos="0">
+                <img
+                  src="./assets/images/casal-foto-1.jpg"
+                  alt="Gabrielly e Gabriel — Foto 1"
+                  loading="eager"
+                  decoding="async"
+                  draggable="false"
+                />
+              </figure>
+              <figure class="coverflow-slide" data-index="1" data-pos="1">
+                <img
+                  src="./assets/images/casal-foto-2.jpg"
+                  alt="Gabrielly e Gabriel — Foto 2"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </figure>
+              <figure class="coverflow-slide" data-index="2" data-pos="2">
+                <img
+                  src="./assets/images/casal-foto-3.jpg"
+                  alt="Gabrielly e Gabriel — Foto 3"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </figure>
+              <figure class="coverflow-slide" data-index="3" data-pos="back">
+                <img
+                  src="./assets/images/casal-foto-4.jpg"
+                  alt="Gabrielly e Gabriel — Foto 4"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </figure>
+              <figure class="coverflow-slide" data-index="4" data-pos="-2">
+                <img
+                  src="./assets/images/casal-foto-5.jpg"
+                  alt="Gabrielly e Gabriel — Foto 5"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </figure>
+              <figure class="coverflow-slide" data-index="5" data-pos="-1">
+                <img
+                  src="./assets/images/casal-foto-6.jpg"
+                  alt="Gabrielly e Gabriel — Foto 6"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </figure>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="coverflow-next"
+            class="coverflow-arrow coverflow-arrow-next"
+            aria-label="Próxima foto"
+          >
+            <i data-lucide="chevron-right" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+          </button>
         </div>
       </div>
     </section>
